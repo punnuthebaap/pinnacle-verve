@@ -8,12 +8,23 @@ Status: ⬜ not started · 🟡 in progress · ✅ done · ⛔ blocked (see Bloc
 | M1 | Purchase slice | Seeded catalogue → listing (facets, sort, pagination) → product variants → cart + drawer → checkout (guest, address, add-on, server pricing) → mock payment + signed webhook → confirmation | Go integration test + Playwright purchase/failed-payment specs pass against real API + DB | ✅ 2026-10-27 |
 | M2 | Listing/product complete | Collapsible facet groups, price-range + in-stock filters UI, grid/list toggle, PDP thumbnails zoom, spec accordion + dimension drawing, real-spaces gallery, care cards, reviews (read), pincode check (B5), pairs-well-with, sticky buy bar, editorial in-grid cards, guarantees strip | Visual match to Figma (pixel pass needs Figma access, B10) | ✅ 2026-10-27 (gallery zoom, real-spaces, pincode pending: B5/B10) |
 | M3 | Home + editorial | All home sections from typed content | Visual match; Lighthouse ≥ 90 perf/SEO/a11y | ✅ 2026-10-27 (Lighthouse audit in M7) |
-| M4 | Checkout complete | Designed cart page (notes, enhancements, save-for-later), coupons, express pay buttons, saved addresses, COD (B4), Razorpay (B1), pending-order expiry, invoices (B3), email/SMS (B2), order timeline | Pricing/tax unit tests; idempotent webhooks; correct invoices | ⛔ partly |
+| M4 | Checkout complete | ✅ designed cart page (notes, enhancements), pending-order expiry, order timeline · ⛔ save-for-later, coupons, express pay buttons, saved addresses, COD (B4), Razorpay (B1), pending-order expiry, invoices (B3), email/SMS (B2), order timeline | Pricing/tax unit tests; idempotent webhooks; correct invoices | ⛔ partly |
 | M5 | Accounts & support | OTP login, addresses, orders, wishlist, search, custom-quote form | Defined once designs exist | ⛔ designs |
 | M6 | Responsive | Apply approved tablet/mobile designs | No horizontal scroll; ≥44px targets | ⛔ B8 |
 | M7 | Launch | Security review, rate limiting, a11y audit, SEO (sitemap, OG), observability, deploy | Launch checklist passes | ⬜ |
 
-Critical path: M2 → (Razorpay credentials) → M4 → M7. M3 can run in parallel with M2.
+## Admin panel (owner request 2026-10-27; decisions D32–D37)
+
+| # | Phase | Scope | Status |
+|---|---|---|---|
+| A1 | Access | Sign-in, roles (owner/catalog/orders/content), users, audit log, admin shell | ✅ API #5 · storefront #8 |
+| A2 | Catalogue | Categories, filters, products, variants/options, prices, stock, SKUs, image upload, specs/care/facts, badges, pairings; storefront cache revalidation | ⬜ next |
+| A3 | Orders | Search, detail, fulfilment status, cancellations, late-capture follow-up | ⬜ |
+| A4 | Settings | White-glove threshold, add-ons, GST rate, payment methods, order expiry, WhatsApp number (env → DB) | ⬜ |
+| A5 | Reviews & marketing | Review moderation, newsletter export | ⬜ |
+| A6 | Content | Homepage, navigation, footer, category texts, legal pages | ⬜ |
+
+Critical path: A2 (real catalogue entry) → Razorpay (B1) → M4 → M7. A3/A4 can follow A2 in either order.
 
 ## Blockers — business facts needed (only the listed feature waits)
 

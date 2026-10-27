@@ -3,6 +3,7 @@ import { defineConfig, devices } from "@playwright/test";
 // E2E runs against a running stack: Go API (seeded, PAYMENT_PROVIDER=mock) + Next.js on BASE_URL.
 export default defineConfig({
   testDir: "./e2e",
+  globalSetup: "./e2e/global-setup.ts",
   outputDir: "./e2e/.results",
   fullyParallel: false,
   // Specs share one seeded database (stock, carts), so run them serially; allow for cold caches.

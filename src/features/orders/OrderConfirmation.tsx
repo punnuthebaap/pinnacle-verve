@@ -7,6 +7,7 @@ import { buttonClass } from "@/components/ui/Button";
 import { CartSummary } from "@/features/cart/CartSummary";
 import { api, type Order } from "@/lib/api/client";
 import { formatPaise } from "@/lib/format";
+import { OrderTimeline } from "./OrderTimeline";
 
 const POLL_MS = 2000;
 const MAX_POLLS = 15;
@@ -73,11 +74,22 @@ export function OrderConfirmation({ orderRef }: { orderRef: string }) {
             </Link>
           </>
         )}
+        {state === "expired" && (
+          <>
+            <h1 className="font-display text-h1 text-ink">This reservation has expired.</h1>
+            <p className="text-sm text-body">Payment wasn&apos;t completed in time, so the reserved pieces were released. Your bag is still saved.</p>
+            <Link href="/cart" className={buttonClass({})}>
+              Return to bag
+            </Link>
+          </>
+        )}
         <p className="text-sm text-body">
           Order reference <strong className="text-ink">#{order.ref}</strong> • Placed on{" "}
           {new Date(order.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })} • Updates to {order.email}
         </p>
       </header>
+
+      {state === "paid" && <OrderTimeline fulfilment={order.fulfilmentStatus} />}
 
       <div className="grid gap-6 lg:grid-cols-[1fr_calc(var(--spacing)*95)]">
         <section className="flex flex-col gap-4 bg-white p-8 shadow-card" aria-labelledby="items-title">
@@ -117,6 +129,12 @@ export function OrderConfirmation({ orderRef }: { orderRef: string }) {
               <br />
               +91 {a.phone}
             </address>
+            {order.notes && (
+              <div className="mt-2 rounded-card bg-sand p-3">
+                <p className="label-caps text-3xs text-muted">Installation &amp; access instructions</p>
+                <p className="mt-1 text-xs text-body">“{order.notes}”</p>
+              </div>
+            )}
           </section>
           <section className="flex flex-col gap-4 bg-white p-6 shadow-card" aria-labelledby="pay-title">
             <h2 id="pay-title" className="label-caps text-gold">

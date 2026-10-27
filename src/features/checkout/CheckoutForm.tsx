@@ -142,7 +142,7 @@ export function CheckoutForm() {
               />
               <label className="flex flex-col gap-1.5 sm:col-span-2">
                 <span className="label-caps text-muted">Installation notes (optional)</span>
-                <textarea name="notes" maxLength={1000} rows={3} placeholder="Wall substrate, access restrictions, preferred timing…" className="bg-sand px-4 py-3 text-sm text-ink" />
+                <textarea name="notes" maxLength={1000} rows={3} defaultValue={cart.notes} placeholder="Wall substrate, access restrictions, preferred timing…" className="bg-sand px-4 py-3 text-sm text-ink" />
               </label>
             </div>
           </Step>
@@ -159,7 +159,11 @@ export function CheckoutForm() {
                 <label className="flex cursor-pointer flex-col gap-2 bg-white p-5 shadow-chip has-[:checked]:ring-2 has-[:checked]:ring-ink">
                   <span className="flex items-center justify-between label-caps text-ink">
                     {mount.name}
-                    <input type="checkbox" checked={mountSelected} disabled={busy} onChange={(e) => setAddons(e.target.checked ? [WALL_MOUNT] : [])} className="size-4 accent-ink" />
+                    <input type="checkbox" checked={mountSelected} disabled={busy} onChange={(e) => {
+                        // Keep other add-ons chosen on the bag page (e.g. care kit).
+                        const others = cart.addons.map((a) => a.code).filter((c) => c !== WALL_MOUNT);
+                        void setAddons(e.target.checked ? [...others, WALL_MOUNT] : others);
+                      }} className="size-4 accent-ink" />
                   </span>
                   <span className="text-xs leading-[1.125rem] text-muted">{mount.description}</span>
                   <span className="text-sm font-semibold text-ink">+{formatPaise(mount.pricePaise)}</span>

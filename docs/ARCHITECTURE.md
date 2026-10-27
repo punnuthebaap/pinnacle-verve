@@ -16,7 +16,9 @@ Browser ──► Next.js (this repo) ──/api/* rewrite──► Go API ─�
 ## Frontend structure
 
 ```
-src/app/                 routes (App Router)
+src/app/(shop)/          storefront routes (layout = header, footer, bag)
+src/app/admin/           admin panel: /admin/login + (panel) routes behind the session guard
+src/features/admin/      admin session provider, shell and pages
 src/components/ui/       design-system primitives (Button, Chip, Badge, inputs, Price, Rating…)
 src/components/layout/   Container, Section, AnnouncementBar, Header, Footer, Newsletter
 src/features/<domain>/   catalog | cart | checkout | orders — feature components + hooks
@@ -61,4 +63,10 @@ Rules: primitives never fetch data; features compose primitives; pages compose f
 | D29 | Homepage collection CTAs omit hard-coded item counts (Figma "(14)" etc. would go stale); best sellers are live top-rated products per tab | Adopted |
 | D30 | Homepage imagery reuses product photography until editorial images are supplied; the curator note sits above the hero price label instead of covering it | Interim |
 | D31 | Fluid sizing uses **vmin** (owner request): `--spacing`, gutters and headings are vmin `clamp()`s calibrated to the Figma value at vmin ≥ 720 and shrinking on phones. Body text and tap targets stay in rem (zoom/accessibility, iOS input zoom); breakpoints stay width-based. A unit test forbids px arbitrary classes | Adopted |
+| D32 | Admin panel lives in this app at `/admin` (route groups keep it free of storefront chrome); noindex + no-store; client-rendered against `/api/v1/admin` | Adopted (owner) |
+| D33 | Admin sign-in: email + password only (no 2FA, owner decision), hardened with argon2id, 5-attempt/15-min lockout, SameSite=Strict session scoped to `/api/v1/admin`, 12h/2h expiry, full audit log | Adopted (owner) |
+| D34 | Admin delivery order: A1 auth/users/audit → A2 catalogue → A3 orders → A4 settings (commercial values move from env to DB) → A5 reviews/newsletter → A6 page content | Adopted (owner) |
+| D35 | Uploaded images go through a storage interface; local disk in development, cloud bucket chosen with hosting (B9) | Adopted (owner) |
+| D36 | Catalogue writes from the admin must revalidate the storefront's cached pages (tag `catalog`) immediately; dev seed uses deterministic IDs for the same reason | Required for A2 |
+| D37 | Interactive commerce buttons stay disabled until hydrated (`useHydrated`) so early clicks are never silently lost | Adopted |
 | D28 | Product-page sections render only when their data exists (spec, care, reviews, pairings), so products without rich content stay clean | Adopted |
