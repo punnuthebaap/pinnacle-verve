@@ -16,6 +16,7 @@ type CartState = {
   update: (itemId: string, quantity: number) => Promise<void>;
   remove: (itemId: string) => Promise<void>;
   setAddons: (codes: string[]) => Promise<void>;
+  setNotes: (notes: string) => Promise<void>;
 };
 
 const CartContext = createContext<CartState | null>(null);
@@ -77,6 +78,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
       },
       setAddons: async (codes) => {
         await run(() => api.PUT("/cart/addons", { body: { codes } }));
+      },
+      setNotes: async (notes) => {
+        await run(() => api.PUT("/cart/notes", { body: { notes } }));
       },
     }),
     [cart, busy, error, isOpen, refresh, run],

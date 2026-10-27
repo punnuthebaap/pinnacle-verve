@@ -183,6 +183,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/cart/notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** @description Bespoke wall & installation instructions; carried into the order at checkout. */
+        put: operations["setCartNotes"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/addons": {
         parameters: {
             query?: never;
@@ -509,6 +526,8 @@ export interface components {
             totalPaise: components["schemas"]["Paise"];
         };
         Cart: {
+            /** @description Installation instructions saved on the cart. */
+            notes: string;
             items: components["schemas"]["CartItem"][];
             addons: components["schemas"]["Addon"][];
             totals: components["schemas"]["Totals"];
@@ -553,8 +572,11 @@ export interface components {
             ref: string;
             /** @enum {string} */
             status: "pending_payment" | "placed" | "cancelled";
-            /** @enum {string} */
-            paymentStatus: "pending" | "paid" | "failed" | "refunded";
+            /**
+             * @description expired = not paid within the reservation window; stock was released.
+             * @enum {string}
+             */
+            paymentStatus: "pending" | "paid" | "failed" | "expired" | "refunded";
             /** @enum {string} */
             fulfilmentStatus: "unfulfilled" | "preparing" | "in_transit" | "delivered" | "installed";
             /** Format: date-time */
@@ -864,6 +886,24 @@ export interface operations {
         responses: {
             200: components["responses"]["Cart"];
             422: components["responses"]["Problem"];
+        };
+    };
+    setCartNotes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    notes: string;
+                };
+            };
+        };
+        responses: {
+            200: components["responses"]["Cart"];
         };
     };
     listAddons: {

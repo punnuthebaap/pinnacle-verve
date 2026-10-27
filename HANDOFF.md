@@ -10,9 +10,10 @@ _Last updated: 2026-10-27 · Next: M4 (checkout complete) — partly blocked, se
 | M2 listing (filters, editorial blocks) | ✅ | #2 |
 | M2 product page lower sections + sticky bar | ✅ | #3 (needs API PR #2) |
 | M3 homepage | ✅ | #4 |
-| Fluid vmin sizing across the frontend (D31) | ✅ | #5 |
+| Fluid vmin sizing across the frontend (D31) | ✅ | #5 (reached main via catch-up #6) |
+| M4 bag page, notes, enhancements, order timeline, expired state | ✅ | #7 (needs API #4) |
 
-PRs are stacked: merge in order. Every PR passed lint, typecheck, unit tests and build in a clean clone before it was opened.
+Every PR targets `main`; when one builds on another its description says which to merge first. Every PR passed lint, typecheck, unit tests and build in a clean clone before it was opened.
 
 ## What exists
 
@@ -30,11 +31,11 @@ PRs are stacked: merge in order. Every PR passed lint, typecheck, unit tests and
 
 - Pixel-level verification pending for sections the Figma MCP limit blocked (B10); home imagery reuses product photos.
 - Not built yet: real-living-spaces gallery and image zoom (B10), pincode check (B5), reviews pagination, grid/list density toggle, carousel arrows for >3 pairings.
-- Cart: designed full cart page (notes, enhancements, save-for-later), express pay, saved addresses, COD → M4.
+- Cart/checkout still missing: save-for-later (needs wishlist, M5), express-pay buttons and saved addresses (need Razorpay + accounts, B1/M5), COD (B4), coupons (B4).
 - Mobile/tablet layouts are fluid but not designed (B8): header menu, filter sheet, etc. follow the proposals in `docs/RESPONSIVE_HANDOFF.md` once approved.
 - E2E needs a seeded API; reseed (`go run ./cmd/seed`) before repeated runs.
 
 ## Next steps (in order)
 
-1. M4 (unblocked parts): designed cart page, saved-address-free express checkout UI shell, pending-order expiry (backend), order timeline on confirmation.
+1. M7 groundwork that needs no business input: Lighthouse/axe audit and fixes, sitemap + robots, security headers/CSP, error tracking hooks.
 2. When Figma access returns: design context for PDP right column (145:11228), cart drawer (145:12504), checkout (145:12680), home sections → pixel pass.
