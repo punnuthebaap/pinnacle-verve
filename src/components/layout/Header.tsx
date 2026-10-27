@@ -1,0 +1,43 @@
+import Image from "next/image";
+import Link from "next/link";
+import { primaryNav } from "@/content/site";
+import { CartButton } from "@/features/cart/CartButton";
+import { AnnouncementBar } from "./AnnouncementBar";
+
+// Canonical header = logo-left variant from the listing/product frames (decision D9).
+export function Header() {
+  return (
+    <header className="sticky top-0 z-30 bg-canvas/90 shadow-header backdrop-blur-[6px]">
+      <AnnouncementBar />
+      <div className="page-frame flex h-[76px] items-center justify-between gap-6">
+        <Link href="/" className="font-display text-[22px] leading-[22px] tracking-[0.1em] text-ink uppercase">
+          Pinnacle Verve
+        </Link>
+        <nav aria-label="Primary" className="max-lg:hidden">
+          <ul className="flex items-center gap-6">
+            {primaryNav.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="block py-3 label-caps text-body hover:text-ink">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="flex items-center gap-2">
+          <IconLink href="/search" label="Search" src="/icons/search.svg" w={15} h={15} />
+          <IconLink href="/wishlist" label="Saved items" src="/icons/heart.svg" w={16.6667} h={15.2917} />
+          <CartButton />
+        </div>
+      </div>
+    </header>
+  );
+}
+
+function IconLink({ href, label, src, w, h }: { href: string; label: string; src: string; w: number; h: number }) {
+  return (
+    <Link href={href} aria-label={label} className="grid size-11 place-items-center hover:opacity-70">
+      <Image src={src} alt="" width={w} height={h} />
+    </Link>
+  );
+}

@@ -1,0 +1,59 @@
+# Architecture
+
+System-wide view and decision log. Backend internals: `pinnacle-verve-back/docs/ARCHITECTURE.md`. API contract: `pinnacle-verve-back/openapi/openapi.yaml`.
+
+## System
+
+```
+Browser ──► Next.js (this repo) ──/api/* rewrite──► Go API ──► PostgreSQL
+              │ server components fetch Go API directly (API_INTERNAL_URL)
+```
+
+- Same-origin: the browser only talks to Next.js; `/api/*` is rewritten to the Go API, so cookies stay first-party and no CORS is needed.
+- Catalogue pages render on the server (SEO); cart/checkout are client-interactive.
+- Types for the API are generated from the OpenAPI file into `src/lib/api/schema.d.ts` (`npm run gen:api`) and committed, so this repo builds without the backend checked out.
+
+## Frontend structure
+
+```
+src/app/                 routes (App Router)
+src/components/ui/       design-system primitives (Button, Chip, Badge, inputs, Price, Rating…)
+src/components/layout/   Container, Section, AnnouncementBar, Header, Footer, Newsletter
+src/features/<domain>/   catalog | cart | checkout | orders — feature components + hooks
+src/lib/api/             generated schema + typed client
+src/content/             typed editorial copy (home sections, footer links)
+src/app/globals.css      design tokens (@theme) — the single token source
+```
+
+Rules: primitives never fetch data; features compose primitives; pages compose features. Raw hex values and px sizes live only in `globals.css` tokens.
+
+## Decision log
+
+| # | Decision | Status |
+|---|---|---|
+| D1 | Next.js 16 App Router + TypeScript + Tailwind v4 (tokens via `@theme`) | Adopted |
+| D2 | Go modular monolith (stdlib `net/http`, pgx, sqlc, goose), one service, one Postgres | Adopted |
+| D3 | OpenAPI 3 is the contract; Go server types via oapi-codegen, TS types via openapi-typescript; requests validated against the spec | Adopted |
+| D4 | Anonymous server-side session (httpOnly cookie) owns cart and guest orders; login attaches customer later | Adopted |
+| D5 | Money = integer paise; server computes every price, discount, tax and total | Adopted |
+| D6 | Order `status`, `payment_status`, `fulfilment_status` are separate fields | Adopted |
+| D7 | Payment provider behind an interface; `mock` provider (HMAC-signed webhook) until Razorpay credentials exist | Adopted |
+| D8 | Prices are GST-inclusive; GST component = price × rate/(100+rate), rate per product (18% per design). CGST/SGST vs IGST split deferred | Partially blocked (B3) |
+| D9 | Canonical header = logo-left variant (listing/product pages) + search, wishlist, account, cart-count icons. The "₹84,000" cart pill is dropped | Adopted |
+| D10 | Canonical footer = homepage variant (Shop column lists mirrors and lamps) | Adopted |
+| D11 | One listing template for all categories: mirrors-page card style, 3-column grid, facets defined per category in data | Adopted |
+| D12 | Listing pagination = numbered pages (crawlable); "Load more" deferred | Adopted |
+| D13 | Product page: "Ambient Luminescence Profile" uses the same option-chip style as Dimension; sticky buy bar appears after the main CTA scrolls out | Adopted |
+| D14 | Checkout is one page with three numbered sections (stepper is a progress indicator, not routes) | Adopted |
+| D15 | Unconfirmed commercial values (free white-glove threshold, add-on prices, COD token) are configuration/seed data, flagged in ROADMAP | Adopted |
+| D16 | Figma imagery used as development placeholders only; seed products are fixtures, not real catalogue | Adopted |
+| D17 | Logo renders as uppercase serif text (as in Figma) until a logo SVG is supplied | Interim |
+| D18 | Excluded from build: "Prototype flow" bar, AR/3D view (CTA hidden), live Instagram feed (static tiles) | Adopted |
+| D19 | Styling breakpoints: `sm 640 / md 768 / lg 1024 / xl 1280`; desktop design = `xl`. Content max-width 1152 + 64px gutters | Adopted |
+| D20 | Two repos: frontend `pinnacle-verve`, backend `pinnacle-verve-back` (owns the contract) | Adopted |
+| D21 | Figma's "Liberation Serif" (logo, card titles, H1s) is a missing-font artifact; all headings use Playfair Display | Adopted |
+| D22 | Catalogue pages: cached reads + `<Suspense>` around `await params` (no build-time API dependency). Cart/checkout/order pages are client-rendered | Adopted |
+| D23 | Facet filters are server-rendered `nofollow` links; filtered listings are `noindex` with canonical to the unfiltered URL | Adopted |
+| D24 | Orders are readable only by the session that placed them (until accounts, M5) | Adopted |
+| D25 | Nav/footer targets without approved design render a branded placeholder page (`src/content/site.ts → pendingPages`) instead of 404 | Interim |
+| D26 | Until Razorpay (B1), checkout shows a labelled "Test-mode gateway" dialog that drives the signed mock webhook | Interim |
