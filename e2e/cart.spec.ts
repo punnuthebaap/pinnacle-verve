@@ -3,7 +3,10 @@ import { expect, test } from "@playwright/test";
 test("bag page notes and enhancements carry through to the confirmed order", async ({ page }) => {
   await page.goto("/products/aurelia-arc-desk-lamp");
   await page.getByRole("button", { name: /Add to cart/ }).click();
-  await page.getByRole("dialog", { name: /Your Bag/ }).getByRole("link", { name: "View full bag" }).click();
+  await page
+    .getByRole("dialog", { name: /Your Bag/ })
+    .getByRole("link", { name: "View full bag" })
+    .click();
 
   await expect(page.getByRole("heading", { level: 1, name: "Your Curated Sanctuary" })).toBeVisible();
   const notes = page.getByRole("textbox", { name: /Mention specific wall substrates/ });

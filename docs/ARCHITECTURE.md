@@ -5,7 +5,7 @@ System-wide view and decision log. Backend internals: `pinnacle-verve-back/docs/
 ## System
 
 ```
-Browser ──► Next.js (this repo) ──/api/* rewrite──► Go API ──► PostgreSQL
+Browser ──► Next.js (this repo) ──/api/*, /media/* rewrites──► Go API ──► PostgreSQL
               │ server components fetch Go API directly (API_INTERNAL_URL)
 ```
 

@@ -7,7 +7,10 @@ test("guest completes a purchase", async ({ page }) => {
   await page.screenshot({ path: "e2e/.results/listing.png", fullPage: true });
 
   // Facet filter narrows the grid.
-  await page.getByRole("link", { name: /^Organic & Freeform/ }).first().click();
+  await page
+    .getByRole("link", { name: /^Organic & Freeform/ })
+    .first()
+    .click();
   await expect(page).toHaveURL(/filter=shape%3Aorganic-freeform/);
   await expect(page.getByRole("article")).toHaveCount(2);
 
@@ -62,7 +65,10 @@ test("guest completes a purchase", async ({ page }) => {
 test("failed payment releases the order and keeps the bag", async ({ page }) => {
   await page.goto("/products/zenith-minimalist-round");
   await page.getByRole("button", { name: /Add to cart/ }).click();
-  await page.getByRole("dialog", { name: /Your Bag/ }).getByRole("link", { name: /Proceed to secure checkout/ }).click();
+  await page
+    .getByRole("dialog", { name: /Your Bag/ })
+    .getByRole("link", { name: /Proceed to secure checkout/ })
+    .click();
   await page.getByLabel("Email for order updates").fill("collector@example.com");
   await page.getByLabel("Consignee full name").fill("Test Buyer");
   await page.getByLabel("Mobile number (+91)").fill("9876543210");

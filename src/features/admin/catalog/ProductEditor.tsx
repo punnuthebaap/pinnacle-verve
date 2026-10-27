@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
@@ -9,6 +8,7 @@ import { PageTitle } from "../AdminShell";
 import { can, useAdmin } from "../session";
 import { Field, NoticeBar, Panel, Select, TextArea, Toggle, type Notice } from "../ui";
 import { slugify } from "./format";
+import { ImagesEditor } from "./ImagesEditor";
 import { ListEditor } from "./ListEditor";
 import { AttributesEditor, RelatedEditor } from "./ProductLinks";
 import { VariantsEditor } from "./VariantsEditor";
@@ -144,17 +144,9 @@ export function ProductEditor({ id }: { id?: string }) {
         {product && (
           <>
             <VariantsEditor product={product} onSaved={onSaved} onError={onError} />
+            <ImagesEditor product={product} onSaved={onSaved} />
             <AttributesEditor product={product} facets={category?.facets ?? []} onSaved={onSaved} onError={onError} />
             <RelatedEditor product={product} onSaved={onSaved} onError={onError} />
-            <Panel title="Images" description="Upload and ordering arrive in the next release (A2b). Current images:">
-              <ul className="flex flex-wrap gap-3">
-                {product.images.map((img) => (
-                  <li key={img.id} className="rounded-card bg-sand relative size-24 overflow-hidden">
-                    <Image src={img.url} alt={img.alt} fill sizes="96px" className="object-cover" />
-                  </li>
-                ))}
-              </ul>
-            </Panel>
             <button type="button" onClick={reload} className="text-muted w-fit text-xs underline">
               Reload from server
             </button>

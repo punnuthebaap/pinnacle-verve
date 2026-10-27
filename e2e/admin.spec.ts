@@ -34,6 +34,11 @@ test("owner manages users, sees the audit log and signs out", async ({ page }) =
   await expect(page.getByRole("status")).toContainText("Account created");
   const row = page.getByRole("row").filter({ hasText: email });
   await expect(row).toContainText("Active");
+  await row.getByRole("button", { name: `Reset password for ${email}` }).click();
+  const reset = page.getByRole("dialog", { name: "Reset password for Catalogue Manager" });
+  await reset.getByLabel("New temporary password").fill("catalog-pass-456");
+  await reset.getByRole("button", { name: "Reset password" }).click();
+  await expect(page.getByRole("status")).toContainText(`Password reset for ${email}`);
   await row.getByRole("button", { name: `Disable ${email}` }).click();
   await expect(row).toContainText("Disabled");
 

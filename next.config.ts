@@ -16,7 +16,11 @@ const nextConfig: NextConfig = {
   },
   // Same-origin proxy: the browser only talks to Next.js, so the session cookie stays first-party.
   async rewrites() {
-    return [{ source: "/api/:path*", destination: `${apiOrigin}/api/:path*` }];
+    return [
+      { source: "/api/:path*", destination: `${apiOrigin}/api/:path*` },
+      // Uploaded product images (served by the API from local disk until a bucket/CDN is chosen, B9).
+      { source: "/media/:path*", destination: `${apiOrigin}/media/:path*` },
+    ];
   },
   async headers() {
     return [

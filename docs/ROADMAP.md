@@ -18,7 +18,7 @@ Status: ⬜ not started · 🟡 in progress · ✅ done · ⛔ blocked (see Bloc
 | # | Phase | Scope | Status |
 |---|---|---|---|
 | A1 | Access | Sign-in, roles (owner/catalog/orders/content), users, audit log, admin shell | ✅ API #5 · storefront #8 |
-| A2 | Catalogue | Categories, filters, products, variants/options, prices, stock, SKUs, image upload, specs/care/facts, badges, pairings; storefront cache revalidation | 🟡 A2a done (API #7 · storefront #9); A2b images next |
+| A2 | Catalogue | Categories, filters, products, variants/options, prices, stock, SKUs, image upload, specs/care/facts, badges, pairings; storefront cache revalidation | ✅ A2a (API #7 · storefront #9), A2b images (API #8 · storefront #10) |
 | A3 | Orders | Search, detail, fulfilment status, cancellations, late-capture follow-up | ⬜ |
 | A4 | Settings | White-glove threshold, add-ons, GST rate, payment methods, order expiry, WhatsApp number (env → DB) | ⬜ |
 | A5 | Reviews & marketing | Review moderation, newsletter export | ⬜ |

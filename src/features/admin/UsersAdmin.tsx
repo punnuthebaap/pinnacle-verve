@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { api, problemMessage, type Schemas } from "@/lib/api/client";
 import { PageTitle } from "./AdminShell";
 import { can, useAdmin, type AdminUser } from "./session";
+import { Modal } from "./ui";
 
 const ROLES: { value: Schemas["AdminRole"]; label: string }[] = [
   { value: "owner", label: "Owner — everything" },
@@ -19,6 +20,7 @@ export function UsersAdmin() {
   const { me } = useAdmin();
   const [users, setUsers] = useState<AdminUser[]>([]);
   const [message, setMessage] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
+  const [resetting, setResetting] = useState<AdminUser | null>(null);
 
   const load = useCallback(async () => {
     const { data, error } = await api.GET("/admin/users");
@@ -135,14 +137,7 @@ export function UsersAdmin() {
                     {u.isActive ? "Disable" : "Enable"}
                     <span className="sr-only"> {u.email}</span>
                   </button>
-                  <button
-                    type="button"
-                    className="text-xs underline underline-offset-4"
-                    onClick={() => {
-                      const pw = window.prompt(`New temporary password for ${u.email} (at least 12 characters):`);
-                      if (pw) void update(u.id, { password: pw }, `Password reset for ${u.email}.`);
-                    }}
-                  >
+                  <button type="button" className="text-xs underline underline-offset-4" onClick={() => setResetting(u)}>
                     Reset password<span className="sr-only"> for {u.email}</span>
                   </button>
                 </td>
@@ -182,6 +177,41 @@ export function UsersAdmin() {
           Create account
         </Button>
       </form>
+
+      {resetting && (
+        <Modal title={`Reset password for ${resetting.name}`} onClose={() => setResetting(null)}>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              const password = String(new FormData(e.currentTarget).get("password"));
+              const u = resetting;
+              setResetting(null);
+              void update(u.id, { password }, `Password reset for ${u.email}. Share it securely; they're signed out everywhere.`);
+            }}
+            className="flex flex-col gap-4"
+          >
+            <label className="flex flex-col gap-1.5">
+              <span className="label-caps text-muted">New temporary password</span>
+              <input
+                name="password"
+                type="password"
+                required
+                minLength={12}
+                autoComplete="new-password"
+                autoFocus
+                className="bg-sand h-[2.75rem] px-3 text-sm"
+              />
+              <span className="text-2xs text-muted">At least 12 characters. Ask them to change it after signing in.</span>
+            </label>
+            <div className="flex justify-end gap-2">
+              <Button variant="secondary" onClick={() => setResetting(null)}>
+                Cancel
+              </Button>
+              <Button type="submit">Reset password</Button>
+            </div>
+          </form>
+        </Modal>
+      )}
     </>
   );
 }
