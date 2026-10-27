@@ -8,6 +8,7 @@ export type ListingQuery = {
   filter: string[];
   sort?: "featured" | "price_asc" | "price_desc" | "rating" | "newest";
   page: number;
+  /** Whole rupees (URL-friendly); converted to paise for the API. */
   minPrice?: number;
   maxPrice?: number;
   inStock?: boolean;
@@ -46,8 +47,8 @@ export async function getProducts(q: ListingQuery) {
         sort: q.sort,
         page: q.page,
         pageSize: PAGE_SIZE,
-        minPrice: q.minPrice,
-        maxPrice: q.maxPrice,
+        minPrice: q.minPrice === undefined ? undefined : q.minPrice * 100,
+        maxPrice: q.maxPrice === undefined ? undefined : q.maxPrice * 100,
         inStock: q.inStock,
       },
     },

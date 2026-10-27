@@ -13,7 +13,7 @@ export function parseListing(category: string, sp: Search): ListingQuery {
   const page = Number.parseInt(list(sp.page)[0] ?? "1", 10);
   const num = (v: string | undefined) => {
     const n = Number.parseInt(v ?? "", 10);
-    return Number.isFinite(n) && n >= 0 ? n : undefined;
+    return Number.isFinite(n) && n >= 0 && n <= 10_000_000 ? n : undefined;
   };
   return {
     category,
@@ -38,6 +38,25 @@ export function listingHref(q: ListingQuery, patch: Partial<ListingQuery> = {}):
   if (next.page > 1) p.set("page", String(next.page));
   const s = p.toString();
   return `/collections/${next.category}${s ? `?${s}` : ""}`;
+}
+
+/** Removable chips for every active refinement (facets, price, stock), each linking to the URL without it. */
+export function activeRefinements(q: ListingQuery, labels: Map<string, string>, rupees: (n: number) => string) {
+  const out: { key: string; label: string; href: string }[] = q.filter.map((f) => {
+    const [key, value] = f.split(":");
+    return { key: f, label: labels.get(f) ?? value, href: toggleFilter(q, key, value) };
+  });
+  if (q.minPrice !== undefined || q.maxPrice !== undefined) {
+    const label =
+      q.minPrice !== undefined && q.maxPrice !== undefined
+        ? `${rupees(q.minPrice)} – ${rupees(q.maxPrice)}`
+        : q.maxPrice !== undefined
+          ? `Under ${rupees(q.maxPrice)}`
+          : `Over ${rupees(q.minPrice!)}`;
+    out.push({ key: "price", label, href: listingHref(q, { minPrice: undefined, maxPrice: undefined, page: 1 }) });
+  }
+  if (q.inStock) out.push({ key: "stock", label: "In Stock", href: listingHref(q, { inStock: undefined, page: 1 }) });
+  return out;
 }
 
 export function toggleFilter(q: ListingQuery, key: string, value: string, single = false): string {
