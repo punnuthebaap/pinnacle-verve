@@ -37,5 +37,5 @@ _Last updated: 2026-10-27 · Current milestone: M2 (next)_
 
 ## Next steps (in order)
 
-1. M2 PDP: spec accordion + dimension card, care cards, reviews summary (needs reviews API + table), pairs-well-with (needs related-products API), sticky buy bar.
-3. When Figma access returns: fetch design context for PDP right column (145:11228), cart drawer (145:12504), checkout (145:12680) and do a pixel pass.
+1. M3 home sections from `src/content` (hero, pillars, collections bento, best sellers, rooms, pairings, craftsmanship, size-guide banner, testimonials, UGC strip).
+2. When Figma access returns: fetch design context for PDP right column (145:11228), cart drawer (145:12504), checkout (145:12680) and do a pixel pass.
