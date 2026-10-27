@@ -23,13 +23,13 @@ _Last updated: 2026-10-27 · Current milestone: M2 (next)_
 ## M2 progress
 
 - ✅ Step 1 — listing: collapsible facet groups, price-range + in-stock form (rupees in URL, paise to API), removable chips for every refinement, editorial interstitial + custom-quote card in grid (first page), guarantees strip. E2E: `e2e/listing.spec.ts`.
-- ⬜ Step 2 — PDP lower sections (spec sheet, care, reviews, pairs-well-with, sticky bar).
+- ✅ Step 2 — PDP lower sections: spec sheet (drawing + facts + accordion), care grid, reviews summary + written reviews, "Pairs Well With" with add-to-bag, sticky quick-order bar. Needs API PR "product content, reviews and related products". E2E: `e2e/product.spec.ts`.
+- ⬜ Remaining M2: real-living-spaces gallery and gallery zoom (need Figma assets, B10), pincode check (B5), carousel arrows for >3 pairings, reviews pagination.
 
 ## Known issues / gaps
 
 - Pixel-level details not yet verified for sections Figma MCP couldn't return (B10).
 - Listing: grid/list density toggle not built (low value until mobile designs).
-- PDP lower sections (spec sheet, real spaces, care, reviews, pairs-well-with, sticky bar) not built (M2).
 - Cart drawer: no "save to vault"/enhancements; COD disabled; express-pay buttons absent (M4).
 - Tailwind "canonical class" editor hints (e.g. `leading-[22px]` → `leading-5.5`) are style-only; not yet normalised.
 - E2E depends on seeded stock; reseed the backend between repeated runs.
@@ -39,4 +39,3 @@ _Last updated: 2026-10-27 · Current milestone: M2 (next)_
 
 1. M2 PDP: spec accordion + dimension card, care cards, reviews summary (needs reviews API + table), pairs-well-with (needs related-products API), sticky buy bar.
 3. When Figma access returns: fetch design context for PDP right column (145:11228), cart drawer (145:12504), checkout (145:12680) and do a pixel pass.
-4. M3 home sections from `src/content`.
