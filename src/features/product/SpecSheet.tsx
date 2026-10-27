@@ -9,7 +9,7 @@ export function SpecSheet({ product, drawing }: { product: ProductDetail; drawin
     <section className="bg-sand py-20" aria-labelledby="spec-title">
       <div className="page-frame flex flex-col gap-12">
         <SectionHeading id="spec-title" eyebrow="Architectural Spec Sheet" title="Engineered with Sculptural Precision." />
-        <div className="grid gap-6 lg:grid-cols-[380px_1fr]">
+        <div className="grid gap-6 lg:grid-cols-[calc(var(--spacing)*95)_1fr]">
           {(drawing || product.facts.length > 0) && (
             <div className="flex flex-col gap-4 rounded-card bg-white p-6 shadow-card">
               <p className="label-caps tracking-[0.05em] text-ink">Profile elevation &amp; cleat center</p>
@@ -22,7 +22,7 @@ export function SpecSheet({ product, drawing }: { product: ProductDetail; drawin
                 <dl className="grid grid-cols-2 gap-2">
                   {product.facts.map((f) => (
                     <div key={f.label} className="flex flex-col bg-sand px-3 py-2">
-                      <dt className="text-[11px] text-muted">{f.label}</dt>
+                      <dt className="text-2xs text-muted">{f.label}</dt>
                       <dd className="text-sm font-semibold text-ink">{f.value}</dd>
                     </div>
                   ))}
@@ -40,9 +40,9 @@ export function SpecSheet({ product, drawing }: { product: ProductDetail; drawin
                   </span>
                 </summary>
                 <div className="flex flex-col gap-3 px-5 pb-5">
-                  <p className="text-sm leading-[22px] text-body">{s.body}</p>
+                  <p className="text-sm leading-[1.375rem] text-body">{s.body}</p>
                   {s.bullets.length > 0 && (
-                    <ul className="flex flex-col gap-1 text-xs leading-[18px] text-muted">
+                    <ul className="flex flex-col gap-1 text-xs leading-[1.125rem] text-muted">
                       {s.bullets.map((b) => (
                         <li key={b} className="flex gap-2">
                           <span aria-hidden className="mt-1.5 size-1 shrink-0 rounded-full bg-gold" />

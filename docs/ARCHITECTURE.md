@@ -60,4 +60,5 @@ Rules: primitives never fetch data; features compose primitives; pages compose f
 | D27 | Product ratings are derived from published reviews (rating-only reviews allowed); cards and the review breakdown use the same source | Adopted |
 | D29 | Homepage collection CTAs omit hard-coded item counts (Figma "(14)" etc. would go stale); best sellers are live top-rated products per tab | Adopted |
 | D30 | Homepage imagery reuses product photography until editorial images are supplied; the curator note sits above the hero price label instead of covering it | Interim |
+| D31 | Fluid sizing uses **vmin** (owner request): `--spacing`, gutters and headings are vmin `clamp()`s calibrated to the Figma value at vmin ≥ 720 and shrinking on phones. Body text and tap targets stay in rem (zoom/accessibility, iOS input zoom); breakpoints stay width-based. A unit test forbids px arbitrary classes | Adopted |
 | D28 | Product-page sections render only when their data exists (spec, care, reviews, pairings), so products without rich content stay clean | Adopted |

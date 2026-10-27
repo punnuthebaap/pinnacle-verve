@@ -12,7 +12,7 @@ import { toggleFilter } from "./listing-params";
 export function FilterSidebar({ facets, query }: { facets: CategoryDetail["facets"]; query: ListingQuery }) {
   return (
     <aside aria-label="Filters" className="flex flex-col gap-4">
-      <h2 className="font-display text-[22px] text-ink">Filter Archive</h2>
+      <h2 className="font-display text-h3 text-ink">Filter Archive</h2>
       {facets.map((facet) => {
         const single = facet.kind === "single";
         return (
@@ -39,7 +39,7 @@ export function FilterSidebar({ facets, query }: { facets: CategoryDetail["facet
                         {checked && <span className="sr-only"> (selected, activate to remove)</span>}
                       </span>
                       {v.swatchHex && <span aria-hidden className="size-2.5 rounded-full ring-1 ring-line" style={{ backgroundColor: v.swatchHex }} />}
-                      <span className="text-[11px] text-muted">({v.count})</span>
+                      <span className="text-2xs text-muted">({v.count})</span>
                     </Link>
                   </li>
                 );
@@ -72,7 +72,7 @@ export function FilterSidebar({ facets, query }: { facets: CategoryDetail["facet
 
       <div className="flex flex-col gap-2 bg-ink p-4 text-mist">
         <p className="label-caps text-gold">Atelier Consultation</p>
-        <p className="text-xs leading-[18px]">Unsure about sizing or wall weight loads? Send an image of your space to our Bangalore design studio.</p>
+        <p className="text-xs leading-[1.125rem]">Unsure about sizing or wall weight loads? Send an image of your space to our Bangalore design studio.</p>
       </div>
     </aside>
   );
@@ -95,7 +95,7 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
 function PriceInput({ name, label, value }: { name: string; label: string; value?: number }) {
   return (
     <label className="flex min-w-0 flex-1 flex-col gap-1">
-      <span className="text-[10px] tracking-[0.05em] text-muted uppercase">{label}</span>
+      <span className="text-3xs tracking-[0.05em] text-muted uppercase">{label}</span>
       <input
         type="number"
         name={name}
@@ -103,7 +103,7 @@ function PriceInput({ name, label, value }: { name: string; label: string; value
         step={500}
         inputMode="numeric"
         defaultValue={value}
-        className="h-8 w-full border border-line-strong bg-white px-2 text-xs text-ink"
+        className="h-[2rem] w-full border border-line-strong bg-white px-2 text-xs text-ink"
       />
     </label>
   );

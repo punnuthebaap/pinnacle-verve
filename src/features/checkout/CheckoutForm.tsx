@@ -91,7 +91,7 @@ export function CheckoutForm() {
   return (
     <div className="bg-canvas">
       <div className="border-b border-line bg-sand">
-        <div className="page-frame flex h-12 items-center justify-between label-caps text-muted">
+        <div className="page-frame flex h-[3rem] items-center justify-between label-caps text-muted">
           <Link href="/cart" className="hover:text-ink">
             ← Return to curated bag
           </Link>
@@ -101,7 +101,7 @@ export function CheckoutForm() {
         </div>
       </div>
 
-      <form onSubmit={onSubmit} className="page-frame grid gap-10 py-10 lg:grid-cols-[1fr_400px]">
+      <form onSubmit={onSubmit} className="page-frame grid gap-10 py-10 lg:grid-cols-[1fr_calc(var(--spacing)*100)]">
         <div className="flex flex-col gap-10">
           <Step n={1} title="Curated Sanctuary Delivery">
             <div className="grid gap-4 bg-white p-6 shadow-chip sm:grid-cols-2">
@@ -122,7 +122,7 @@ export function CheckoutForm() {
               <Field label="City / District" name="city" autoComplete="address-level2" required minLength={2} maxLength={80} />
               <label className="flex flex-col gap-1.5">
                 <span className="label-caps text-muted">State</span>
-                <select name="state" required autoComplete="address-level1" defaultValue="" className="h-12 bg-sand px-4 text-sm text-ink">
+                <select name="state" required autoComplete="address-level1" defaultValue="" className="h-[3rem] bg-sand px-4 text-sm text-ink">
                   <option value="" disabled>
                     Select state
                   </option>
@@ -153,7 +153,7 @@ export function CheckoutForm() {
                 <p className="flex justify-between label-caps text-ink">
                   Reinforced timber crating <span className="text-bronze">Complimentary</span>
                 </p>
-                <p className="text-xs leading-[18px] text-muted">High-density expanded polyethylene foam and zero-deflection timber box.</p>
+                <p className="text-xs leading-[1.125rem] text-muted">High-density expanded polyethylene foam and zero-deflection timber box.</p>
               </div>
               {mount && (
                 <label className="flex cursor-pointer flex-col gap-2 bg-white p-5 shadow-chip has-[:checked]:ring-2 has-[:checked]:ring-ink">
@@ -161,7 +161,7 @@ export function CheckoutForm() {
                     {mount.name}
                     <input type="checkbox" checked={mountSelected} disabled={busy} onChange={(e) => setAddons(e.target.checked ? [WALL_MOUNT] : [])} className="size-4 accent-ink" />
                   </span>
-                  <span className="text-xs leading-[18px] text-muted">{mount.description}</span>
+                  <span className="text-xs leading-[1.125rem] text-muted">{mount.description}</span>
                   <span className="text-sm font-semibold text-ink">+{formatPaise(mount.pricePaise)}</span>
                 </label>
               )}
@@ -243,7 +243,7 @@ function Field({ label, className = "", ...props }: { label: string } & React.Co
   return (
     <label className={`flex flex-col gap-1.5 ${className}`}>
       <span className="label-caps text-muted">{label}</span>
-      <input {...props} className="h-12 bg-sand px-4 text-sm text-ink placeholder:text-muted user-invalid:outline-2 user-invalid:outline-danger" />
+      <input {...props} className="h-[3rem] bg-sand px-4 text-sm text-ink placeholder:text-muted user-invalid:outline-2 user-invalid:outline-danger" />
     </label>
   );
 }

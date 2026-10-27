@@ -5,6 +5,9 @@ export default defineConfig({
   testDir: "./e2e",
   outputDir: "./e2e/.results",
   fullyParallel: false,
+  // Specs share one seeded database (stock, carts), so run them serially; allow for cold caches.
+  workers: 1,
+  expect: { timeout: 10_000 },
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? "github" : "list",
   use: {

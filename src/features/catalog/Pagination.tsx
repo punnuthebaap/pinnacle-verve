@@ -6,7 +6,7 @@ import { listingHref } from "./listing-params";
 export function Pagination({ query, total, pageSize }: { query: ListingQuery; total: number; pageSize: number }) {
   const pages = Math.ceil(total / pageSize);
   if (pages <= 1) return null;
-  const cell = "grid size-8 place-items-center text-xs";
+  const cell = "grid size-[2rem] place-items-center text-xs";
   return (
     <nav aria-label="Pagination" className="flex items-center gap-2">
       {query.page > 1 && (

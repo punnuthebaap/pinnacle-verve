@@ -70,7 +70,7 @@ async function ProductView({ params }: PageProps<"/products/[slug]">) {
         </div>
       </div>
 
-      <section className="page-frame grid gap-12 py-10 lg:grid-cols-[1fr_minmax(0,500px)]">
+      <section className="page-frame grid gap-12 py-10 lg:grid-cols-[1fr_minmax(0,calc(var(--spacing)*125))]">
         <ProductGallery images={p.images} badges={p.badges} name={p.name} />
         <div className="flex flex-col gap-6">
           <div className="flex flex-col gap-2">
@@ -80,7 +80,7 @@ async function ProductView({ params }: PageProps<"/products/[slug]">) {
               </p>
             )}
             <h1 className="font-display text-h1 text-ink">{p.name}</h1>
-            {(p.description || p.subtitle) && <p className="text-sm leading-[22px] text-body">{p.description || p.subtitle}</p>}
+            {(p.description || p.subtitle) && <p className="text-sm leading-[1.375rem] text-body">{p.description || p.subtitle}</p>}
             <Rating avg={p.ratingAvg} count={p.ratingCount} />
           </div>
           <PurchasePanel product={p} />
@@ -100,7 +100,7 @@ async function ProductView({ params }: PageProps<"/products/[slug]">) {
               {p.features.map((f) => (
                 <li key={f.title} className="flex flex-col gap-2 rounded-card bg-sand p-6 shadow-chip">
                   <h3 className="text-base font-medium text-ink">{f.title}</h3>
-                  <p className="text-xs leading-[18px] text-muted">{f.body}</p>
+                  <p className="text-xs leading-[1.125rem] text-muted">{f.body}</p>
                 </li>
               ))}
             </ul>

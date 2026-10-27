@@ -4,7 +4,7 @@ import { formatPaise } from "@/lib/format";
 /** Server-computed totals. The client never calculates money. */
 export function CartSummary({ totals, addons = [] }: { totals: Schemas["Totals"]; addons?: Schemas["Addon"][] }) {
   return (
-    <dl className="flex flex-col gap-1.5 text-xs leading-[18px]">
+    <dl className="flex flex-col gap-1.5 text-xs leading-[1.125rem]">
       <Row label="Subtotal" value={formatPaise(totals.subtotalPaise)} />
       {totals.discountPaise > 0 && <Row label="Collector discount" value={`−${formatPaise(totals.discountPaise)}`} accent />}
       {addons.map((a) => (

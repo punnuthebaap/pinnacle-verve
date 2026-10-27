@@ -10,9 +10,9 @@ import { getProduct } from "@/features/catalog/data";
 export function Hero() {
   return (
     <section className="bg-sand" aria-labelledby="hero-title">
-      <div className="page-frame grid items-center gap-12 py-16 lg:grid-cols-[1fr_minmax(0,560px)] lg:py-20">
+      <div className="page-frame grid items-center gap-12 py-16 lg:grid-cols-[1fr_minmax(0,calc(var(--spacing)*140))] lg:py-20">
         <div className="flex flex-col gap-6">
-          <p className="flex w-fit items-center gap-2 rounded-pill bg-white px-3 py-1 label-caps text-[10px] text-ink shadow-chip">
+          <p className="flex w-fit items-center gap-2 rounded-pill bg-white px-3 py-1 label-caps text-3xs text-ink shadow-chip">
             <span aria-hidden className="size-1.5 rounded-full bg-gold" />
             {hero.badge}
           </p>
@@ -46,9 +46,9 @@ export function Hero() {
           </div>
           {/* Moved to the upper edge: in Figma it overlaps the price label and hides the product name. */}
           <figure className="absolute top-12 -left-10 max-w-60 rounded-card bg-white p-4 shadow-card max-lg:hidden">
-            <figcaption className="label-caps text-[10px] text-gold">Curator&apos;s note</figcaption>
-            <blockquote className="mt-2 text-xs leading-[18px] text-ink italic">“{hero.curatorNote.quote}”</blockquote>
-            <p className="mt-2 text-[10px] tracking-[0.05em] text-muted uppercase">{hero.curatorNote.author}</p>
+            <figcaption className="label-caps text-3xs text-gold">Curator&apos;s note</figcaption>
+            <blockquote className="mt-2 text-xs leading-[1.125rem] text-ink italic">“{hero.curatorNote.quote}”</blockquote>
+            <p className="mt-2 text-3xs tracking-[0.05em] text-muted uppercase">{hero.curatorNote.author}</p>
           </figure>
         </div>
       </div>
@@ -67,7 +67,7 @@ async function FeaturedPrice() {
     >
       <span className="flex flex-col">
         <span className="font-display text-lg text-ink">{p.name}</span>
-        {p.sizeLabel && <span className="text-[11px] text-muted">{p.sizeLabel}</span>}
+        {p.sizeLabel && <span className="text-2xs text-muted">{p.sizeLabel}</span>}
       </span>
       <Price pricePaise={p.pricePaise} mrpPaise={p.mrpPaise} showDiscount={false} />
     </Link>

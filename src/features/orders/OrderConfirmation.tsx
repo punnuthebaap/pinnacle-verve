@@ -59,7 +59,7 @@ export function OrderConfirmation({ orderRef }: { orderRef: string }) {
       <header className="flex flex-col items-center gap-4 text-center" aria-live="polite">
         {state === "paid" && (
           <>
-            <p className="rounded-pill bg-sand px-4 py-1.5 label-caps text-[10px] text-ink">Payment verified • Atelier commission created</p>
+            <p className="rounded-pill bg-sand px-4 py-1.5 label-caps text-3xs text-ink">Payment verified • Atelier commission created</p>
             <h1 className="max-w-3xl font-display text-h1 text-ink">Thank you, {a.fullName}. Your order is confirmed.</h1>
           </>
         )}
@@ -79,7 +79,7 @@ export function OrderConfirmation({ orderRef }: { orderRef: string }) {
         </p>
       </header>
 
-      <div className="grid gap-6 lg:grid-cols-[1fr_380px]">
+      <div className="grid gap-6 lg:grid-cols-[1fr_calc(var(--spacing)*95)]">
         <section className="flex flex-col gap-4 bg-white p-8 shadow-card" aria-labelledby="items-title">
           <h2 id="items-title" className="font-display text-h3 text-ink">
             Commissioned Pieces ({order.items.reduce((n, i) => n + i.quantity, 0)})

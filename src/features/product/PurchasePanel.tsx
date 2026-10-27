@@ -51,7 +51,7 @@ export function PurchasePanel({ product }: { product: ProductDetail }) {
             Save {formatPaise(saving)}
           </p>
         )}
-        <p className="text-xs leading-[18px] text-muted">Inclusive of all taxes ({product.gstRatePercent}% GST) and transit wooden crate packing.</p>
+        <p className="text-xs leading-[1.125rem] text-muted">Inclusive of all taxes ({product.gstRatePercent}% GST) and transit wooden crate packing.</p>
       </div>
 
       {product.options.map((opt) => (
@@ -81,7 +81,7 @@ export function PurchasePanel({ product }: { product: ProductDetail }) {
                   {opt.kind === "swatch" ? (
                     <span
                       title={val.label}
-                      className="block size-9 rounded-pill border-2 border-white ring-1 ring-line-strong peer-checked:ring-2 peer-checked:ring-ink peer-focus-visible:outline-2 peer-focus-visible:outline-gold"
+                      className="block size-[2.25rem] rounded-pill border-2 border-white ring-1 ring-line-strong peer-checked:ring-2 peer-checked:ring-ink peer-focus-visible:outline-2 peer-focus-visible:outline-gold"
                       style={{ backgroundColor: val.swatchHex }}
                     >
                       <span className="sr-only">{val.label}</span>
@@ -89,8 +89,8 @@ export function PurchasePanel({ product }: { product: ProductDetail }) {
                   ) : (
                     <span className="flex min-w-28 flex-col gap-0.5 rounded-card border border-line-strong bg-white px-3 py-2.5 text-left peer-checked:border-ink peer-checked:bg-ink peer-checked:text-canvas peer-focus-visible:outline-2 peer-focus-visible:outline-gold">
                       <span className="label-caps">{val.label}</span>
-                      {val.detail && <span className="text-[11px] opacity-80">{val.detail}</span>}
-                      {opt.code === "dimension" && price !== undefined && <span className="text-[11px] font-semibold">{formatPaise(price)}</span>}
+                      {val.detail && <span className="text-2xs opacity-80">{val.detail}</span>}
+                      {opt.code === "dimension" && price !== undefined && <span className="text-2xs font-semibold">{formatPaise(price)}</span>}
                     </span>
                   )}
                 </label>
@@ -129,7 +129,7 @@ export function PurchasePanel({ product }: { product: ProductDetail }) {
             )}
             <div className="min-w-0">
               <p className="truncate text-base text-ink">{product.name}</p>
-              {variantLabel && <p className="truncate text-[10px] tracking-[0.05em] text-muted uppercase">Selected: {variantLabel}</p>}
+              {variantLabel && <p className="truncate text-3xs tracking-[0.05em] text-muted uppercase">Selected: {variantLabel}</p>}
             </div>
           </div>
           <div className="flex items-center gap-4">

@@ -30,26 +30,26 @@ export function CartDrawer() {
       onClose={close}
       onClick={(e) => e.target === ref.current && close()}
       aria-labelledby="bag-title"
-      className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-[420px] bg-white p-0 shadow-drawer backdrop:bg-ink/40 backdrop:backdrop-blur-[2px]"
+      className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-105 bg-white p-0 shadow-drawer backdrop:bg-ink/40 backdrop:backdrop-blur-[2px]"
     >
       <div className="flex h-full flex-col">
         <div className="flex items-center justify-between border-b border-line px-6 py-5">
-          <h2 id="bag-title" className="flex items-center gap-2 font-display text-[22px] text-ink">
+          <h2 id="bag-title" className="flex items-center gap-2 font-display text-h3 text-ink">
             Your Bag
             <span className="grid size-6 place-items-center rounded-full bg-sand text-xs font-semibold">{cart?.itemCount ?? 0}</span>
           </h2>
-          <button type="button" onClick={close} aria-label="Close bag" className="grid size-10 place-items-center rounded-full bg-sand hover:bg-stone">
+          <button type="button" onClick={close} aria-label="Close bag" className="grid size-[2.5rem] place-items-center rounded-full bg-sand hover:bg-stone">
             <span aria-hidden className="text-lg leading-none">×</span>
           </button>
         </div>
 
         {!empty && wg && (
           <div className="mx-6 mt-4 rounded-card bg-sand p-4">
-            <p className="flex justify-between label-caps text-[10px]">
+            <p className="flex justify-between label-caps text-3xs">
               <span className="text-gold">White-Glove Tier</span>
               <span className="text-ink">{progress}% achieved</span>
             </p>
-            <p className="mt-2 text-xs leading-[18px] text-body">
+            <p className="mt-2 text-xs leading-[1.125rem] text-body">
               {wg.remainingPaise > 0
                 ? `You are ${formatPaise(wg.remainingPaise)} away from complimentary Pan-India white-glove installation.`
                 : "Complimentary Pan-India white-glove installation unlocked."}

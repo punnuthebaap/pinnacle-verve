@@ -24,7 +24,7 @@ export function PairsWellWith({ items }: { items: ProductSummary[] }) {
                 )}
               </div>
               <div className="flex flex-col gap-1 px-2">
-                {p.materialLabel && <p className="text-[10px] tracking-[0.05em] text-muted uppercase">{p.materialLabel}</p>}
+                {p.materialLabel && <p className="text-3xs tracking-[0.05em] text-muted uppercase">{p.materialLabel}</p>}
                 <h3 className="text-base font-medium text-ink">
                   <Link href={`/products/${p.slug}`} className="hover:underline">
                     {p.name}
