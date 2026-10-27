@@ -17,6 +17,8 @@ Read first: `HANDOFF.md` (current state), `docs/ARCHITECTURE.md` (decision log),
 - Catalogue reads: cached helpers in `src/features/catalog/data.ts` (`"use cache"` + `cacheLife`). Pages await `params` inside `<Suspense>` so builds never need the API.
 - Cart/checkout/order: client components via `api` (same-origin `/api/v1`). Session cookie is httpOnly; never read it in JS.
 - Next 16 keeps previous routes mounted (hidden). Close modal `<dialog>`s on unmount; in Playwright prefer role locators (they skip hidden nodes).
+- While a Suspense boundary streams, the DOM briefly holds a hidden duplicate (`div[hidden]#S:n`) for ~1–2s; `getByLabel`/`getByText` can match both. Use role locators or `.filter({ visible: true })`.
+- `npm run typecheck` runs `next typegen` first (route types like `PageProps` are generated); before opening a PR, reproduce CI in a clean clone.
 - Copy/navigation lives in `src/content/site.ts`.
 
 ## Constraints

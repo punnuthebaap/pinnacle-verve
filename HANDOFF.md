@@ -20,10 +20,15 @@ _Last updated: 2026-10-27 · Current milestone: M2 (next)_
 - `npx playwright test` against `next start` + seeded API: 3 passed (purchase, failed payment keeps bag, PIN validation).
 - Visual check vs Figma at 1280px: listing and product match layout/typography closely; remaining differences listed below.
 
+## M2 progress
+
+- ✅ Step 1 — listing: collapsible facet groups, price-range + in-stock form (rupees in URL, paise to API), removable chips for every refinement, editorial interstitial + custom-quote card in grid (first page), guarantees strip. E2E: `e2e/listing.spec.ts`.
+- ⬜ Step 2 — PDP lower sections (spec sheet, care, reviews, pairs-well-with, sticky bar).
+
 ## Known issues / gaps
 
 - Pixel-level details not yet verified for sections Figma MCP couldn't return (B10).
-- Listing: facet groups not collapsible; no price-range/in-stock UI (API supports both); grid/list toggle not built.
+- Listing: grid/list density toggle not built (low value until mobile designs).
 - PDP lower sections (spec sheet, real spaces, care, reviews, pairs-well-with, sticky bar) not built (M2).
 - Cart drawer: no "save to vault"/enhancements; COD disabled; express-pay buttons absent (M4).
 - Tailwind "canonical class" editor hints (e.g. `leading-[22px]` → `leading-5.5`) are style-only; not yet normalised.
@@ -32,7 +37,6 @@ _Last updated: 2026-10-27 · Current milestone: M2 (next)_
 
 ## Next steps (in order)
 
-1. M2 listing: collapsible facet groups, price range + in-stock controls, editorial in-grid cards (custom-quote card), guarantees strip.
-2. M2 PDP: spec accordion + dimension card, care cards, reviews summary (needs reviews API + table), pairs-well-with (needs related-products API), sticky buy bar.
+1. M2 PDP: spec accordion + dimension card, care cards, reviews summary (needs reviews API + table), pairs-well-with (needs related-products API), sticky buy bar.
 3. When Figma access returns: fetch design context for PDP right column (145:11228), cart drawer (145:12504), checkout (145:12680) and do a pixel pass.
 4. M3 home sections from `src/content`.
