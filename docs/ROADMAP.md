@@ -1,0 +1,31 @@
+# Roadmap
+
+Status: ⬜ not started · 🟡 in progress · ✅ done · ⛔ blocked (see Blockers)
+
+| # | Milestone | Scope | Acceptance | Status |
+|---|---|---|---|---|
+| M0 | Foundations | Repos, tooling, CI, migrations, OpenAPI contract, tokens, fonts, layout primitives, header/footer/newsletter, docs | CI config green locally; header/footer match Figma at 1280px | ✅ 2026-10-27 |
+| M1 | Purchase slice | Seeded catalogue → listing (facets, sort, pagination) → product variants → cart + drawer → checkout (guest, address, add-on, server pricing) → mock payment + signed webhook → confirmation | Go integration test + Playwright purchase/failed-payment specs pass against real API + DB | ✅ 2026-10-27 |
+| M2 | Listing/product complete | Collapsible facet groups, price-range + in-stock filters UI, grid/list toggle, PDP thumbnails zoom, spec accordion + dimension drawing, real-spaces gallery, care cards, reviews (read), pincode check (B5), pairs-well-with, sticky buy bar, editorial in-grid cards, guarantees strip | Visual match to Figma (pixel pass needs Figma access, B10) | ⬜ next |
+| M3 | Home + editorial | All home sections from typed content | Visual match; Lighthouse ≥ 90 perf/SEO/a11y | ⬜ |
+| M4 | Checkout complete | Designed cart page (notes, enhancements, save-for-later), coupons, express pay buttons, saved addresses, COD (B4), Razorpay (B1), pending-order expiry, invoices (B3), email/SMS (B2), order timeline | Pricing/tax unit tests; idempotent webhooks; correct invoices | ⛔ partly |
+| M5 | Accounts & support | OTP login, addresses, orders, wishlist, search, custom-quote form | Defined once designs exist | ⛔ designs |
+| M6 | Responsive | Apply approved tablet/mobile designs | No horizontal scroll; ≥44px targets | ⛔ B8 |
+| M7 | Launch | Security review, rate limiting, a11y audit, SEO (sitemap, OG), observability, deploy | Launch checklist passes | ⬜ |
+
+Critical path: M2 → (Razorpay credentials) → M4 → M7. M3 can run in parallel with M2.
+
+## Blockers — business facts needed (only the listed feature waits)
+
+| ID | Needed | Affects | Interim behaviour |
+|---|---|---|---|
+| B1 | Razorpay account + test keys; approval for custom UPI (QR/VPA) checkout | Real payments (M4) | Mock provider + test-mode gateway dialog |
+| B2 | SMS/email providers + sender identity (DLT registration for SMS) | OTP login, notifications | None sent |
+| B3 | GST registration state, HSN codes, invoice series format | CGST/SGST vs IGST split, tax invoice PDF | Single "GST included" line (18% per product) |
+| B4 | Confirmed commercial values: free white-glove threshold, wall-mount price (₹499 vs ₹999), care-kit price, COD advance token, coupon rules, EMI provider | Cart/checkout rules | Env config + seed data (threshold ₹15,000, mount ₹499); COD disabled |
+| B5 | Pincode serviceability source + delivery SLAs | Pincode check, ETA | Format validation only |
+| B6 | Real catalogue data, product photography (Figma images are 512px), logo SVG/font | Launch content | 13 Figma placeholder fixtures |
+| B7 | Legal pages (privacy, terms, returns, transit insurance) | Footer links | Placeholder pages |
+| B8 | Tablet/mobile designs | M6 | Responsive foundations only |
+| B9 | Hosting account/region | Deploy (M7) | Local + CI only |
+| B10 | Figma MCP call limit (Starter plan) reached on 2026-10-27 | Exact values for un-inspected sections (home, PDP lower sections, cart drawer, checkout, confirmation) | Built from screenshots + extracted tokens; pixel pass when access returns or plan is upgraded |

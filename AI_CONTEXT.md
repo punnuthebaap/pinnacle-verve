@@ -1,0 +1,26 @@
+# AI context — frontend
+
+Read first: `HANDOFF.md` (current state), `docs/ARCHITECTURE.md` (decision log), `AGENTS.md` (Next 16 differs from training data — read `node_modules/next/dist/docs/` before using unfamiliar APIs).
+
+## Facts
+
+- Two repos side by side: this one (Next.js) and `../pinnacle-verve-back` (Go API, owns `openapi/openapi.yaml`).
+- Design source: Figma file `D8uTpyptQ48jZ33xRLUKfb` — 7 desktop frames at 1280px (Home 145:9640, Mirrors PLP 145:10434, PDP 145:11201, Cart drawer 145:12100, Checkout 145:12678, Confirmation 145:13359, Lamps PLP 145:13865). It is an HTML import: no components/variables; tokens were extracted into `src/app/globals.css`.
+- India-only: INR, GST-inclusive prices, Indian phone/PIN formats.
+
+## Conventions
+
+- Money is integer paise from the API; format with `formatPaise`. Never compute totals client-side.
+- Visual values only via tokens in `globals.css` (`text-ink`, `bg-sand`, `label-caps`, `page-frame`, `font-display`…). No raw hex in components.
+- Headings use Playfair Display (`font-display`); UI uses Plus Jakarta Sans. Figma's "Liberation Serif" is a fallback-font artifact (D21).
+- `src/components/ui` = data-free primitives; `src/features/<domain>` = feature components; `src/app` = routes only.
+- Catalogue reads: cached helpers in `src/features/catalog/data.ts` (`"use cache"` + `cacheLife`). Pages await `params` inside `<Suspense>` so builds never need the API.
+- Cart/checkout/order: client components via `api` (same-origin `/api/v1`). Session cookie is httpOnly; never read it in JS.
+- Next 16 keeps previous routes mounted (hidden). Close modal `<dialog>`s on unmount; in Playwright prefer role locators (they skip hidden nodes).
+- Copy/navigation lives in `src/content/site.ts`.
+
+## Constraints
+
+- Don't invent tax rules, legal copy, real product data or commercial commitments; unconfirmed values are configurable (ROADMAP blockers).
+- Tablet/mobile designs are pending (M6): build responsive-ready, don't invent final layouts.
+- Figma MCP is on a Starter plan with a call limit — reuse the screenshots/notes instead of re-fetching.
