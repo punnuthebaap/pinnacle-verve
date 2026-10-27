@@ -4,9 +4,13 @@ import { Suspense } from "react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Rating } from "@/components/ui/Rating";
 import { categoryExtras } from "@/content/site";
-import { getProduct } from "@/features/catalog/data";
+import { getProduct, getRelated, getReviews } from "@/features/catalog/data";
+import { CareGrid } from "@/features/product/CareGrid";
+import { PairsWellWith } from "@/features/product/PairsWellWith";
 import { ProductGallery } from "@/features/product/ProductGallery";
 import { PurchasePanel } from "@/features/product/PurchasePanel";
+import { Reviews } from "@/features/product/Reviews";
+import { SpecSheet } from "@/features/product/SpecSheet";
 
 export async function generateMetadata({ params }: PageProps<"/products/[slug]">): Promise<Metadata> {
   const { slug } = await params;
@@ -103,6 +107,24 @@ async function ProductView({ params }: PageProps<"/products/[slug]">) {
           </div>
         </section>
       )}
+
+      {/* Until images carry a role, the dimension drawing is the image whose alt mentions it. */}
+      <SpecSheet product={p} drawing={p.images.find((i) => /dimension/i.test(i.alt))} />
+      <CareGrid care={p.care} />
+      <Suspense fallback={<div className="page-frame h-64 animate-pulse bg-sand" aria-busy="true" />}>
+        <ProductReviews slug={p.slug} />
+      </Suspense>
+      <Suspense fallback={null}>
+        <RelatedProducts slug={p.slug} />
+      </Suspense>
     </>
   );
+}
+
+async function ProductReviews({ slug }: { slug: string }) {
+  return <Reviews page={await getReviews(slug)} />;
+}
+
+async function RelatedProducts({ slug }: { slug: string }) {
+  return <PairsWellWith items={await getRelated(slug)} />;
 }

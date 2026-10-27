@@ -57,6 +57,24 @@ export async function getProducts(q: ListingQuery) {
   return data;
 }
 
+export async function getReviews(slug: string, page = 1) {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("catalog", "reviews");
+  const { data, response } = await serverApi.GET("/products/{slug}/reviews", { params: { path: { slug }, query: { page, pageSize: 5 } } });
+  if (!data) throw new Error(`reviews ${slug}: HTTP ${response.status}`);
+  return data;
+}
+
+export async function getRelated(slug: string) {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("catalog");
+  const { data, response } = await serverApi.GET("/products/{slug}/related", { params: { path: { slug } } });
+  if (!data) throw new Error(`related ${slug}: HTTP ${response.status}`);
+  return data.items;
+}
+
 export async function getProduct(slug: string) {
   "use cache";
   cacheLife("minutes");

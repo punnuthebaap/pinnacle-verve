@@ -84,6 +84,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/products/{slug}/reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listProductReviews"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/products/{slug}/related": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listRelatedProducts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/cart": {
         parameters: {
             query?: never;
@@ -373,6 +405,50 @@ export interface components {
             title: string;
             body: string;
         };
+        SpecSection: {
+            title: string;
+            body: string;
+            bullets: string[];
+        };
+        CareNote: {
+            eyebrow: string;
+            title: string;
+            body: string;
+        };
+        ProductFact: {
+            label: string;
+            value: string;
+        };
+        Review: {
+            /** Format: uuid */
+            id: string;
+            rating: number;
+            authorName: string;
+            authorMeta?: string;
+            body: string;
+            variantLabel?: string;
+            verified: boolean;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        RatingSummary: {
+            /** Format: double */
+            ratingAvg: number;
+            ratingCount: number;
+            /** @description One entry per star level, 5 down to 1. */
+            distribution: {
+                stars: number;
+                count: number;
+            }[];
+        };
+        ReviewPage: {
+            summary: components["schemas"]["RatingSummary"];
+            items: components["schemas"]["Review"][];
+            page: number;
+            pageSize: number;
+            /** @description Number of written reviews. */
+            total: number;
+        };
         ProductDetail: components["schemas"]["ProductSummary"] & {
             category: components["schemas"]["CategoryRef"];
             series?: string;
@@ -381,6 +457,9 @@ export interface components {
             options: components["schemas"]["ProductOption"][];
             variants: components["schemas"]["Variant"][];
             features: components["schemas"]["ProductFeature"][];
+            specs: components["schemas"]["SpecSection"][];
+            care: components["schemas"]["CareNote"][];
+            facts: components["schemas"]["ProductFact"][];
             /** Format: double */
             gstRatePercent: number;
         };
@@ -648,6 +727,57 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ProductDetail"];
+                };
+            };
+            404: components["responses"]["Problem"];
+        };
+    };
+    listProductReviews: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path: {
+                slug: components["parameters"]["Slug"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Rating summary (all published ratings) and written reviews, newest first */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewPage"];
+                };
+            };
+            404: components["responses"]["Problem"];
+        };
+    };
+    listRelatedProducts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: components["parameters"]["Slug"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Curated "pairs well with" products */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["ProductSummary"][];
+                    };
                 };
             };
             404: components["responses"]["Problem"];

@@ -57,3 +57,5 @@ Rules: primitives never fetch data; features compose primitives; pages compose f
 | D24 | Orders are readable only by the session that placed them (until accounts, M5) | Adopted |
 | D25 | Nav/footer targets without approved design render a branded placeholder page (`src/content/site.ts → pendingPages`) instead of 404 | Interim |
 | D26 | Until Razorpay (B1), checkout shows a labelled "Test-mode gateway" dialog that drives the signed mock webhook | Interim |
+| D27 | Product ratings are derived from published reviews (rating-only reviews allowed); cards and the review breakdown use the same source | Adopted |
+| D28 | Product-page sections render only when their data exists (spec, care, reviews, pairings), so products without rich content stay clean | Adopted |
