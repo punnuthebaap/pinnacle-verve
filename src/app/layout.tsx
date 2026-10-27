@@ -1,9 +1,5 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
-import { CartDrawer } from "@/features/cart/CartDrawer";
-import { CartProvider } from "@/features/cart/CartProvider";
 import "./globals.css";
 
 const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair", display: "swap" });
@@ -19,19 +15,8 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en-IN" className={`${playfair.variable} ${jakarta.variable}`}>
-      <body className="flex min-h-dvh flex-col">
-        <a href="#main" className="sr-only z-50 bg-ink px-4 py-2 text-canvas focus:not-sr-only focus:fixed focus:top-2 focus:left-2">
-          Skip to content
-        </a>
-        <CartProvider>
-          <Header />
-          <main id="main" className="flex-1">
-            {children}
-          </main>
-          <Footer />
-          <CartDrawer />
-        </CartProvider>
-      </body>
+      {/* Storefront chrome lives in (shop)/layout; the admin panel has its own layout. */}
+      <body className="flex min-h-dvh flex-col">{children}</body>
     </html>
   );
 }

@@ -13,7 +13,18 @@ Status: ⬜ not started · 🟡 in progress · ✅ done · ⛔ blocked (see Bloc
 | M6 | Responsive | Apply approved tablet/mobile designs | No horizontal scroll; ≥44px targets | ⛔ B8 |
 | M7 | Launch | Security review, rate limiting, a11y audit, SEO (sitemap, OG), observability, deploy | Launch checklist passes | ⬜ |
 
-Critical path: M2 → (Razorpay credentials) → M4 → M7. M3 can run in parallel with M2.
+## Admin panel (owner request 2026-10-27; decisions D32–D37)
+
+| # | Phase | Scope | Status |
+|---|---|---|---|
+| A1 | Access | Sign-in, roles (owner/catalog/orders/content), users, audit log, admin shell | ✅ API #5 · storefront #8 |
+| A2 | Catalogue | Categories, filters, products, variants/options, prices, stock, SKUs, image upload, specs/care/facts, badges, pairings; storefront cache revalidation | ⬜ next |
+| A3 | Orders | Search, detail, fulfilment status, cancellations, late-capture follow-up | ⬜ |
+| A4 | Settings | White-glove threshold, add-ons, GST rate, payment methods, order expiry, WhatsApp number (env → DB) | ⬜ |
+| A5 | Reviews & marketing | Review moderation, newsletter export | ⬜ |
+| A6 | Content | Homepage, navigation, footer, category texts, legal pages | ⬜ |
+
+Critical path: A2 (real catalogue entry) → Razorpay (B1) → M4 → M7. A3/A4 can follow A2 in either order.
 
 ## Blockers — business facts needed (only the listed feature waits)
 

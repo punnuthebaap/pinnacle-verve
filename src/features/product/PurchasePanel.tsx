@@ -8,12 +8,15 @@ import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import { useCart } from "@/features/cart/CartProvider";
 import type { ProductDetail } from "@/lib/api/client";
 import { formatPaise } from "@/lib/format";
+import { useHydrated } from "@/lib/useHydrated";
 import { findVariant, initialSelection, priceFor } from "./variant";
 
 const MAX_QTY = 10;
 
 export function PurchasePanel({ product }: { product: ProductDetail }) {
   const { add, busy, error, open } = useCart();
+  // Buttons stay disabled until hydrated, so an early click is never silently lost.
+  const ready = useHydrated();
   const [selected, setSelected] = useState(() => initialSelection(product));
   const [qty, setQty] = useState(1);
   const variant = findVariant(product.variants, selected);
@@ -102,7 +105,7 @@ export function PurchasePanel({ product }: { product: ProductDetail }) {
 
       <div ref={ctaRef} className="flex flex-wrap items-stretch gap-2">
         <QuantityStepper label="Quantity" value={qty} max={maxQty} onChange={setQty} disabled={!variant?.inStock} />
-        <Button onClick={onAdd} disabled={busy || !variant?.inStock} size="lg" className="flex-1">
+        <Button onClick={onAdd} disabled={!ready || busy || !variant?.inStock} size="lg" className="flex-1">
           <Image src="/icons/bag.svg" alt="" width={13.3333} height={16.6667} className="invert" />
           {!variant?.inStock ? "Sold out" : busy ? "Adding…" : `Add to cart — ${formatPaise((variant?.pricePaise ?? 0) * qty)}`}
         </Button>
@@ -134,7 +137,7 @@ export function PurchasePanel({ product }: { product: ProductDetail }) {
           </div>
           <div className="flex items-center gap-4">
             {variant && <span className="text-xl font-semibold text-ink">{formatPaise(variant.pricePaise * qty)}</span>}
-            <Button onClick={onAdd} disabled={busy || !variant?.inStock}>
+            <Button onClick={onAdd} disabled={!ready || busy || !variant?.inStock}>
               Quick order
             </Button>
           </div>
