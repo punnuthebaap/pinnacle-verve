@@ -401,10 +401,268 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Catalogue role. All categories, including inactive ones, with filter definitions. */
+        get: operations["adminListCategories"];
+        put?: never;
+        post: operations["adminCreateCategory"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/categories/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["adminUpdateCategory"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/categories/{id}/facets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** @description Replaces the filters shown on this category's listing page (order = array order). */
+        put: operations["adminSetCategoryFacets"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/products": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Catalogue role. Search by name, slug or SKU; includes inactive products. 25 per page. */
+        get: operations["adminListProducts"];
+        put?: never;
+        /** @description Creates the product (inactive until it has an active variant and is switched on). */
+        post: operations["adminCreateProduct"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/products/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["adminGetProduct"];
+        /** @description Replaces the product's details and content (variants, filters and pairings have their own endpoints). */
+        put: operations["adminUpdateProduct"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/products/{id}/variants": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** @description Upserts variants (omit id to create). Variants left out are deactivated, never deleted, because orders reference them. */
+        put: operations["adminSetVariants"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/products/{id}/attributes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** @description Replaces the product's filter values (e.g. shape organic-freeform, material hand-forged-brass). */
+        put: operations["adminSetAttributes"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/products/{id}/related": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** @description Replaces the "pairs well with" list (order = array order). */
+        put: operations["adminSetRelated"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        UrlSlug: string;
+        FacetDefinition: {
+            key: string;
+            label: string;
+            /** @enum {string} */
+            kind: "multi" | "single" | "swatch";
+        };
+        AdminCategoryInput: {
+            slug: components["schemas"]["UrlSlug"];
+            name: string;
+            eyebrow: string;
+            description: string;
+            position: number;
+            isActive: boolean;
+        };
+        AdminCategory: components["schemas"]["AdminCategoryInput"] & {
+            /** Format: uuid */
+            id: string;
+            productCount: number;
+            facets: components["schemas"]["FacetDefinition"][];
+        };
+        AdminProductSummary: {
+            /** Format: uuid */
+            id: string;
+            slug: string;
+            name: string;
+            isActive: boolean;
+            /** Format: uuid */
+            categoryId: string;
+            categoryName: string;
+            variantCount: number;
+            totalStock: number;
+            minPricePaise: components["schemas"]["Paise"];
+            imageUrl: string;
+        };
+        AdminProductPage: {
+            items: components["schemas"]["AdminProductSummary"][];
+            page: number;
+            total: number;
+        };
+        AdminProductInput: {
+            slug: components["schemas"]["UrlSlug"];
+            /** Format: uuid */
+            categoryId: string;
+            name: string;
+            subtitle: string;
+            series: string;
+            materialLabel: string;
+            sizeLabel: string;
+            description: string;
+            shippingNote: string;
+            badges: components["schemas"]["Badge"][];
+            features: components["schemas"]["ProductFeature"][];
+            options: components["schemas"]["ProductOption"][];
+            specs: components["schemas"]["SpecSection"][];
+            care: components["schemas"]["CareNote"][];
+            facts: components["schemas"]["ProductFact"][];
+            /** @description GST rate in basis points (1800 = 18%). */
+            gstRateBps: number;
+            /** @description Featured sort order (lower first). */
+            rank: number;
+            isActive: boolean;
+        };
+        AdminVariant: {
+            /** Format: uuid */
+            id: string;
+            sku: string;
+            options: {
+                [key: string]: string;
+            };
+            pricePaise: components["schemas"]["Paise"];
+            mrpPaise: components["schemas"]["Paise"];
+            stock: number;
+            position: number;
+            isActive: boolean;
+        };
+        AdminVariantInput: {
+            /**
+             * Format: uuid
+             * @description Omit to create a new variant.
+             */
+            id?: string;
+            sku: string;
+            options: {
+                [key: string]: string;
+            };
+            /** Format: int64 */
+            pricePaise: number;
+            /** Format: int64 */
+            mrpPaise: number;
+            stock: number;
+            isActive: boolean;
+        };
+        AdminAttribute: {
+            key: string;
+            value: string;
+            label: string;
+            swatchHex?: string;
+        };
+        AdminProduct: components["schemas"]["AdminProductInput"] & {
+            /** Format: uuid */
+            id: string;
+            /** Format: double */
+            ratingAvg: number;
+            ratingCount: number;
+            variants: components["schemas"]["AdminVariant"][];
+            attributes: components["schemas"]["AdminAttribute"][];
+            related: {
+                /** Format: uuid */
+                id: string;
+                name: string;
+                slug: string;
+            }[];
+            images: components["schemas"]["AdminImage"][];
+        };
+        AdminImage: {
+            /** Format: uuid */
+            id: string;
+            url: string;
+            alt: string;
+            position: number;
+        };
         /**
          * @description owner = everything incl. users and settings; catalog / orders / content = their area only.
          * @enum {string}
@@ -766,6 +1024,15 @@ export interface components {
         };
     };
     responses: {
+        /** @description The product with variants, filter values, pairings and images */
+        AdminProduct: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["AdminProduct"];
+            };
+        };
         /** @description Error (RFC 9457 problem details) */
         Problem: {
             headers: {
@@ -1407,6 +1674,268 @@ export interface operations {
                 };
             };
             403: components["responses"]["Problem"];
+        };
+    };
+    adminListCategories: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Categories */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["AdminCategory"][];
+                    };
+                };
+            };
+            403: components["responses"]["Problem"];
+        };
+    };
+    adminCreateCategory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminCategoryInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminCategory"];
+                };
+            };
+            403: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+        };
+    };
+    adminUpdateCategory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminCategoryInput"];
+            };
+        };
+        responses: {
+            /** @description Updated */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminCategory"];
+                };
+            };
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+        };
+    };
+    adminSetCategoryFacets: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    facets: components["schemas"]["FacetDefinition"][];
+                };
+            };
+        };
+        responses: {
+            /** @description Updated */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminCategory"];
+                };
+            };
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            422: components["responses"]["Problem"];
+        };
+    };
+    adminListProducts: {
+        parameters: {
+            query?: {
+                q?: string;
+                categoryId?: string;
+                active?: boolean;
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Products */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminProductPage"];
+                };
+            };
+            403: components["responses"]["Problem"];
+        };
+    };
+    adminCreateProduct: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminProductInput"];
+            };
+        };
+        responses: {
+            201: components["responses"]["AdminProduct"];
+            403: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+            422: components["responses"]["Problem"];
+        };
+    };
+    adminGetProduct: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: components["responses"]["AdminProduct"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    adminUpdateProduct: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminProductInput"];
+            };
+        };
+        responses: {
+            200: components["responses"]["AdminProduct"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+            422: components["responses"]["Problem"];
+        };
+    };
+    adminSetVariants: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    variants: components["schemas"]["AdminVariantInput"][];
+                };
+            };
+        };
+        responses: {
+            200: components["responses"]["AdminProduct"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+            422: components["responses"]["Problem"];
+        };
+    };
+    adminSetAttributes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    attributes: components["schemas"]["AdminAttribute"][];
+                };
+            };
+        };
+        responses: {
+            200: components["responses"]["AdminProduct"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            422: components["responses"]["Problem"];
+        };
+    };
+    adminSetRelated: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    productIds: string[];
+                };
+            };
+        };
+        responses: {
+            200: components["responses"]["AdminProduct"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            422: components["responses"]["Problem"];
         };
     };
 }

@@ -22,6 +22,8 @@ Read first: `HANDOFF.md` (current state), `docs/ARCHITECTURE.md` (decision log),
 - `npm run typecheck` runs `next typegen` first (route types like `PageProps` are generated); before opening a PR, reproduce CI in a clean clone.
 - Copy/navigation lives in `src/content/site.ts` (moves to the admin in phase A6).
 - Routes: storefront under `src/app/(shop)` (its layout renders `ShopChrome`), admin under `src/app/admin` (login + `(panel)` guarded by `AdminSessionProvider`). Admin pages are client components; check `can(role, area)` for UI and rely on the API for enforcement.
+- Admin catalogue writes make the Go API POST `/internal/revalidate` (secret header) → `revalidateTag(tag, { expire: 0 })`. Keep catalogue reads tagged `catalog` so edits show immediately.
+- Admin form kit: `src/features/admin/ui.tsx` (hints via aria-describedby, not inside labels); repeatable rows via `ListEditor`. Money inputs are rupees in the UI, paise in the API (`rupeesToPaise`).
 - Buttons that act before data is ready use `useHydrated()` so they're disabled until React is interactive.
 - E2E: `e2e/global-setup.ts` reseeds the backend and ensures the E2E owner via `../pinnacle-verve-back` (`E2E_SKIP_SETUP=1` to skip). Fixture IDs are deterministic, so cached pages stay valid across reseeds.
 
