@@ -14,7 +14,7 @@ export function CartPageView() {
   const empty = cart.items.length === 0;
 
   return (
-    <section className="page-frame grid gap-10 py-12 lg:grid-cols-[1fr_380px]">
+    <section className="page-frame grid gap-10 py-12 lg:grid-cols-[1fr_calc(var(--spacing)*95)]">
       <div className="flex flex-col gap-6">
         <div>
           <h1 className="font-display text-h1 text-ink">Your Curated Sanctuary</h1>

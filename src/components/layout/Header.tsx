@@ -9,8 +9,8 @@ export function Header() {
   return (
     <header className="sticky top-0 z-30 bg-canvas/90 shadow-header backdrop-blur-[6px]">
       <AnnouncementBar />
-      <div className="page-frame flex h-[76px] items-center justify-between gap-6">
-        <Link href="/" className="font-display text-[22px] leading-[22px] tracking-[0.1em] text-ink uppercase">
+      <div className="page-frame flex h-19 items-center justify-between gap-6">
+        <Link href="/" className="font-display text-h3 leading-[1.375rem] tracking-[0.1em] text-ink uppercase">
           Pinnacle Verve
         </Link>
         <nav aria-label="Primary" className="max-lg:hidden">
@@ -36,7 +36,7 @@ export function Header() {
 
 function IconLink({ href, label, src, w, h }: { href: string; label: string; src: string; w: number; h: number }) {
   return (
-    <Link href={href} aria-label={label} className="grid size-11 place-items-center hover:opacity-70">
+    <Link href={href} aria-label={label} className="grid size-[2.75rem] place-items-center hover:opacity-70">
       <Image src={src} alt="" width={w} height={h} />
     </Link>
   );

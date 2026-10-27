@@ -13,7 +13,7 @@ type Props = {
 };
 
 export function QuantityStepper({ value, max, min = 1, onChange, disabled, label, compact }: Props) {
-  const btn = `grid place-items-center ${compact ? "size-8" : "size-11"} hover:bg-stone disabled:opacity-40`;
+  const btn = `grid place-items-center ${compact ? "size-[2rem]" : "size-[2.75rem]"} hover:bg-stone disabled:opacity-40`;
   return (
     <div className={`inline-flex items-center ${compact ? "bg-transparent" : "border border-line-strong bg-white"}`} role="group" aria-label={label}>
       <button type="button" className={btn} onClick={() => onChange(value - 1)} disabled={disabled || value <= min} aria-label="Decrease quantity">

@@ -14,8 +14,8 @@ const variants: Record<Variant, string> = {
 };
 
 const sizes: Record<Size, string> = {
-  md: "min-h-11 px-6 py-3",
-  lg: "min-h-14 px-8 py-4 text-sm",
+  md: "min-h-[2.75rem] px-6 py-3",
+  lg: "min-h-[3.5rem] px-8 py-4 text-sm",
 };
 
 type Common = { variant?: Variant; size?: Size; className?: string; children: ReactNode };

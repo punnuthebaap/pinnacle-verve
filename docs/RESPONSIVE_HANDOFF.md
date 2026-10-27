@@ -10,6 +10,8 @@ The desktop designs (1280px frames) are implemented as the `xl` layout. Engineer
 | Tablet | 768–1023 | 8 | 32px |
 | Desktop | ≥ 1024 (design at 1280) | 12 | 64px; content max 1152 |
 
+Fluid sizing is vmin-based: all spacing scales from 100% (vmin ≥ 720px) to 75% on phones; page gutters go 16px (390px phones) → 64px. Body text stays fixed; tap targets stay ≥ 44px. Please design mobile spacing on that basis or tell us where it must differ.
+
 Type scale: headings scale fluidly between your mobile and desktop sizes — please specify the mobile size for each heading level (Display, H1–H3).
 
 ## Decisions we need from you (engineering proposal in brackets)

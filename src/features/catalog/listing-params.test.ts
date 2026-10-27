@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { listingHref, parseListing, toggleFilter } from "./listing-params";
+import { activeRefinements, listingHref, parseListing, toggleFilter } from "./listing-params";
+
+describe("activeRefinements", () => {
+  it("lists facet, price and stock refinements with removal links", () => {
+    const q = parseListing("mirrors", { filter: "shape:organic", maxPrice: "20000", inStock: "true" });
+    const chips = activeRefinements(q, new Map([["shape:organic", "Organic"]]), (n) => `₹${n}`);
+    expect(chips.map((c) => c.label)).toEqual(["Organic", "Under ₹20000", "In Stock"]);
+    expect(chips[1].href).toBe("/collections/mirrors?filter=shape%3Aorganic&inStock=true");
+  });
+});
 
 describe("parseListing", () => {
   it("keeps valid params and drops junk", () => {

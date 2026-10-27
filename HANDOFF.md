@@ -1,38 +1,40 @@
 # Handoff — frontend
 
-_Last updated: 2026-10-27 · Current milestone: M2 (next)_
+_Last updated: 2026-10-27 · Next: M4 (checkout complete) — partly blocked, see ROADMAP_
 
-## Done (M0 + M1)
+## Status
 
-- Next.js 16 scaffold (Cache Components, Partial Prefetching, Turbopack), Tailwind v4 tokens in `src/app/globals.css`, Playfair Display + Plus Jakarta Sans.
-- Shared layout: announcement bar, canonical header (D9), footer + newsletter (D10), skip link, 404/error/placeholder pages.
-- Typed API client generated from the backend OpenAPI file (`npm run gen:api`).
-- Listing `/collections/[slug]`: category header, quick chips, active-filter tags, sort, facet sidebar, 3-col grid, pagination, empty state, skeleton, noindex for filtered URLs.
-- Product `/products/[slug]`: gallery + thumbnails, option chips/swatches → variant price, quantity, add to bag, "Why We Love It", Product JSON-LD.
-- Bag: context provider, header count, `<dialog>` drawer with white-glove progress, `/cart` page.
-- Checkout `/checkout`: one page, 3 sections, native validation, add-on toggle (server-priced), payment method, idempotency key, test-mode gateway dialog.
-- Confirmation `/orders/[ref]`: polls until payment settles; paid/pending/failed states.
-- CI workflow (lint, typecheck, unit tests, build). Figma placeholder images in `public/images/products`, icons in `public/icons`.
+| Milestone | Status | PR |
+|---|---|---|
+| M0 + M1 foundations and purchase slice | ✅ | #1 |
+| M2 listing (filters, editorial blocks) | ✅ | #2 |
+| M2 product page lower sections + sticky bar | ✅ | #3 (needs API PR #2) |
+| M3 homepage | ✅ | #4 |
+| Fluid vmin sizing across the frontend (D31) | ✅ | #5 |
 
-## Validation (2026-10-27)
+PRs are stacked: merge in order. Every PR passed lint, typecheck, unit tests and build in a clean clone before it was opened.
 
-- `npm run lint`, `npm run typecheck`: clean. `npm test`: 11 passed. `npm run build`: success (no API needed).
-- `npx playwright test` against `next start` + seeded API: 3 passed (purchase, failed payment keeps bag, PIN validation).
-- Visual check vs Figma at 1280px: listing and product match layout/typography closely; remaining differences listed below.
+## What exists
+
+- Routes: `/`, `/collections`, `/collections/[slug]`, `/products/[slug]`, `/cart`, `/checkout`, `/orders/[ref]`, branded placeholders for nav/footer targets (`/[slug]`).
+- Tokens and fluid sizing in `src/app/globals.css`; copy in `src/content/{site,home}.ts`.
+- Catalogue reads cached (`src/features/catalog/data.ts`, `src/features/home/data.ts`); bag/checkout/order are client components on the same-origin `/api` proxy.
+
+## Validation (2026-10-27, branch `feat/fluid-vmin`)
+
+- lint, typecheck, `npm test` (13, incl. the no-px guard), build: pass.
+- Playwright 10/10 (serial, cold server): purchase, failed payment, PIN validation, listing refinements, facet collapse, product sections, sticky bar, home sections, tabs, room links.
+- Measured at 1280×900, 1366×768, 834×1194: Figma values exactly (header 76px, gutters 64px, H1 40px). At 390×844: no horizontal overflow, gutters 16px, tap targets 44px.
 
 ## Known issues / gaps
 
-- Pixel-level details not yet verified for sections Figma MCP couldn't return (B10).
-- Listing: facet groups not collapsible; no price-range/in-stock UI (API supports both); grid/list toggle not built.
-- PDP lower sections (spec sheet, real spaces, care, reviews, pairs-well-with, sticky bar) not built (M2).
-- Cart drawer: no "save to vault"/enhancements; COD disabled; express-pay buttons absent (M4).
-- Tailwind "canonical class" editor hints (e.g. `leading-[22px]` → `leading-5.5`) are style-only; not yet normalised.
-- E2E depends on seeded stock; reseed the backend between repeated runs.
-- Changes are **not committed**; review and commit when ready.
+- Pixel-level verification pending for sections the Figma MCP limit blocked (B10); home imagery reuses product photos.
+- Not built yet: real-living-spaces gallery and image zoom (B10), pincode check (B5), reviews pagination, grid/list density toggle, carousel arrows for >3 pairings.
+- Cart: designed full cart page (notes, enhancements, save-for-later), express pay, saved addresses, COD → M4.
+- Mobile/tablet layouts are fluid but not designed (B8): header menu, filter sheet, etc. follow the proposals in `docs/RESPONSIVE_HANDOFF.md` once approved.
+- E2E needs a seeded API; reseed (`go run ./cmd/seed`) before repeated runs.
 
 ## Next steps (in order)
 
-1. M2 listing: collapsible facet groups, price range + in-stock controls, editorial in-grid cards (custom-quote card), guarantees strip.
-2. M2 PDP: spec accordion + dimension card, care cards, reviews summary (needs reviews API + table), pairs-well-with (needs related-products API), sticky buy bar.
-3. When Figma access returns: fetch design context for PDP right column (145:11228), cart drawer (145:12504), checkout (145:12680) and do a pixel pass.
-4. M3 home sections from `src/content`.
+1. M4 (unblocked parts): designed cart page, saved-address-free express checkout UI shell, pending-order expiry (backend), order timeline on confirmation.
+2. When Figma access returns: design context for PDP right column (145:11228), cart drawer (145:12504), checkout (145:12680), home sections → pixel pass.

@@ -20,7 +20,7 @@ export function SortSelect({ query }: { query: ListingQuery }) {
       <select
         value={query.sort ?? "featured"}
         onChange={(e) => router.push(listingHref(query, { sort: e.target.value as ListingQuery["sort"], page: 1 }), { scroll: false })}
-        className="min-h-8 bg-white py-1 pr-7 pl-4 text-xs text-ink shadow-chip"
+        className="min-h-[2rem] bg-white py-1 pr-7 pl-4 text-xs text-ink shadow-chip"
       >
         {OPTIONS.map((o) => (
           <option key={o.value} value={o.value}>

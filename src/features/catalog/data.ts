@@ -8,6 +8,7 @@ export type ListingQuery = {
   filter: string[];
   sort?: "featured" | "price_asc" | "price_desc" | "rating" | "newest";
   page: number;
+  /** Whole rupees (URL-friendly); converted to paise for the API. */
   minPrice?: number;
   maxPrice?: number;
   inStock?: boolean;
@@ -46,14 +47,32 @@ export async function getProducts(q: ListingQuery) {
         sort: q.sort,
         page: q.page,
         pageSize: PAGE_SIZE,
-        minPrice: q.minPrice,
-        maxPrice: q.maxPrice,
+        minPrice: q.minPrice === undefined ? undefined : q.minPrice * 100,
+        maxPrice: q.maxPrice === undefined ? undefined : q.maxPrice * 100,
         inStock: q.inStock,
       },
     },
   });
   if (error) throw new Error(`products: ${error.title}`);
   return data;
+}
+
+export async function getReviews(slug: string, page = 1) {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("catalog", "reviews");
+  const { data, response } = await serverApi.GET("/products/{slug}/reviews", { params: { path: { slug }, query: { page, pageSize: 5 } } });
+  if (!data) throw new Error(`reviews ${slug}: HTTP ${response.status}`);
+  return data;
+}
+
+export async function getRelated(slug: string) {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("catalog");
+  const { data, response } = await serverApi.GET("/products/{slug}/related", { params: { path: { slug } } });
+  if (!data) throw new Error(`related ${slug}: HTTP ${response.status}`);
+  return data.items;
 }
 
 export async function getProduct(slug: string) {

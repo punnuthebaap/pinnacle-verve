@@ -21,7 +21,7 @@ export default async function PendingPage({ params }: PageProps<"/[slug]">) {
     <section className="page-frame flex min-h-[50vh] flex-col items-start justify-center gap-4 py-24">
       <p className="label-caps text-gold">Atelier in progress</p>
       <h1 className="font-display text-h1 text-ink">{title}</h1>
-      <p className="max-w-xl text-sm leading-[22px] text-body">This page is being prepared by our studio. In the meantime, explore the collections.</p>
+      <p className="max-w-xl text-sm leading-[1.375rem] text-body">This page is being prepared by our studio. In the meantime, explore the collections.</p>
       <ButtonLink href="/collections">Browse collections</ButtonLink>
     </section>
   );
