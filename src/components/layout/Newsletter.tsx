@@ -20,10 +20,10 @@ export function Newsletter() {
     <section aria-labelledby="newsletter-title" className="flex flex-col gap-8 border-b border-line pb-16 lg:flex-row lg:items-end lg:gap-32">
       <div className="flex max-w-xl flex-col gap-2">
         <p className="label-caps text-gold">Collector Circle</p>
-        <h2 id="newsletter-title" className="font-display text-[28px] leading-9 font-medium tracking-[-0.01em] text-ink">
+        <h2 id="newsletter-title" className="font-display text-h2 leading-9 font-medium tracking-[-0.01em] text-ink">
           Bring More Into Focus.
         </h2>
-        <p className="text-sm leading-[22px] text-body">Exclusive previews, interior styling guides, and private collector drops directly to your inbox.</p>
+        <p className="text-sm leading-[1.375rem] text-body">Exclusive previews, interior styling guides, and private collector drops directly to your inbox.</p>
       </div>
       <form onSubmit={onSubmit} className="flex w-full max-w-md flex-1 flex-col gap-2">
         <div className="flex gap-1">
@@ -38,7 +38,7 @@ export function Newsletter() {
             autoComplete="email"
             placeholder="Enter your personal email"
             disabled={state.status === "sending" || state.status === "done"}
-            className="min-w-0 flex-1 border border-line-strong bg-white px-4 py-[15px] text-sm text-ink placeholder:text-muted"
+            className="min-w-0 flex-1 border border-line-strong bg-white px-4 py-[0.9375rem] text-sm text-ink placeholder:text-muted"
           />
           <button
             type="submit"

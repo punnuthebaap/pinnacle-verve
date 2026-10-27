@@ -10,9 +10,9 @@ export function CareGrid({ care }: { care: ProductDetail["care"] }) {
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {care.map((c) => (
             <li key={c.title} className="flex flex-col gap-2 rounded-card bg-white p-6 shadow-chip">
-              <p className="label-caps text-[10px] text-bronze">{c.eyebrow}</p>
+              <p className="label-caps text-3xs text-bronze">{c.eyebrow}</p>
               <h3 className="text-lg font-medium text-ink">{c.title}</h3>
-              <p className="text-xs leading-[18px] text-muted">{c.body}</p>
+              <p className="text-xs leading-[1.125rem] text-muted">{c.body}</p>
             </li>
           ))}
         </ul>

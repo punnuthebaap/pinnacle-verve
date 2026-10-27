@@ -10,7 +10,7 @@ export function Reviews({ page }: { page: Schemas["ReviewPage"] }) {
   if (summary.ratingCount === 0) return null;
   return (
     <section className="py-20" aria-labelledby="reviews-title">
-      <div className="page-frame grid gap-6 lg:grid-cols-[280px_1fr]">
+      <div className="page-frame grid gap-6 lg:grid-cols-[calc(var(--spacing)*70)_1fr]">
         <div className="flex h-fit flex-col gap-3 rounded-card bg-white p-6 shadow-card">
           <p className="label-caps text-gold">Collector Evaluation</p>
           <h2 id="reviews-title" className="sr-only">
@@ -28,7 +28,7 @@ export function Reviews({ page }: { page: Schemas["ReviewPage"] }) {
             {summary.distribution.map((d) => {
               const pct = Math.round((d.count / summary.ratingCount) * 100);
               return (
-                <li key={d.stars} className="grid grid-cols-[48px_1fr_32px] items-center gap-2 text-xs text-body">
+                <li key={d.stars} className="grid grid-cols-[calc(var(--spacing)*12)_1fr_calc(var(--spacing)*8)] items-center gap-2 text-xs text-body">
                   <span>{d.stars} Stars</span>
                   <span className="h-1.5 rounded-full bg-sand" aria-hidden>
                     <span className="block h-1.5 rounded-full bg-ink" style={{ width: `${pct}%` }} />
@@ -60,7 +60,7 @@ export function Reviews({ page }: { page: Schemas["ReviewPage"] }) {
                   </span>
                   <div>
                     <p className="text-base font-medium text-ink">{r.authorName}</p>
-                    <p className="text-[11px] text-muted">
+                    <p className="text-2xs text-muted">
                       {r.authorMeta}
                       {r.verified && " • Verified Buyer"}
                     </p>
@@ -71,8 +71,8 @@ export function Reviews({ page }: { page: Schemas["ReviewPage"] }) {
                   <span className="sr-only">Rated {r.rating} out of 5</span>
                 </span>
               </div>
-              <p className="text-sm leading-[22px] text-body">“{r.body}”</p>
-              <p className="text-[11px] text-muted">
+              <p className="text-sm leading-[1.375rem] text-body">“{r.body}”</p>
+              <p className="text-2xs text-muted">
                 Verified on {dateFmt.format(new Date(r.createdAt))}
                 {r.variantLabel && ` • Finished in ${r.variantLabel}`}
               </p>

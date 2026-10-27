@@ -30,7 +30,7 @@ async function CategoryList() {
           <Link href={`/collections/${c.slug}`} className="flex h-full flex-col gap-2 bg-sand p-8 hover:bg-stone">
             {c.eyebrow && <span className="label-caps text-gold">{c.eyebrow}</span>}
             <span className="font-display text-h2 text-ink">{c.name}</span>
-            {c.description && <span className="text-sm leading-[22px] text-body">{c.description}</span>}
+            {c.description && <span className="text-sm leading-[1.375rem] text-body">{c.description}</span>}
             <span className="mt-2 label-caps text-ink">View {c.productCount} designs →</span>
           </Link>
         </li>

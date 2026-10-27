@@ -61,7 +61,7 @@ async function Listing({ params, searchParams }: PageProps<"/collections/[slug]"
             <div className="flex max-w-3xl flex-col gap-1">
               {category.eyebrow && <p className="label-caps text-gold">{category.eyebrow}</p>}
               <h1 className="font-display text-h1 text-ink">{category.name}</h1>
-              {category.description && <p className="max-w-2xl pt-1 text-sm leading-[22px] text-body">{category.description}</p>}
+              {category.description && <p className="max-w-2xl pt-1 text-sm leading-[1.375rem] text-body">{category.description}</p>}
             </div>
             {extras?.assurance && (
               <p className="flex items-center gap-3 rounded-pill bg-white px-4 py-2 label-caps tracking-[0.05em] text-ink shadow-chip">
@@ -120,7 +120,7 @@ async function Listing({ params, searchParams }: PageProps<"/collections/[slug]"
         </div>
       </section>
 
-      <div className="page-frame grid gap-8 py-12 lg:grid-cols-[240px_1fr]">
+      <div className="page-frame grid gap-8 py-12 lg:grid-cols-[calc(var(--spacing)*60)_1fr]">
         <div className="max-lg:hidden">
           <FilterSidebar facets={category.facets} query={query} />
         </div>

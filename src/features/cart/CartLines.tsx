@@ -19,11 +19,11 @@ export function CartLines() {
           <div className="flex min-w-0 flex-1 flex-col gap-1">
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
-                {item.eyebrow && <p className="label-caps text-[10px] text-gold">{item.eyebrow}</p>}
-                <Link href={`/products/${item.productSlug}`} className="block truncate font-display text-[15px] leading-5 text-ink">
+                {item.eyebrow && <p className="label-caps text-3xs text-gold">{item.eyebrow}</p>}
+                <Link href={`/products/${item.productSlug}`} className="block truncate font-display text-[0.9375rem] leading-5 text-ink">
                   {item.productName}
                 </Link>
-                {item.variantLabel && <p className="text-xs leading-[18px] text-muted">{item.variantLabel}</p>}
+                {item.variantLabel && <p className="text-xs leading-[1.125rem] text-muted">{item.variantLabel}</p>}
               </div>
               <button
                 type="button"
