@@ -19,7 +19,7 @@ export function CartPageView() {
     return (
       <section className="page-frame flex min-h-[50vh] flex-col items-start justify-center gap-4 py-16">
         <h1 className="font-display text-h1 text-ink">Your bag is empty.</h1>
-        <p className="text-sm text-body">Discover sculpted mirrors and artisanal luminaires for your sanctuary.</p>
+        <p className="text-body text-sm">Discover sculpted mirrors and artisanal luminaires for your sanctuary.</p>
         <Link href="/collections" className={buttonClass({})}>
           Explore collections
         </Link>
@@ -32,11 +32,11 @@ export function CartPageView() {
       <div className="flex flex-col gap-8">
         <header>
           <h1 className="font-display text-h1 text-ink">Your Curated Sanctuary</h1>
-          <p className="text-sm text-muted">Each piece is framed and inspected in our atelier prior to custom timber-crating.</p>
+          <p className="text-muted text-sm">Each piece is framed and inspected in our atelier prior to custom timber-crating.</p>
         </header>
         <BagItems items={cart.items} />
         {error && (
-          <p role="alert" className="text-sm text-danger">
+          <p role="alert" className="text-danger text-sm">
             {error}
           </p>
         )}
@@ -44,17 +44,17 @@ export function CartPageView() {
         <Enhancements selected={cart.addons} />
       </div>
       <aside className="flex h-fit flex-col gap-5 lg:sticky lg:top-32" aria-label="Order summary">
-        <div className="flex flex-col gap-5 bg-white p-6 shadow-card">
+        <div className="shadow-card flex flex-col gap-5 bg-white p-6">
           <h2 className="font-display text-h3 text-ink">Order summary</h2>
           <CartSummary totals={cart.totals} addons={cart.addons} />
           <Link href="/checkout" className={buttonClass({ size: "lg", className: "w-full" })}>
             Proceed to secure checkout — {formatPaise(cart.totals.totalPaise)}
           </Link>
         </div>
-        <div className="flex gap-3 rounded-card bg-sand p-4">
+        <div className="rounded-card bg-sand flex gap-3 p-4">
           <Image src="/icons/check-circle.svg" alt="" width={15} height={17} />
-          <p className="text-xs text-muted">
-            <span className="block text-sm text-ink">7-Day In-Home Sanctuary Trial</span>
+          <p className="text-muted text-xs">
+            <span className="text-ink block text-sm">7-Day In-Home Sanctuary Trial</span>
             Doorstep inspection upon arrival
           </p>
         </div>
@@ -68,8 +68,8 @@ function BagItems({ items }: { items: Schemas["CartItem"][] }) {
   return (
     <ul className="flex flex-col gap-4">
       {items.map((item) => (
-        <li key={item.id} className="flex gap-5 rounded-card bg-white p-5 shadow-card">
-          <Link href={`/products/${item.productSlug}`} className="relative size-30 shrink-0 overflow-hidden rounded-card bg-sand">
+        <li key={item.id} className="rounded-card shadow-card flex gap-5 bg-white p-5">
+          <Link href={`/products/${item.productSlug}`} className="rounded-card bg-sand relative size-30 shrink-0 overflow-hidden">
             {item.image.url && <Image src={item.image.url} alt={item.image.alt} fill sizes="120px" className="object-cover" />}
           </Link>
           <div className="flex min-w-0 flex-1 flex-col gap-2">
@@ -81,10 +81,10 @@ function BagItems({ items }: { items: Schemas["CartItem"][] }) {
                     {item.productName}
                   </Link>
                 </h2>
-                {item.variantLabel && <p className="text-xs text-muted">{item.variantLabel}</p>}
+                {item.variantLabel && <p className="text-muted text-xs">{item.variantLabel}</p>}
               </div>
               <p className="text-right">
-                <span className="block text-xl font-semibold text-ink">{formatPaise(item.lineTotalPaise)}</span>
+                <span className="text-ink block text-xl font-semibold">{formatPaise(item.lineTotalPaise)}</span>
                 <span className="text-2xs text-muted">Incl. GST</span>
               </p>
             </div>
@@ -96,7 +96,12 @@ function BagItems({ items }: { items: Schemas["CartItem"][] }) {
                 disabled={busy}
                 onChange={(q) => update(item.id, q)}
               />
-              <button type="button" onClick={() => remove(item.id)} disabled={busy} className="text-xs text-muted underline-offset-4 hover:text-ink hover:underline">
+              <button
+                type="button"
+                onClick={() => remove(item.id)}
+                disabled={busy}
+                className="text-muted hover:text-ink text-xs underline-offset-4 hover:underline"
+              >
                 Remove<span className="sr-only"> {item.productName}</span>
               </button>
             </div>
@@ -115,12 +120,13 @@ function InstallationNotes({ initial }: { initial: string }) {
   const [value, setValue] = useState(initial);
   const [saved, setSaved] = useState(true);
   return (
-    <section className="flex flex-col gap-3 rounded-card bg-sand p-6" aria-labelledby="notes-title">
+    <section className="rounded-card bg-sand flex flex-col gap-3 p-6" aria-labelledby="notes-title">
       <h2 id="notes-title" className="font-display text-h3 text-ink">
         Bespoke Wall &amp; Installation Instructions
       </h2>
-      <label htmlFor="cart-notes" className="text-xs text-body">
-        Mention specific wall substrates (drywall, exposed brick, Italian marble), desired mounting orientation, or access lift restrictions for our white-glove handlers.
+      <label htmlFor="cart-notes" className="text-body text-xs">
+        Mention specific wall substrates (drywall, exposed brick, Italian marble), desired mounting orientation, or access lift restrictions for our white-glove
+        handlers.
       </label>
       <textarea
         id="cart-notes"
@@ -137,7 +143,7 @@ function InstallationNotes({ initial }: { initial: string }) {
           setSaved(true);
         }}
         placeholder="e.g. Master suite wall has fluted wood paneling; please include heavy-duty toggle anchors."
-        className="bg-white px-4 py-3 text-sm text-ink placeholder:text-muted"
+        className="text-ink placeholder:text-muted bg-white px-4 py-3 text-sm"
       />
       <p className="text-2xs text-muted" aria-live="polite">
         {[saved ? (value ? "Saved to your bag" : "") : "Unsaved — click outside the box to save", `${value.length}/${NOTES_MAX}`].filter(Boolean).join(" · ")}
@@ -170,11 +176,11 @@ function Enhancements({ selected }: { selected: Schemas["Addon"][] }) {
         {addons.map((a) => {
           const on = codes.includes(a.code);
           return (
-            <li key={a.code} className="flex items-center gap-4 rounded-card bg-white p-4 shadow-chip">
+            <li key={a.code} className="rounded-card shadow-chip flex items-center gap-4 bg-white p-4">
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-medium text-ink">{a.name}</p>
+                <p className="text-ink text-sm font-medium">{a.name}</p>
                 <p className="text-2xs text-muted">{a.description}</p>
-                <p className="text-sm font-semibold text-ink">{formatPaise(a.pricePaise)}</p>
+                <p className="text-ink text-sm font-semibold">{formatPaise(a.pricePaise)}</p>
               </div>
               <button
                 type="button"
@@ -182,7 +188,7 @@ function Enhancements({ selected }: { selected: Schemas["Addon"][] }) {
                 aria-pressed={on}
                 aria-label={`${on ? "Remove" : "Add"} ${a.name}`}
                 onClick={() => setAddons(on ? codes.filter((c) => c !== a.code) : [...codes, a.code])}
-                className={`min-h-[2.75rem] rounded-pill px-4 label-caps ${on ? "bg-ink text-canvas" : "bg-sand text-ink hover:bg-stone"}`}
+                className={`rounded-pill label-caps min-h-[2.75rem] px-4 ${on ? "bg-ink text-canvas" : "bg-sand text-ink hover:bg-stone"}`}
               >
                 {on ? "Added ✓" : "+ Add"}
               </button>

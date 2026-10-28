@@ -12,7 +12,7 @@ export function AddToBagLink({ variantId, name }: { variantId: string; name: str
       disabled={!ready || busy}
       onClick={async () => (await add(variantId, 1)) && open()}
       aria-label={`Add ${name} to bag`}
-      className="text-2xs font-semibold tracking-[0.05em] text-ink uppercase underline underline-offset-4 hover:text-bronze disabled:opacity-50"
+      className="text-2xs text-ink hover:text-bronze font-semibold tracking-[0.05em] uppercase underline underline-offset-4 disabled:opacity-50"
     >
       Add to bag
     </button>

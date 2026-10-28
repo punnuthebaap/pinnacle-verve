@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import { api } from "@/lib/api/client";
 import { PageTitle } from "./AdminShell";
 import { can, useAdmin, type Area } from "./session";
 
 const CARDS: { area?: Area; href: string; title: string; body: string; ready: boolean }[] = [
   { area: "catalog", href: "/admin/catalog", title: "Catalogue", body: "Products, variants, prices, stock and filters.", ready: true },
-  { area: "orders", href: "/admin/orders", title: "Orders", body: "Search orders and move them through crating, transit and installation.", ready: false },
+  { area: "orders", href: "/admin/orders", title: "Orders", body: "Search orders and move them through crating, transit and installation.", ready: true },
   { area: "settings", href: "/admin/settings", title: "Settings", body: "Thresholds, add-ons, GST rate, payment methods and order expiry.", ready: false },
   { area: "content", href: "/admin/content", title: "Content", body: "Homepage, navigation, category texts and legal pages.", ready: false },
   { area: "users", href: "/admin/users", title: "Users", body: "Invite staff, assign roles, disable accounts and reset passwords.", ready: true },
@@ -16,6 +18,11 @@ const CARDS: { area?: Area; href: string; title: string; body: string; ready: bo
 export function Dashboard() {
   const { me } = useAdmin();
   const cards = CARDS.filter((c) => !c.area || can(me.role, c.area));
+  const [counts, setCounts] = useState<{ toFulfil: number; attention: number } | null>(null);
+  const seesOrders = can(me.role, "orders");
+  useEffect(() => {
+    if (seesOrders) api.GET("/admin/orders").then(({ data }) => data && setCounts(data.counts));
+  }, [seesOrders]);
   return (
     <>
       <PageTitle title={`Welcome, ${me.name.split(" ")[0]}`} description={`Signed in as ${me.email} (${me.role}).`} />
@@ -32,6 +39,11 @@ export function Dashboard() {
               )}
             </h2>
             <p className="text-muted text-sm">{c.body}</p>
+            {c.area === "orders" && counts && (
+              <p className={`text-sm ${counts.attention ? "text-danger" : ""}`}>
+                {counts.toFulfil} to fulfil · {counts.attention} need attention
+              </p>
+            )}
             {!c.ready && <span className="label-caps text-gold">Coming next</span>}
           </li>
         ))}

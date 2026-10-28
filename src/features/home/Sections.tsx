@@ -10,14 +10,14 @@ function Heading({ id, eyebrow, title, body, center }: { id: string; eyebrow: st
       <h2 id={id} className="font-display text-h1 text-ink">
         {title}
       </h2>
-      {body && <p className="text-sm leading-[1.375rem] text-body">{body}</p>}
+      {body && <p className="text-body text-sm leading-[1.375rem]">{body}</p>}
     </div>
   );
 }
 
 function ArrowLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <Link href={href} className="flex items-center gap-2 label-caps text-ink hover:text-bronze">
+    <Link href={href} className="label-caps text-ink hover:text-bronze flex items-center gap-2">
       {children}
       <Image src="/icons/arrow-right.svg" alt="" width={10.6667} height={8} />
     </Link>
@@ -29,13 +29,13 @@ export function Pillars() {
     <section aria-label="Why Pinnacle Verve" className="page-frame py-12">
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {pillars.map((p) => (
-          <li key={p.title} className="flex gap-4 rounded-card bg-sand p-5">
-            <span className="grid size-10 shrink-0 place-items-center rounded-card bg-champagne/60">
+          <li key={p.title} className="rounded-card bg-sand flex gap-4 p-5">
+            <span className="rounded-card bg-champagne/60 grid size-10 shrink-0 place-items-center">
               <Image src={p.icon} alt="" width={p.w} height={p.h} />
             </span>
             <div className="flex flex-col gap-1">
-              <h3 className="font-display text-base text-ink">{p.title}</h3>
-              <p className="text-xs leading-[1.125rem] text-muted">{p.body}</p>
+              <h3 className="font-display text-ink text-base">{p.title}</h3>
+              <p className="text-muted text-xs leading-[1.125rem]">{p.body}</p>
             </div>
           </li>
         ))}
@@ -54,14 +54,14 @@ export function CollectionsBento() {
       {/* Figma bento: wide/narrow on the first row, narrow/wide on the second (5-column grid). */}
       <ul className="grid gap-4 md:grid-cols-5">
         {collections.tiles.map((t, i) => (
-          <li key={t.title} className={`relative h-90 overflow-hidden rounded-card ${i === 0 || i === 3 ? "md:col-span-3" : "md:col-span-2"}`}>
+          <li key={t.title} className={`rounded-card relative h-90 overflow-hidden ${i === 0 || i === 3 ? "md:col-span-3" : "md:col-span-2"}`}>
             <Image src={t.image} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
-            <div className="absolute inset-0 bg-linear-to-t from-ink/80 via-ink/20 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 flex flex-col items-start gap-2 p-6 text-canvas">
+            <div className="from-ink/80 via-ink/20 absolute inset-0 bg-linear-to-t to-transparent" />
+            <div className="text-canvas absolute inset-x-0 bottom-0 flex flex-col items-start gap-2 p-6">
               <p className="label-caps text-3xs text-champagne">{t.eyebrow}</p>
               <h3 className="font-display text-h2">{t.title}</h3>
-              <p className="max-w-md text-xs leading-[1.125rem] text-mist">{t.body}</p>
-              <Link href={t.href} className="mt-2 rounded-pill bg-white px-4 py-2 label-caps text-3xs text-ink hover:bg-sand">
+              <p className="text-mist max-w-md text-xs leading-[1.125rem]">{t.body}</p>
+              <Link href={t.href} className="rounded-pill label-caps text-3xs text-ink hover:bg-sand mt-2 bg-white px-4 py-2">
                 {t.cta}
               </Link>
             </div>
@@ -79,17 +79,17 @@ export function Rooms() {
         <Heading id="rooms-title" eyebrow={rooms.eyebrow} title={rooms.title} body={rooms.body} />
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {rooms.tiles.map((r) => (
-            <li key={r.room} className="relative aspect-[4/5] overflow-hidden rounded-card">
+            <li key={r.room} className="rounded-card relative aspect-[4/5] overflow-hidden">
               <Image src={r.image} alt="" fill sizes="(min-width: 1024px) 370px, 50vw" className="object-cover" />
-              <div className="absolute inset-0 bg-linear-to-t from-ink/80 via-ink/10 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 flex flex-col gap-1 p-5 text-canvas">
+              <div className="from-ink/80 via-ink/10 absolute inset-0 bg-linear-to-t to-transparent" />
+              <div className="text-canvas absolute inset-x-0 bottom-0 flex flex-col gap-1 p-5">
                 <p className="label-caps text-3xs text-champagne">{r.eyebrow}</p>
                 <h3 className="font-display text-h3">
                   <Link href={`/collections/mirrors?filter=room:${r.room}`} className="after:absolute after:inset-0">
                     {r.title}
                   </Link>
                 </h3>
-                <p className="text-xs leading-[1.125rem] text-mist">{r.body}</p>
+                <p className="text-mist text-xs leading-[1.125rem]">{r.body}</p>
               </div>
             </li>
           ))}
@@ -105,17 +105,17 @@ export function Pairings() {
       <Heading id="pairings-title" eyebrow={pairings.eyebrow} title={pairings.title} body={pairings.body} />
       <ul className="grid gap-6 md:grid-cols-3">
         {pairings.cards.map((c) => (
-          <li key={c.title} className="relative flex flex-col overflow-hidden rounded-card bg-white shadow-card">
-            <div className="relative aspect-[4/3.6] bg-sand">
+          <li key={c.title} className="rounded-card shadow-card relative flex flex-col overflow-hidden bg-white">
+            <div className="bg-sand relative aspect-[4/3.6]">
               <Image src={c.image} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
-              <span className="absolute top-3 left-3 rounded-pill bg-ink/80 px-2 py-0.5 text-3xs text-canvas">{c.badge}</span>
+              <span className="rounded-pill bg-ink/80 text-3xs text-canvas absolute top-3 left-3 px-2 py-0.5">{c.badge}</span>
             </div>
             <div className="flex flex-1 flex-col gap-2 p-5">
               <p className="label-caps text-3xs text-gold">{c.eyebrow}</p>
-              <h3 className="font-display text-lg leading-6 text-ink">{c.title}</h3>
-              <p className="text-xs leading-[1.125rem] text-muted">{c.body}</p>
-              <div className="mt-auto flex justify-end border-t border-line pt-3">
-                <Link href={c.href} className="label-caps text-ink after:absolute after:inset-0 hover:text-bronze">
+              <h3 className="font-display text-ink text-lg leading-6">{c.title}</h3>
+              <p className="text-muted text-xs leading-[1.125rem]">{c.body}</p>
+              <div className="border-line mt-auto flex justify-end border-t pt-3">
+                <Link href={c.href} className="label-caps text-ink hover:text-bronze after:absolute after:inset-0">
                   Shop pair →
                 </Link>
               </div>
@@ -131,24 +131,24 @@ export function Craftsmanship() {
   return (
     <section className="page-frame grid items-center gap-12 py-24 lg:grid-cols-[calc(var(--spacing)*110)_1fr]" aria-labelledby="craft-title">
       <div className="relative">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-card shadow-card">
+        <div className="rounded-card shadow-card relative aspect-[4/5] overflow-hidden">
           <Image src={craftsmanship.image.src} alt={craftsmanship.image.alt} fill sizes="440px" className="object-cover" />
         </div>
-        <div className="absolute right-4 -bottom-6 max-w-64 rounded-card bg-white p-4 shadow-card">
+        <div className="rounded-card shadow-card absolute right-4 -bottom-6 max-w-64 bg-white p-4">
           <p className="label-caps text-3xs text-gold">{craftsmanship.badge.title}</p>
-          <p className="mt-1 text-xs leading-[1.125rem] text-body">{craftsmanship.badge.body}</p>
+          <p className="text-body mt-1 text-xs leading-[1.125rem]">{craftsmanship.badge.body}</p>
         </div>
       </div>
       <div className="flex flex-col gap-8">
         <Heading id="craft-title" eyebrow={craftsmanship.eyebrow} title={craftsmanship.title} body={craftsmanship.body} />
         <ul className="grid gap-4 sm:grid-cols-2">
           {craftsmanship.features.map((f) => (
-            <li key={f.title} className="flex flex-col gap-2 rounded-card bg-sand p-5">
-              <span className="grid size-8 place-items-center rounded-card bg-white">
+            <li key={f.title} className="rounded-card bg-sand flex flex-col gap-2 p-5">
+              <span className="rounded-card grid size-8 place-items-center bg-white">
                 <Image src={f.icon} alt="" width={f.w * 0.7} height={f.h * 0.7} />
               </span>
-              <h3 className="font-display text-base text-ink">{f.title}</h3>
-              <p className="text-xs leading-[1.125rem] text-muted">{f.body}</p>
+              <h3 className="font-display text-ink text-base">{f.title}</h3>
+              <p className="text-muted text-xs leading-[1.125rem]">{f.body}</p>
             </li>
           ))}
         </ul>
@@ -162,21 +162,26 @@ export function SizeGuideBanner() {
   const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER; // business number pending (ROADMAP B11)
   return (
     <section className="page-frame py-12" aria-labelledby="size-title">
-      <div className="flex flex-col gap-6 rounded-card bg-night p-10 text-canvas shadow-card lg:flex-row lg:items-center lg:justify-between">
+      <div className="rounded-card bg-night text-canvas shadow-card flex flex-col gap-6 p-10 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex max-w-xl flex-col gap-2">
           <p className="label-caps text-gold">{sizeGuide.eyebrow}</p>
           <h2 id="size-title" className="font-display text-h2">
             {sizeGuide.title}
           </h2>
-          <p className="text-xs leading-5 text-mist">{sizeGuide.body}</p>
+          <p className="text-mist text-xs leading-5">{sizeGuide.body}</p>
         </div>
         <div className="flex flex-col gap-2">
           {whatsapp && (
-            <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer" className="label-caps rounded-card bg-gold px-6 py-3 text-center text-ink hover:bg-champagne">
+            <a
+              href={`https://wa.me/${whatsapp}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="label-caps rounded-card bg-gold text-ink hover:bg-champagne px-6 py-3 text-center"
+            >
               {sizeGuide.whatsappLabel}
             </a>
           )}
-          <Link href={sizeGuide.guide.href} className="label-caps rounded-card bg-white/10 px-6 py-3 text-center text-mist hover:bg-white/20">
+          <Link href={sizeGuide.guide.href} className="label-caps rounded-card text-mist bg-white/10 px-6 py-3 text-center hover:bg-white/20">
             {sizeGuide.guide.label}
           </Link>
         </div>
@@ -192,18 +197,18 @@ export function Testimonials() {
       <ul className="grid gap-6 md:grid-cols-3">
         {testimonials.items.map((t) => (
           <li key={t.name}>
-            <figure className="flex h-full flex-col gap-4 rounded-card bg-white p-6 shadow-card">
+            <figure className="rounded-card shadow-card flex h-full flex-col gap-4 bg-white p-6">
               <Stars rating={5} />
-              <blockquote className="flex-1 text-sm leading-[1.375rem] text-body italic">“{t.quote}”</blockquote>
+              <blockquote className="text-body flex-1 text-sm leading-[1.375rem] italic">“{t.quote}”</blockquote>
               <figcaption className="flex items-center gap-3">
-                <span aria-hidden className="grid size-9 place-items-center rounded-full bg-champagne text-xs font-semibold text-bronze">
+                <span aria-hidden className="bg-champagne text-bronze grid size-9 place-items-center rounded-full text-xs font-semibold">
                   {t.name
                     .split(" ")
                     .map((w) => w[0])
                     .join("")}
                 </span>
                 <span className="flex flex-col">
-                  <span className="font-display text-sm text-ink">{t.name}</span>
+                  <span className="font-display text-ink text-sm">{t.name}</span>
                   <span className="text-2xs text-muted">{t.meta}</span>
                 </span>
               </figcaption>
@@ -231,7 +236,7 @@ export function Community() {
       </div>
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {community.images.map((im) => (
-          <li key={im.src} className="relative aspect-square overflow-hidden rounded-card bg-sand">
+          <li key={im.src} className="rounded-card bg-sand relative aspect-square overflow-hidden">
             <Image src={im.src} alt={im.alt} fill sizes="(min-width: 1024px) 220px, 45vw" className="object-cover" />
           </li>
         ))}

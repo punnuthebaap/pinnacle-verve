@@ -26,19 +26,19 @@ export function FilterSidebar({ facets, query }: { facets: CategoryDetail["facet
                       href={toggleFilter(query, facet.key, v.value, single)}
                       rel="nofollow"
                       scroll={false}
-                      className="group flex items-center gap-2 py-0.5 text-xs leading-5 text-body hover:text-ink"
+                      className="group text-body hover:text-ink flex items-center gap-2 py-0.5 text-xs leading-5"
                     >
                       <span
                         aria-hidden
                         className={`grid size-3.5 place-items-center border ${single ? "rounded-full" : ""} ${checked ? "border-ink bg-ink" : "border-line-strong bg-white"}`}
                       >
-                        {checked && <span className={`size-1.5 bg-canvas ${single ? "rounded-full" : ""}`} />}
+                        {checked && <span className={`bg-canvas size-1.5 ${single ? "rounded-full" : ""}`} />}
                       </span>
                       <span className="flex-1">
                         {v.label}
                         {checked && <span className="sr-only"> (selected, activate to remove)</span>}
                       </span>
-                      {v.swatchHex && <span aria-hidden className="size-2.5 rounded-full ring-1 ring-line" style={{ backgroundColor: v.swatchHex }} />}
+                      {v.swatchHex && <span aria-hidden className="ring-line size-2.5 rounded-full ring-1" style={{ backgroundColor: v.swatchHex }} />}
                       <span className="text-2xs text-muted">({v.count})</span>
                     </Link>
                   </li>
@@ -57,20 +57,20 @@ export function FilterSidebar({ facets, query }: { facets: CategoryDetail["facet
           {query.sort && <input type="hidden" name="sort" value={query.sort} />}
           <div className="flex items-end gap-2">
             <PriceInput name="minPrice" label="Min ₹" value={query.minPrice} />
-            <span className="pb-2 text-xs text-muted">to</span>
+            <span className="text-muted pb-2 text-xs">to</span>
             <PriceInput name="maxPrice" label="Max ₹" value={query.maxPrice} />
           </div>
-          <label className="flex items-center gap-2 text-xs text-body">
-            <input type="checkbox" name="inStock" value="true" defaultChecked={query.inStock} className="size-3.5 accent-ink" />
+          <label className="text-body flex items-center gap-2 text-xs">
+            <input type="checkbox" name="inStock" value="true" defaultChecked={query.inStock} className="accent-ink size-3.5" />
             In stock only
           </label>
-          <button type="submit" className="label-caps bg-ink py-2 text-canvas hover:bg-body">
+          <button type="submit" className="label-caps bg-ink text-canvas hover:bg-body py-2">
             Apply
           </button>
         </form>
       </Group>
 
-      <div className="flex flex-col gap-2 bg-ink p-4 text-mist">
+      <div className="bg-ink text-mist flex flex-col gap-2 p-4">
         <p className="label-caps text-gold">Atelier Consultation</p>
         <p className="text-xs leading-[1.125rem]">Unsure about sizing or wall weight loads? Send an image of your space to our Bangalore design studio.</p>
       </div>
@@ -80,8 +80,8 @@ export function FilterSidebar({ facets, query }: { facets: CategoryDetail["facet
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <details open className="group/facet bg-white shadow-chip">
-      <summary className="flex cursor-pointer list-none items-center justify-between p-4 label-caps text-ink [&::-webkit-details-marker]:hidden">
+    <details open className="group/facet shadow-chip bg-white">
+      <summary className="label-caps text-ink flex cursor-pointer list-none items-center justify-between p-4 [&::-webkit-details-marker]:hidden">
         {title}
         <span aria-hidden className="text-sm leading-none transition-transform group-open/facet:rotate-180">
           ⌄
@@ -95,7 +95,7 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
 function PriceInput({ name, label, value }: { name: string; label: string; value?: number }) {
   return (
     <label className="flex min-w-0 flex-1 flex-col gap-1">
-      <span className="text-3xs tracking-[0.05em] text-muted uppercase">{label}</span>
+      <span className="text-3xs text-muted tracking-[0.05em] uppercase">{label}</span>
       <input
         type="number"
         name={name}
@@ -103,7 +103,7 @@ function PriceInput({ name, label, value }: { name: string; label: string; value
         step={500}
         inputMode="numeric"
         defaultValue={value}
-        className="h-[2rem] w-full border border-line-strong bg-white px-2 text-xs text-ink"
+        className="border-line-strong text-ink h-[2rem] w-full border bg-white px-2 text-xs"
       />
     </label>
   );

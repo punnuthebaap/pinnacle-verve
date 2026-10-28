@@ -12,14 +12,14 @@ export function Hero() {
     <section className="bg-sand" aria-labelledby="hero-title">
       <div className="page-frame grid items-center gap-12 py-16 lg:grid-cols-[1fr_minmax(0,calc(var(--spacing)*140))] lg:py-20">
         <div className="flex flex-col gap-6">
-          <p className="flex w-fit items-center gap-2 rounded-pill bg-white px-3 py-1 label-caps text-3xs text-ink shadow-chip">
-            <span aria-hidden className="size-1.5 rounded-full bg-gold" />
+          <p className="rounded-pill label-caps text-3xs text-ink shadow-chip flex w-fit items-center gap-2 bg-white px-3 py-1">
+            <span aria-hidden className="bg-gold size-1.5 rounded-full" />
             {hero.badge}
           </p>
           <h1 id="hero-title" className="font-display text-display text-ink">
             {hero.titleBefore} <em className="text-bronze">{hero.titleEmphasis}</em> {hero.titleAfter}
           </h1>
-          <p className="max-w-xl text-base leading-7 text-body">{hero.body}</p>
+          <p className="text-body max-w-xl text-base leading-7">{hero.body}</p>
           <div className="flex flex-wrap gap-3">
             {hero.ctas.map((c) => (
               <ButtonLink key={c.href} href={c.href} variant={c.variant}>
@@ -27,10 +27,12 @@ export function Hero() {
               </ButtonLink>
             ))}
           </div>
-          <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
+          <ul className="text-muted flex flex-wrap gap-x-4 gap-y-1 text-xs">
             {hero.assurances.map((a) => (
               <li key={a} className="flex items-center gap-1.5">
-                <span aria-hidden className="text-gold">✓</span>
+                <span aria-hidden className="text-gold">
+                  ✓
+                </span>
                 {a}
               </li>
             ))}
@@ -38,17 +40,17 @@ export function Hero() {
         </div>
 
         <div className="relative">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-card shadow-card">
+          <div className="rounded-card shadow-card relative aspect-[4/5] overflow-hidden">
             <Image src={hero.image.src} alt={hero.image.alt} fill priority sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
             <Suspense fallback={null}>
               <FeaturedPrice />
             </Suspense>
           </div>
           {/* Moved to the upper edge: in Figma it overlaps the price label and hides the product name. */}
-          <figure className="absolute top-12 -left-10 max-w-60 rounded-card bg-white p-4 shadow-card max-lg:hidden">
+          <figure className="rounded-card shadow-card absolute top-12 -left-10 max-w-60 bg-white p-4 max-lg:hidden">
             <figcaption className="label-caps text-3xs text-gold">Curator&apos;s note</figcaption>
-            <blockquote className="mt-2 text-xs leading-[1.125rem] text-ink italic">“{hero.curatorNote.quote}”</blockquote>
-            <p className="mt-2 text-3xs tracking-[0.05em] text-muted uppercase">{hero.curatorNote.author}</p>
+            <blockquote className="text-ink mt-2 text-xs leading-[1.125rem] italic">“{hero.curatorNote.quote}”</blockquote>
+            <p className="text-3xs text-muted mt-2 tracking-[0.05em] uppercase">{hero.curatorNote.author}</p>
           </figure>
         </div>
       </div>
@@ -63,10 +65,10 @@ async function FeaturedPrice() {
   return (
     <Link
       href={`/products/${p.slug}`}
-      className="absolute right-4 bottom-4 flex items-center gap-6 rounded-card bg-white/95 px-5 py-3 shadow-card backdrop-blur-[6px] hover:bg-white"
+      className="rounded-card shadow-card absolute right-4 bottom-4 flex items-center gap-6 bg-white/95 px-5 py-3 backdrop-blur-[6px] hover:bg-white"
     >
       <span className="flex flex-col">
-        <span className="font-display text-lg text-ink">{p.name}</span>
+        <span className="font-display text-ink text-lg">{p.name}</span>
         {p.sizeLabel && <span className="text-2xs text-muted">{p.sizeLabel}</span>}
       </span>
       <Price pricePaise={p.pricePaise} mrpPaise={p.mrpPaise} showDiscount={false} />

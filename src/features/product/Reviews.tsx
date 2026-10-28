@@ -11,29 +11,29 @@ export function Reviews({ page }: { page: Schemas["ReviewPage"] }) {
   return (
     <section className="py-20" aria-labelledby="reviews-title">
       <div className="page-frame grid gap-6 lg:grid-cols-[calc(var(--spacing)*70)_1fr]">
-        <div className="flex h-fit flex-col gap-3 rounded-card bg-white p-6 shadow-card">
+        <div className="rounded-card shadow-card flex h-fit flex-col gap-3 bg-white p-6">
           <p className="label-caps text-gold">Collector Evaluation</p>
           <h2 id="reviews-title" className="sr-only">
             Reviews
           </h2>
           <p className="flex items-baseline gap-2">
-            <span className="font-display text-5xl text-ink">{summary.ratingAvg.toFixed(1)}</span>
-            <span className="text-sm text-muted">out of 5.0</span>
+            <span className="font-display text-ink text-5xl">{summary.ratingAvg.toFixed(1)}</span>
+            <span className="text-muted text-sm">out of 5.0</span>
           </p>
           <p className="flex items-center gap-2">
             <Stars rating={summary.ratingAvg} />
-            <span className="label-caps tracking-[0.05em] text-ink">{summary.ratingCount} verified ratings</span>
+            <span className="label-caps text-ink tracking-[0.05em]">{summary.ratingCount} verified ratings</span>
           </p>
           <ul className="flex flex-col gap-1.5 pt-2">
             {summary.distribution.map((d) => {
               const pct = Math.round((d.count / summary.ratingCount) * 100);
               return (
-                <li key={d.stars} className="grid grid-cols-[calc(var(--spacing)*12)_1fr_calc(var(--spacing)*8)] items-center gap-2 text-xs text-body">
+                <li key={d.stars} className="text-body grid grid-cols-[calc(var(--spacing)*12)_1fr_calc(var(--spacing)*8)] items-center gap-2 text-xs">
                   <span>{d.stars} Stars</span>
-                  <span className="h-1.5 rounded-full bg-sand" aria-hidden>
-                    <span className="block h-1.5 rounded-full bg-ink" style={{ width: `${pct}%` }} />
+                  <span className="bg-sand h-1.5 rounded-full" aria-hidden>
+                    <span className="bg-ink block h-1.5 rounded-full" style={{ width: `${pct}%` }} />
                   </span>
-                  <span className="text-right text-muted">
+                  <span className="text-muted text-right">
                     {pct}%<span className="sr-only"> of ratings are {d.stars} stars</span>
                   </span>
                 </li>
@@ -48,10 +48,10 @@ export function Reviews({ page }: { page: Schemas["ReviewPage"] }) {
 
         <ul className="flex flex-col gap-4">
           {page.items.map((r) => (
-            <li key={r.id} className="flex flex-col gap-3 rounded-card bg-white p-6 shadow-chip">
+            <li key={r.id} className="rounded-card shadow-chip flex flex-col gap-3 bg-white p-6">
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <span aria-hidden className="grid size-9 place-items-center rounded-full bg-sand text-xs font-semibold text-bronze">
+                  <span aria-hidden className="bg-sand text-bronze grid size-9 place-items-center rounded-full text-xs font-semibold">
                     {r.authorName
                       .split(" ")
                       .map((w) => w[0])
@@ -59,7 +59,7 @@ export function Reviews({ page }: { page: Schemas["ReviewPage"] }) {
                       .slice(0, 2)}
                   </span>
                   <div>
-                    <p className="text-base font-medium text-ink">{r.authorName}</p>
+                    <p className="text-ink text-base font-medium">{r.authorName}</p>
                     <p className="text-2xs text-muted">
                       {r.authorMeta}
                       {r.verified && " • Verified Buyer"}
@@ -71,14 +71,18 @@ export function Reviews({ page }: { page: Schemas["ReviewPage"] }) {
                   <span className="sr-only">Rated {r.rating} out of 5</span>
                 </span>
               </div>
-              <p className="text-sm leading-[1.375rem] text-body">“{r.body}”</p>
+              <p className="text-body text-sm leading-[1.375rem]">“{r.body}”</p>
               <p className="text-2xs text-muted">
                 Verified on {dateFmt.format(new Date(r.createdAt))}
                 {r.variantLabel && ` • Finished in ${r.variantLabel}`}
               </p>
             </li>
           ))}
-          {page.total > page.items.length && <li className="text-xs text-muted">Showing {page.items.length} of {page.total} written reviews.</li>}
+          {page.total > page.items.length && (
+            <li className="text-muted text-xs">
+              Showing {page.items.length} of {page.total} written reviews.
+            </li>
+          )}
         </ul>
       </div>
     </section>

@@ -24,7 +24,7 @@ export function activeStage(fulfilment: Order["fulfilmentStatus"]): number {
   }
 }
 
-export function OrderTimeline({ fulfilment }: { fulfilment: Order["fulfilmentStatus"] }) {
+export function OrderTimeline({ fulfilment, tracking }: { fulfilment: Order["fulfilmentStatus"]; tracking?: Order["tracking"] }) {
   const active = activeStage(fulfilment);
   return (
     <section className="rounded-card bg-sand p-8" aria-labelledby="timeline-title">
@@ -32,6 +32,17 @@ export function OrderTimeline({ fulfilment }: { fulfilment: Order["fulfilmentSta
       <h2 id="timeline-title" className="font-display text-h2 text-ink">
         Your commission&apos;s journey
       </h2>
+      {tracking && (
+        <p className="text-body mt-2 text-sm">
+          Shipped with <strong className="text-ink">{tracking.carrier || "our logistics partner"}</strong>
+          {tracking.number && (
+            <>
+              {" "}
+              · Tracking number <strong className="text-ink">{tracking.number}</strong>
+            </>
+          )}
+        </p>
+      )}
       <ol className="mt-6 grid gap-3 md:grid-cols-4">
         {STAGES.map((s, i) => {
           const state = i < active ? "done" : i === active ? "active" : "upcoming";
@@ -39,12 +50,12 @@ export function OrderTimeline({ fulfilment }: { fulfilment: Order["fulfilmentSta
             <li
               key={s.label}
               aria-current={state === "active" ? "step" : undefined}
-              className={`flex flex-col gap-2 rounded-card p-5 ${state === "upcoming" ? "bg-white/50 text-muted" : "bg-white shadow-chip"}`}
+              className={`rounded-card flex flex-col gap-2 p-5 ${state === "upcoming" ? "text-muted bg-white/50" : "shadow-chip bg-white"}`}
             >
               <span className="flex items-center justify-between">
                 <span
                   aria-hidden
-                  className={`grid size-7 place-items-center rounded-full text-2xs font-semibold ${state === "done" ? "bg-ink text-canvas" : state === "active" ? "bg-champagne text-bronze" : "bg-stone text-muted"}`}
+                  className={`text-2xs grid size-7 place-items-center rounded-full font-semibold ${state === "done" ? "bg-ink text-canvas" : state === "active" ? "bg-champagne text-bronze" : "bg-stone text-muted"}`}
                 >
                   {state === "done" ? "✓" : `0${i + 1}`}
                 </span>
@@ -53,7 +64,7 @@ export function OrderTimeline({ fulfilment }: { fulfilment: Order["fulfilmentSta
                 </span>
               </span>
               <span className={`text-base font-medium ${state === "upcoming" ? "text-muted" : "text-ink"}`}>{s.label}</span>
-              <span className="text-xs text-muted">{s.body}</span>
+              <span className="text-muted text-xs">{s.body}</span>
             </li>
           );
         })}

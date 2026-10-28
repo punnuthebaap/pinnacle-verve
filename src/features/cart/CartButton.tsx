@@ -15,7 +15,7 @@ export function CartButton() {
     >
       <Image src="/icons/bag.svg" alt="" width={13.3333} height={16.6667} />
       {count > 0 && (
-        <span className="absolute top-1.5 right-1 grid size-4 place-items-center rounded-full bg-ink text-4xs font-bold text-canvas">
+        <span className="bg-ink text-4xs text-canvas absolute top-1.5 right-1 grid size-4 place-items-center rounded-full font-bold">
           {count > 9 ? "9+" : count}
         </span>
       )}
