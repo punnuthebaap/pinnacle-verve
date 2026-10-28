@@ -21,7 +21,7 @@ Status: ⬜ not started · 🟡 in progress · ✅ done · ⛔ blocked (see Bloc
 | A2 | Catalogue | Categories, filters, products, variants/options, prices, stock, SKUs, image upload, specs/care/facts, badges, pairings; storefront cache revalidation | ✅ A2a (API #7 · storefront #9), A2b images (API #8 · storefront #10) |
 | A3 | Orders | Search, detail, fulfilment status, cancellations, late-capture follow-up | ✅ API #9 · storefront #11 (refunds recorded manually until B1) |
 | A4 | Settings | White-glove threshold, add-ons, GST rate, payment methods, order expiry, WhatsApp number (env → DB) | ✅ API #10 · storefront #12; WhatsApp number moves to A6 contact settings once known (B11) |
-| A5 | Reviews & marketing | Review moderation, newsletter export | ⬜ |
+| A5 | Reviews & marketing | Review moderation, newsletter export | ✅ API #12 · storefront #14 (public review submission waits on who-may-review decision, M5) |
 | A6 | Content | Homepage, navigation, footer, category texts, legal pages | ⬜ |
 
 Critical path: A2 (real catalogue entry) → Razorpay (B1) → M4 → M7. A3/A4 can follow A2 in either order.

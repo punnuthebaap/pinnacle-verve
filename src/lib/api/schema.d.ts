@@ -4,2663 +4,2916 @@
  */
 
 export interface paths {
-  "/health": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/health": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getHealth"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get: operations["getHealth"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/categories": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listCategories"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get: operations["listCategories"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/categories/{slug}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/categories/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getCategory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get: operations["getCategory"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/products": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/products": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listProducts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get: operations["listProducts"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/products/{slug}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/products/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getProduct"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get: operations["getProduct"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/products/{slug}/reviews": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/products/{slug}/reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listProductReviews"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get: operations["listProductReviews"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/products/{slug}/related": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/products/{slug}/related": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listRelatedProducts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get: operations["listRelatedProducts"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/cart": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/cart": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getCart"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get: operations["getCart"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/cart/items": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/cart/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["addCartItem"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    post: operations["addCartItem"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/cart/items/{itemId}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        itemId: string;
-      };
-      cookie?: never;
+    "/cart/items/{itemId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                itemId: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["removeCartItem"];
+        options?: never;
+        head?: never;
+        patch: operations["updateCartItem"];
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    post?: never;
-    delete: operations["removeCartItem"];
-    options?: never;
-    head?: never;
-    patch: operations["updateCartItem"];
-    trace?: never;
-  };
-  "/cart/addons": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/cart/addons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** @description Replace the set of selected service add-ons (e.g. white-glove wall mount). */
+        put: operations["setCartAddons"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    /** @description Replace the set of selected service add-ons (e.g. white-glove wall mount). */
-    put: operations["setCartAddons"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/contact": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/contact": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Public contact details set by owners in the admin (storefront caches this with tag "settings"). */
+        get: operations["getContact"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** @description Public contact details set by owners in the admin (storefront caches this with tag "settings"). */
-    get: operations["getContact"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/checkout-options": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/checkout-options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Values the storefront needs to render checkout; set by owners in the admin. */
+        get: operations["getCheckoutOptions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** @description Values the storefront needs to render checkout; set by owners in the admin. */
-    get: operations["getCheckoutOptions"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/cart/notes": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/cart/notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** @description Bespoke wall & installation instructions; carried into the order at checkout. */
+        put: operations["setCartNotes"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    /** @description Bespoke wall & installation instructions; carried into the order at checkout. */
-    put: operations["setCartNotes"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/addons": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/addons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listAddons"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get: operations["listAddons"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/orders": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Converts the session cart into an order and opens a payment session. Retrying with the same Idempotency-Key returns the original order. */
+        post: operations["createOrder"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    /** @description Converts the session cart into an order and opens a payment session. Retrying with the same Idempotency-Key returns the original order. */
-    post: operations["createOrder"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/orders/{ref}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/orders/{ref}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getOrder"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get: operations["getOrder"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/payments/mock/{providerOrderId}/complete": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/payments/mock/{providerOrderId}/complete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Development only (PAYMENT_PROVIDER=mock). Simulates the gateway by sending a signed webhook through the real webhook path. */
+        post: operations["completeMockPayment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    /** @description Development only (PAYMENT_PROVIDER=mock). Simulates the gateway by sending a signed webhook through the real webhook path. */
-    post: operations["completeMockPayment"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/payments/webhooks/{provider}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/payments/webhooks/{provider}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Gateway callback. Body is verified against the provider signature header before parsing. */
+        post: operations["receivePaymentWebhook"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    /** @description Gateway callback. Body is verified against the provider signature header before parsing. */
-    post: operations["receivePaymentWebhook"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/newsletter/subscriptions": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/newsletter/subscriptions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["subscribeNewsletter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    post: operations["subscribeNewsletter"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/session": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/admin/session": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Signs in an admin. Accounts lock for 15 minutes after 5 consecutive failures. */
+        post: operations["adminLogin"];
+        delete: operations["adminLogout"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    /** @description Signs in an admin. Accounts lock for 15 minutes after 5 consecutive failures. */
-    post: operations["adminLogin"];
-    delete: operations["adminLogout"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/me": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/admin/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["adminMe"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get: operations["adminMe"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/me/password": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/admin/me/password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** @description Changes the signed-in admin's password and signs out their other sessions. */
+        put: operations["adminChangePassword"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    /** @description Changes the signed-in admin's password and signs out their other sessions. */
-    put: operations["adminChangePassword"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/users": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/admin/users": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Owner only. */
+        get: operations["adminListUsers"];
+        put?: never;
+        /** @description Owner only. */
+        post: operations["adminCreateUser"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** @description Owner only. */
-    get: operations["adminListUsers"];
-    put?: never;
-    /** @description Owner only. */
-    post: operations["adminCreateUser"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/users/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/admin/users/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Owner only. Disabling an account or resetting its password signs it out everywhere. The last active owner cannot be demoted or disabled. */
+        patch: operations["adminUpdateUser"];
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    /** @description Owner only. Disabling an account or resetting its password signs it out everywhere. The last active owner cannot be demoted or disabled. */
-    patch: operations["adminUpdateUser"];
-    trace?: never;
-  };
-  "/admin/audit": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/admin/audit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Owner only. Newest first, 50 per page. */
+        get: operations["adminListAudit"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** @description Owner only. Newest first, 50 per page. */
-    get: operations["adminListAudit"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/categories": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/admin/categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Catalogue role. All categories, including inactive ones, with filter definitions. */
+        get: operations["adminListCategories"];
+        put?: never;
+        post: operations["adminCreateCategory"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** @description Catalogue role. All categories, including inactive ones, with filter definitions. */
-    get: operations["adminListCategories"];
-    put?: never;
-    post: operations["adminCreateCategory"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/categories/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/admin/categories/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["adminUpdateCategory"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put: operations["adminUpdateCategory"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/categories/{id}/facets": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/admin/categories/{id}/facets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** @description Replaces the filters shown on this category's listing page (order = array order). */
+        put: operations["adminSetCategoryFacets"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    /** @description Replaces the filters shown on this category's listing page (order = array order). */
-    put: operations["adminSetCategoryFacets"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/products": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/admin/products": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Catalogue role. Search by name, slug or SKU; includes inactive products. 25 per page. */
+        get: operations["adminListProducts"];
+        put?: never;
+        /** @description Creates the product (inactive until it has an active variant and is switched on). */
+        post: operations["adminCreateProduct"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** @description Catalogue role. Search by name, slug or SKU; includes inactive products. 25 per page. */
-    get: operations["adminListProducts"];
-    put?: never;
-    /** @description Creates the product (inactive until it has an active variant and is switched on). */
-    post: operations["adminCreateProduct"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/products/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/admin/products/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["adminGetProduct"];
+        /** @description Replaces the product's details and content (variants, filters and pairings have their own endpoints). */
+        put: operations["adminUpdateProduct"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get: operations["adminGetProduct"];
-    /** @description Replaces the product's details and content (variants, filters and pairings have their own endpoints). */
-    put: operations["adminUpdateProduct"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/products/{id}/variants": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/admin/products/{id}/variants": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** @description Upserts variants (omit id to create). Variants left out are deactivated, never deleted, because orders reference them. */
+        put: operations["adminSetVariants"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    /** @description Upserts variants (omit id to create). Variants left out are deactivated, never deleted, because orders reference them. */
-    put: operations["adminSetVariants"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/products/{id}/attributes": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/admin/products/{id}/attributes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** @description Replaces the product's filter values (e.g. shape organic-freeform, material hand-forged-brass). */
+        put: operations["adminSetAttributes"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    /** @description Replaces the product's filter values (e.g. shape organic-freeform, material hand-forged-brass). */
-    put: operations["adminSetAttributes"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/products/{id}/related": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/admin/products/{id}/related": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** @description Replaces the "pairs well with" list (order = array order). */
+        put: operations["adminSetRelated"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    /** @description Replaces the "pairs well with" list (order = array order). */
-    put: operations["adminSetRelated"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/products/{id}/images": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
+    "/admin/products/{id}/images": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /** @description Reorder images and edit alt text. Must list every image of the product exactly once; the first image is the listing image. */
+        put: operations["adminSetImages"];
+        /** @description Upload one image as the raw request body (JPEG, PNG or WebP, max 10 MB; type is detected from the bytes). Appended after existing images; at most 12 per product. */
+        post: operations["adminUploadImage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    /** @description Reorder images and edit alt text. Must list every image of the product exactly once; the first image is the listing image. */
-    put: operations["adminSetImages"];
-    /** @description Upload one image as the raw request body (JPEG, PNG or WebP, max 10 MB; type is detected from the bytes). Appended after existing images; at most 12 per product. */
-    post: operations["adminUploadImage"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/products/{id}/images/{imageId}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/admin/products/{id}/images/{imageId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["adminDeleteImage"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    post?: never;
-    delete: operations["adminDeleteImage"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/orders": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/admin/orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Orders role. Newest first, 25 per page. q matches ref, email, phone or customer name. */
+        get: operations["adminListOrders"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** @description Orders role. Newest first, 25 per page. q matches ref, email, phone or customer name. */
-    get: operations["adminListOrders"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/orders/{ref}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        ref: string;
-      };
-      cookie?: never;
+    "/admin/orders/{ref}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ref: string;
+            };
+            cookie?: never;
+        };
+        get: operations["adminGetOrder"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get: operations["adminGetOrder"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/orders/{ref}/fulfilment": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        ref: string;
-      };
-      cookie?: never;
+    "/admin/orders/{ref}/fulfilment": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ref: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Move a paid order forward (steps may be skipped, never reversed). Tracking can be added or corrected once in transit. */
+        post: operations["adminSetFulfilment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    /** @description Move a paid order forward (steps may be skipped, never reversed). Tracking can be added or corrected once in transit. */
-    post: operations["adminSetFulfilment"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/orders/{ref}/cancel": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        ref: string;
-      };
-      cookie?: never;
+    "/admin/orders/{ref}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ref: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Cancel an order that hasn't been dispatched; stock is released. A paid order then shows as refund due. */
+        post: operations["adminCancelOrder"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    /** @description Cancel an order that hasn't been dispatched; stock is released. A paid order then shows as refund due. */
-    post: operations["adminCancelOrder"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/orders/{ref}/refund": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        ref: string;
-      };
-      cookie?: never;
+    "/admin/orders/{ref}/refund": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ref: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Record a full refund issued in the payment gateway's dashboard (gateway refunds arrive with B1). */
+        post: operations["adminRecordRefund"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    /** @description Record a full refund issued in the payment gateway's dashboard (gateway refunds arrive with B1). */
-    post: operations["adminRecordRefund"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/orders/{ref}/reinstate": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        ref: string;
-      };
-      cookie?: never;
+    "/admin/orders/{ref}/reinstate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ref: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Accept a payment captured after the order expired: re-reserves stock (all or nothing) and places the order. */
+        post: operations["adminReinstateOrder"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    /** @description Accept a payment captured after the order expired: re-reserves stock (all or nothing) and places the order. */
-    post: operations["adminReinstateOrder"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/orders/{ref}/notes": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        ref: string;
-      };
-      cookie?: never;
+    "/admin/orders/{ref}/notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ref: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Internal note on the order timeline; never shown to the customer. */
+        post: operations["adminAddOrderNote"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    /** @description Internal note on the order timeline; never shown to the customer. */
-    post: operations["adminAddOrderNote"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/settings": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/admin/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Owners only. Commercial values in force. */
+        get: operations["adminGetSettings"];
+        /** @description Owners only. Applies to open carts and new orders immediately; audited with before/after values. */
+        put: operations["adminUpdateSettings"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** @description Owners only. Commercial values in force. */
-    get: operations["adminGetSettings"];
-    /** @description Owners only. Applies to open carts and new orders immediately; audited with before/after values. */
-    put: operations["adminUpdateSettings"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/addons": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/admin/addons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Owners only. All service add-ons, including switched-off ones. */
+        get: operations["adminListAddons"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** @description Owners only. All service add-ons, including switched-off ones. */
-    get: operations["adminListAddons"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/addons/{code}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        code: string;
-      };
-      cookie?: never;
+    "/admin/addons/{code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /** @description Owners only. Creates or updates an add-on. Codes are permanent; switch an add-on off instead of deleting it. */
+        put: operations["adminSaveAddon"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    /** @description Owners only. Creates or updates an add-on. Codes are permanent; switch an add-on off instead of deleting it. */
-    put: operations["adminSaveAddon"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
+    "/admin/reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Content role. Newest first, 25 per page. q matches review text, author or product name. */
+        get: operations["adminListReviews"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/reviews/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Publish, reject or return a review to pending. The product's rating is recomputed and the storefront revalidated. Review text is never edited. */
+        patch: operations["adminSetReviewStatus"];
+        trace?: never;
+    };
+    "/admin/newsletter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Content role. Newest first, 25 per page. */
+        get: operations["adminListSubscribers"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/newsletter/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description All subscribers as CSV (email, subscribed_at in IST). Audited, as the file contains personal data. */
+        get: operations["adminExportSubscribers"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/newsletter/{email}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                email: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** @description Remove an address, e.g. when the person asks to be forgotten. */
+        delete: operations["adminRemoveSubscriber"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
-  schemas: {
-    UrlSlug: string;
-    FacetDefinition: {
-      key: string;
-      label: string;
-      /** @enum {string} */
-      kind: "multi" | "single" | "swatch";
-    };
-    AdminCategoryInput: {
-      slug: components["schemas"]["UrlSlug"];
-      name: string;
-      eyebrow: string;
-      description: string;
-      position: number;
-      isActive: boolean;
-    };
-    AdminCategory: components["schemas"]["AdminCategoryInput"] & {
-      /** Format: uuid */
-      id: string;
-      productCount: number;
-      facets: components["schemas"]["FacetDefinition"][];
-    };
-    AdminProductSummary: {
-      /** Format: uuid */
-      id: string;
-      slug: string;
-      name: string;
-      isActive: boolean;
-      /** Format: uuid */
-      categoryId: string;
-      categoryName: string;
-      variantCount: number;
-      totalStock: number;
-      minPricePaise: components["schemas"]["Paise"];
-      imageUrl: string;
-    };
-    AdminProductPage: {
-      items: components["schemas"]["AdminProductSummary"][];
-      page: number;
-      total: number;
-    };
-    AdminProductInput: {
-      slug: components["schemas"]["UrlSlug"];
-      /** Format: uuid */
-      categoryId: string;
-      name: string;
-      subtitle: string;
-      series: string;
-      materialLabel: string;
-      sizeLabel: string;
-      description: string;
-      shippingNote: string;
-      badges: components["schemas"]["Badge"][];
-      features: components["schemas"]["ProductFeature"][];
-      options: components["schemas"]["ProductOption"][];
-      specs: components["schemas"]["SpecSection"][];
-      care: components["schemas"]["CareNote"][];
-      facts: components["schemas"]["ProductFact"][];
-      /** @description GST rate in basis points (1800 = 18%). */
-      gstRateBps: number;
-      /** @description Featured sort order (lower first). */
-      rank: number;
-      isActive: boolean;
-    };
-    AdminVariant: {
-      /** Format: uuid */
-      id: string;
-      sku: string;
-      options: {
-        [key: string]: string;
-      };
-      pricePaise: components["schemas"]["Paise"];
-      mrpPaise: components["schemas"]["Paise"];
-      stock: number;
-      position: number;
-      isActive: boolean;
-    };
-    AdminVariantInput: {
-      /**
-       * Format: uuid
-       * @description Omit to create a new variant.
-       */
-      id?: string;
-      sku: string;
-      options: {
-        [key: string]: string;
-      };
-      /** Format: int64 */
-      pricePaise: number;
-      /** Format: int64 */
-      mrpPaise: number;
-      stock: number;
-      isActive: boolean;
-    };
-    AdminAttribute: {
-      key: string;
-      value: string;
-      label: string;
-      swatchHex?: string;
-    };
-    /** @enum {string} */
-    FulfilmentStatus: "unfulfilled" | "preparing" | "in_transit" | "delivered" | "installed";
-    Tracking: {
-      carrier: string;
-      number: string;
-    };
-    /**
-     * @description Money was taken but the order isn't going ahead. refund_due = paid then cancelled; late_capture = paid after the order expired (reinstate or refund); amount_mismatch = the gateway captured a different amount.
-     * @enum {string}
-     */
-    OrderAttention: "refund_due" | "late_capture" | "amount_mismatch";
-    AdminOrderSummary: {
-      ref: string;
-      /** Format: date-time */
-      createdAt: string;
-      email: string;
-      customerName: string;
-      phone: string;
-      city: string;
-      /** @enum {string} */
-      status: "pending_payment" | "placed" | "cancelled";
-      /** @enum {string} */
-      paymentStatus: "pending" | "paid" | "failed" | "expired" | "refunded";
-      fulfilmentStatus: components["schemas"]["FulfilmentStatus"];
-      paymentMethod: components["schemas"]["PaymentMethod"];
-      totalPaise: components["schemas"]["Paise"];
-      itemCount: number;
-      attention?: components["schemas"]["OrderAttention"];
-    };
-    AdminOrderPage: {
-      items: components["schemas"]["AdminOrderSummary"][];
-      page: number;
-      total: number;
-      /** @description Totals across all orders, for the queue tabs. */
-      counts: {
-        toFulfil: number;
-        attention: number;
-      };
-    };
-    AdminOrderEvent: {
-      /** Format: int64 */
-      id: number;
-      /** @description e.g. order_created, payment_captured, fulfilment_in_transit, order_cancelled, refund_recorded, note */
-      type: string;
-      data: {
-        [key: string]: unknown;
-      };
-      /** Format: date-time */
-      createdAt: string;
-      /** @description Staff member who made the change; absent for system events. */
-      adminName?: string;
-    };
-    AdminOrder: {
-      order: components["schemas"]["Order"];
-      attention?: components["schemas"]["OrderAttention"];
-      payment: {
-        provider: string;
-        providerOrderId: string;
-        providerPaymentId: string;
-        /** @enum {string} */
-        status: "created" | "captured" | "failed" | "expired";
-        amountPaise: components["schemas"]["Paise"];
-      };
-      events: components["schemas"]["AdminOrderEvent"][];
-    };
-    CheckoutOptions: {
-      paymentMethods: components["schemas"]["PaymentMethod"][];
-      whiteGloveThresholdPaise: components["schemas"]["Paise"];
-    };
-    StoreSettingsInput: {
-      /**
-       * Format: int64
-       * @description Order subtotal from which white-glove delivery is free.
-       */
-      whiteGloveThresholdPaise: number;
-      /**
-       * Format: int64
-       * @description Flat shipping charge per order.
-       */
-      shippingPaise: number;
-      /** @description GST included in add-on prices */
-      addonGstRateBps: number;
-      paymentMethods: ("upi" | "card" | "netbanking" | "emi")[];
-      /** @description Unpaid orders are cancelled and their stock released after this long. */
-      pendingOrderTtlMinutes: number;
-      /** @description Contact number for WhatsApp buttons, with country code (spaces/hyphens allowed; stored as +918084047949). Empty hides the buttons. */
-      whatsappNumber: string;
-    };
-    StoreSettings: components["schemas"]["StoreSettingsInput"] & {
-      /** Format: date-time */
-      updatedAt: string;
-      /** @description Name of the admin who last changed the settings. */
-      updatedBy?: string;
-      /** @description Methods checkout implements. */
-      supportedPaymentMethods: components["schemas"]["PaymentMethod"][];
-    };
-    AdminAddonInput: {
-      name: string;
-      description: string;
-      /** Format: int64 */
-      pricePaise: number;
-      isActive: boolean;
-      position: number;
-    };
-    AdminAddon: components["schemas"]["AdminAddonInput"] & {
-      code: string;
-    };
-    AdminProduct: components["schemas"]["AdminProductInput"] & {
-      /** Format: uuid */
-      id: string;
-      /** Format: double */
-      ratingAvg: number;
-      ratingCount: number;
-      variants: components["schemas"]["AdminVariant"][];
-      attributes: components["schemas"]["AdminAttribute"][];
-      related: {
-        /** Format: uuid */
-        id: string;
-        name: string;
-        slug: string;
-      }[];
-      images: components["schemas"]["AdminImage"][];
-    };
-    AdminImage: {
-      /** Format: uuid */
-      id: string;
-      url: string;
-      alt: string;
-      position: number;
-    };
-    /**
-     * @description owner = everything incl. users and settings; catalog / orders / content = their area only.
-     * @enum {string}
-     */
-    AdminRole: "owner" | "catalog" | "orders" | "content";
-    AdminUser: {
-      /** Format: uuid */
-      id: string;
-      email: string;
-      name: string;
-      role: components["schemas"]["AdminRole"];
-      isActive: boolean;
-      /** Format: date-time */
-      lastLoginAt?: string;
-      /** Format: date-time */
-      createdAt: string;
-    };
-    AdminLoginRequest: {
-      email: string;
-      password: string;
-    };
-    /** @description At least 12 characters. */
-    Password: string;
-    CreateAdminRequest: {
-      email: components["schemas"]["Email"];
-      name: string;
-      role: components["schemas"]["AdminRole"];
-      password: components["schemas"]["Password"];
-    };
-    UpdateAdminRequest: {
-      name?: string;
-      role?: components["schemas"]["AdminRole"];
-      isActive?: boolean;
-      password?: components["schemas"]["Password"];
-    };
-    ChangePasswordRequest: {
-      currentPassword: string;
-      newPassword: components["schemas"]["Password"];
-    };
-    AuditEntry: {
-      /** Format: int64 */
-      id: number;
-      action: string;
-      entity: string;
-      entityId: string;
-      adminEmail: string;
-      ip: string;
-      data: {
-        [key: string]: unknown;
-      };
-      /** Format: date-time */
-      createdAt: string;
-    };
-    AuditPage: {
-      items: components["schemas"]["AuditEntry"][];
-      page: number;
-      total: number;
-    };
-    /**
-     * Format: int64
-     * @description Amount in paise (₹1 = 100).
-     */
-    Paise: number;
-    /** Format: email */
-    Email: string;
-    Problem: {
-      type?: string;
-      title: string;
-      status: number;
-      detail?: string;
-      /** @description Stable machine-readable code, e.g. `out_of_stock`, `validation_failed`. */
-      code: string;
-      errors?: {
-        field: string;
-        message: string;
-      }[];
-    };
-    Health: {
-      /** @enum {string} */
-      status: "ok";
-    };
-    Image: {
-      url: string;
-      alt: string;
-    };
-    Badge: {
-      label: string;
-      /** @enum {string} */
-      tone: "dark" | "gold" | "light";
-    };
-    Category: {
-      slug: string;
-      name: string;
-      eyebrow?: string;
-      description?: string;
-      productCount: number;
-    };
-    CategoryDetail: components["schemas"]["Category"] & {
-      facets: components["schemas"]["Facet"][];
-    };
-    Facet: {
-      key: string;
-      label: string;
-      /** @enum {string} */
-      kind: "multi" | "single" | "swatch";
-      values: components["schemas"]["FacetValue"][];
-    };
-    FacetValue: {
-      value: string;
-      label: string;
-      swatchHex?: string;
-      count: number;
-    };
-    CategoryRef: {
-      slug: string;
-      name: string;
-    };
-    ProductSummary: {
-      /** Format: uuid */
-      id: string;
-      slug: string;
-      name: string;
-      /** @description Short feature line */
-      subtitle?: string;
-      materialLabel?: string;
-      sizeLabel?: string;
-      image: components["schemas"]["Image"];
-      badges: components["schemas"]["Badge"][];
-      pricePaise: components["schemas"]["Paise"];
-      mrpPaise: components["schemas"]["Paise"];
-      /** Format: double */
-      ratingAvg: number;
-      ratingCount: number;
-      inStock: boolean;
-      /** @description Units left when stock is low; absent otherwise. */
-      lowStock?: number;
-      shippingNote?: string;
-      /** Format: uuid */
-      defaultVariantId: string;
-    };
-    ProductList: {
-      items: components["schemas"]["ProductSummary"][];
-      page: number;
-      pageSize: number;
-      total: number;
-    };
-    ProductOption: {
-      code: string;
-      name: string;
-      /** @enum {string} */
-      kind: "chip" | "swatch";
-      values: components["schemas"]["ProductOptionValue"][];
-    };
-    ProductOptionValue: {
-      code: string;
-      label: string;
-      /** @description Secondary line */
-      detail?: string;
-      swatchHex?: string;
-    };
-    Variant: {
-      /** Format: uuid */
-      id: string;
-      sku: string;
-      /** @description Map of option code → value code. */
-      options: {
-        [key: string]: string;
-      };
-      pricePaise: components["schemas"]["Paise"];
-      mrpPaise: components["schemas"]["Paise"];
-      inStock: boolean;
-      lowStock?: number;
-    };
-    ProductFeature: {
-      title: string;
-      body: string;
-    };
-    SpecSection: {
-      title: string;
-      body: string;
-      bullets: string[];
-    };
-    CareNote: {
-      eyebrow: string;
-      title: string;
-      body: string;
-    };
-    ProductFact: {
-      label: string;
-      value: string;
-    };
-    Review: {
-      /** Format: uuid */
-      id: string;
-      rating: number;
-      authorName: string;
-      authorMeta?: string;
-      body: string;
-      variantLabel?: string;
-      verified: boolean;
-      /** Format: date-time */
-      createdAt: string;
-    };
-    RatingSummary: {
-      /** Format: double */
-      ratingAvg: number;
-      ratingCount: number;
-      /** @description One entry per star level, 5 down to 1. */
-      distribution: {
-        stars: number;
-        count: number;
-      }[];
-    };
-    ReviewPage: {
-      summary: components["schemas"]["RatingSummary"];
-      items: components["schemas"]["Review"][];
-      page: number;
-      pageSize: number;
-      /** @description Number of written reviews. */
-      total: number;
-    };
-    ProductDetail: components["schemas"]["ProductSummary"] & {
-      category: components["schemas"]["CategoryRef"];
-      series?: string;
-      description: string;
-      images: components["schemas"]["Image"][];
-      options: components["schemas"]["ProductOption"][];
-      variants: components["schemas"]["Variant"][];
-      features: components["schemas"]["ProductFeature"][];
-      specs: components["schemas"]["SpecSection"][];
-      care: components["schemas"]["CareNote"][];
-      facts: components["schemas"]["ProductFact"][];
-      /** Format: double */
-      gstRatePercent: number;
-    };
-    AddCartItemRequest: {
-      /** Format: uuid */
-      variantId: string;
-      quantity: number;
-    };
-    UpdateCartItemRequest: {
-      quantity: number;
-    };
-    SetCartAddonsRequest: {
-      codes: string[];
-    };
-    Addon: {
-      code: string;
-      name: string;
-      description: string;
-      pricePaise: components["schemas"]["Paise"];
-    };
-    CartItem: {
-      /** Format: uuid */
-      id: string;
-      /** Format: uuid */
-      variantId: string;
-      productSlug: string;
-      productName: string;
-      eyebrow?: string;
-      variantLabel: string;
-      image: components["schemas"]["Image"];
-      unitPricePaise: components["schemas"]["Paise"];
-      quantity: number;
-      lineTotalPaise: components["schemas"]["Paise"];
-      /** @description Purchasable units right now (min of stock and per-line limit). */
-      maxQuantity: number;
-    };
-    Totals: {
-      subtotalPaise: components["schemas"]["Paise"];
-      discountPaise: components["schemas"]["Paise"];
-      shippingPaise: components["schemas"]["Paise"];
-      addonsPaise: components["schemas"]["Paise"];
-      /**
-       * Format: int64
-       * @description GST contained in the total, in paise (prices are tax-inclusive).
-       */
-      taxIncludedPaise: number;
-      totalPaise: components["schemas"]["Paise"];
-    };
-    Cart: {
-      /** @description Installation instructions saved on the cart. */
-      notes: string;
-      items: components["schemas"]["CartItem"][];
-      addons: components["schemas"]["Addon"][];
-      totals: components["schemas"]["Totals"];
-      itemCount: number;
-      whiteGlove?: components["schemas"]["WhiteGloveProgress"];
-    };
-    /** @description Progress toward the complimentary white-glove installation tier. */
-    WhiteGloveProgress: {
-      thresholdPaise: components["schemas"]["Paise"];
-      remainingPaise: components["schemas"]["Paise"];
-    };
-    Address: {
-      fullName: string;
-      /** @description Indian mobile number without +91. */
-      phone: string;
-      line1: string;
-      line2?: string;
-      city: string;
-      state: string;
-      pincode: string;
-    };
-    /** @enum {string} */
-    PaymentMethod: "upi" | "card" | "netbanking" | "emi";
-    CreateOrderRequest: {
-      email: components["schemas"]["Email"];
-      shippingAddress: components["schemas"]["Address"];
-      gstin?: string;
-      notes?: string;
-      paymentMethod: components["schemas"]["PaymentMethod"];
-    };
-    OrderItem: {
-      productSlug: string;
-      productName: string;
-      variantLabel: string;
-      sku: string;
-      image: components["schemas"]["Image"];
-      unitPricePaise: components["schemas"]["Paise"];
-      quantity: number;
-      lineTotalPaise: components["schemas"]["Paise"];
-    };
-    Order: {
-      ref: string;
-      /** @enum {string} */
-      status: "pending_payment" | "placed" | "cancelled";
-      /**
-       * @description expired = no longer payable (the reservation window lapsed or the order was cancelled before payment); stock was released.
-       * @enum {string}
-       */
-      paymentStatus: "pending" | "paid" | "failed" | "expired" | "refunded";
-      fulfilmentStatus: components["schemas"]["FulfilmentStatus"];
-      tracking?: components["schemas"]["Tracking"];
-      /** Format: date-time */
-      createdAt: string;
-      email: string;
-      shippingAddress: components["schemas"]["Address"];
-      gstin?: string;
-      notes?: string;
-      items: components["schemas"]["OrderItem"][];
-      addons: components["schemas"]["Addon"][];
-      totals: components["schemas"]["Totals"];
-      paymentMethod: components["schemas"]["PaymentMethod"];
-    };
-    PaymentSession: {
-      /** @enum {string} */
-      provider: "mock" | "razorpay";
-      providerOrderId: string;
-      amountPaise: components["schemas"]["Paise"];
-      /** @enum {string} */
-      currency: "INR";
-      /** @description Public key for the provider's client SDK (razorpay only). */
-      keyId?: string;
-    };
-    OrderCreated: {
-      order: components["schemas"]["Order"];
-      payment: components["schemas"]["PaymentSession"];
-    };
-  };
-  responses: {
-    /** @description Store settings */
-    StoreSettings: {
-      headers: {
-        [name: string]: unknown;
-      };
-      content: {
-        "application/json": components["schemas"]["StoreSettings"];
-      };
-    };
-    /** @description All add-ons */
-    AdminAddons: {
-      headers: {
-        [name: string]: unknown;
-      };
-      content: {
-        "application/json": {
-          items: components["schemas"]["AdminAddon"][];
+    schemas: {
+        UrlSlug: string;
+        FacetDefinition: {
+            key: string;
+            label: string;
+            /** @enum {string} */
+            kind: "multi" | "single" | "swatch";
         };
-      };
+        AdminCategoryInput: {
+            slug: components["schemas"]["UrlSlug"];
+            name: string;
+            eyebrow: string;
+            description: string;
+            position: number;
+            isActive: boolean;
+        };
+        AdminCategory: components["schemas"]["AdminCategoryInput"] & {
+            /** Format: uuid */
+            id: string;
+            productCount: number;
+            facets: components["schemas"]["FacetDefinition"][];
+        };
+        AdminProductSummary: {
+            /** Format: uuid */
+            id: string;
+            slug: string;
+            name: string;
+            isActive: boolean;
+            /** Format: uuid */
+            categoryId: string;
+            categoryName: string;
+            variantCount: number;
+            totalStock: number;
+            minPricePaise: components["schemas"]["Paise"];
+            imageUrl: string;
+        };
+        AdminProductPage: {
+            items: components["schemas"]["AdminProductSummary"][];
+            page: number;
+            total: number;
+        };
+        AdminProductInput: {
+            slug: components["schemas"]["UrlSlug"];
+            /** Format: uuid */
+            categoryId: string;
+            name: string;
+            subtitle: string;
+            series: string;
+            materialLabel: string;
+            sizeLabel: string;
+            description: string;
+            shippingNote: string;
+            badges: components["schemas"]["Badge"][];
+            features: components["schemas"]["ProductFeature"][];
+            options: components["schemas"]["ProductOption"][];
+            specs: components["schemas"]["SpecSection"][];
+            care: components["schemas"]["CareNote"][];
+            facts: components["schemas"]["ProductFact"][];
+            /** @description GST rate in basis points (1800 = 18%). */
+            gstRateBps: number;
+            /** @description Featured sort order (lower first). */
+            rank: number;
+            isActive: boolean;
+        };
+        AdminVariant: {
+            /** Format: uuid */
+            id: string;
+            sku: string;
+            options: {
+                [key: string]: string;
+            };
+            pricePaise: components["schemas"]["Paise"];
+            mrpPaise: components["schemas"]["Paise"];
+            stock: number;
+            position: number;
+            isActive: boolean;
+        };
+        AdminVariantInput: {
+            /**
+             * Format: uuid
+             * @description Omit to create a new variant.
+             */
+            id?: string;
+            sku: string;
+            options: {
+                [key: string]: string;
+            };
+            /** Format: int64 */
+            pricePaise: number;
+            /** Format: int64 */
+            mrpPaise: number;
+            stock: number;
+            isActive: boolean;
+        };
+        AdminAttribute: {
+            key: string;
+            value: string;
+            label: string;
+            swatchHex?: string;
+        };
+        /** @enum {string} */
+        FulfilmentStatus: "unfulfilled" | "preparing" | "in_transit" | "delivered" | "installed";
+        Tracking: {
+            carrier: string;
+            number: string;
+        };
+        /**
+         * @description Money was taken but the order isn't going ahead. refund_due = paid then cancelled; late_capture = paid after the order expired (reinstate or refund); amount_mismatch = the gateway captured a different amount.
+         * @enum {string}
+         */
+        OrderAttention: "refund_due" | "late_capture" | "amount_mismatch";
+        AdminOrderSummary: {
+            ref: string;
+            /** Format: date-time */
+            createdAt: string;
+            email: string;
+            customerName: string;
+            phone: string;
+            city: string;
+            /** @enum {string} */
+            status: "pending_payment" | "placed" | "cancelled";
+            /** @enum {string} */
+            paymentStatus: "pending" | "paid" | "failed" | "expired" | "refunded";
+            fulfilmentStatus: components["schemas"]["FulfilmentStatus"];
+            paymentMethod: components["schemas"]["PaymentMethod"];
+            totalPaise: components["schemas"]["Paise"];
+            itemCount: number;
+            attention?: components["schemas"]["OrderAttention"];
+        };
+        AdminOrderPage: {
+            items: components["schemas"]["AdminOrderSummary"][];
+            page: number;
+            total: number;
+            /** @description Totals across all orders, for the queue tabs. */
+            counts: {
+                toFulfil: number;
+                attention: number;
+            };
+        };
+        AdminOrderEvent: {
+            /** Format: int64 */
+            id: number;
+            /** @description e.g. order_created, payment_captured, fulfilment_in_transit, order_cancelled, refund_recorded, note */
+            type: string;
+            data: {
+                [key: string]: unknown;
+            };
+            /** Format: date-time */
+            createdAt: string;
+            /** @description Staff member who made the change; absent for system events. */
+            adminName?: string;
+        };
+        AdminOrder: {
+            order: components["schemas"]["Order"];
+            attention?: components["schemas"]["OrderAttention"];
+            payment: {
+                provider: string;
+                providerOrderId: string;
+                providerPaymentId: string;
+                /** @enum {string} */
+                status: "created" | "captured" | "failed" | "expired";
+                amountPaise: components["schemas"]["Paise"];
+            };
+            events: components["schemas"]["AdminOrderEvent"][];
+        };
+        CheckoutOptions: {
+            paymentMethods: components["schemas"]["PaymentMethod"][];
+            whiteGloveThresholdPaise: components["schemas"]["Paise"];
+        };
+        StoreSettingsInput: {
+            /**
+             * Format: int64
+             * @description Order subtotal from which white-glove delivery is free.
+             */
+            whiteGloveThresholdPaise: number;
+            /**
+             * Format: int64
+             * @description Flat shipping charge per order.
+             */
+            shippingPaise: number;
+            /** @description GST included in add-on prices */
+            addonGstRateBps: number;
+            paymentMethods: ("upi" | "card" | "netbanking" | "emi")[];
+            /** @description Unpaid orders are cancelled and their stock released after this long. */
+            pendingOrderTtlMinutes: number;
+            /** @description Contact number for WhatsApp buttons, with country code (spaces/hyphens allowed; stored as +918084047949). Empty hides the buttons. */
+            whatsappNumber: string;
+        };
+        StoreSettings: components["schemas"]["StoreSettingsInput"] & {
+            /** Format: date-time */
+            updatedAt: string;
+            /** @description Name of the admin who last changed the settings. */
+            updatedBy?: string;
+            /** @description Methods checkout implements. */
+            supportedPaymentMethods: components["schemas"]["PaymentMethod"][];
+        };
+        AdminAddonInput: {
+            name: string;
+            description: string;
+            /** Format: int64 */
+            pricePaise: number;
+            isActive: boolean;
+            position: number;
+        };
+        AdminAddon: components["schemas"]["AdminAddonInput"] & {
+            code: string;
+        };
+        /** @enum {string} */
+        ReviewStatus: "pending" | "published" | "rejected";
+        AdminReview: {
+            /** Format: uuid */
+            id: string;
+            product: {
+                /** Format: uuid */
+                id: string;
+                slug: string;
+                name: string;
+            };
+            rating: number;
+            authorName: string;
+            authorMeta: string;
+            /** @description Empty for rating-only entries. */
+            body: string;
+            variantLabel: string;
+            verified: boolean;
+            status: components["schemas"]["ReviewStatus"];
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            moderatedAt?: string;
+            moderatedBy?: string;
+        };
+        AdminReviewPage: {
+            items: components["schemas"]["AdminReview"][];
+            page: number;
+            total: number;
+            /** @description Reviews awaiting moderation (all products). */
+            pending: number;
+        };
+        AdminProduct: components["schemas"]["AdminProductInput"] & {
+            /** Format: uuid */
+            id: string;
+            /** Format: double */
+            ratingAvg: number;
+            ratingCount: number;
+            variants: components["schemas"]["AdminVariant"][];
+            attributes: components["schemas"]["AdminAttribute"][];
+            related: {
+                /** Format: uuid */
+                id: string;
+                name: string;
+                slug: string;
+            }[];
+            images: components["schemas"]["AdminImage"][];
+        };
+        AdminImage: {
+            /** Format: uuid */
+            id: string;
+            url: string;
+            alt: string;
+            position: number;
+        };
+        /**
+         * @description owner = everything incl. users and settings; catalog / orders / content = their area only.
+         * @enum {string}
+         */
+        AdminRole: "owner" | "catalog" | "orders" | "content";
+        AdminUser: {
+            /** Format: uuid */
+            id: string;
+            email: string;
+            name: string;
+            role: components["schemas"]["AdminRole"];
+            isActive: boolean;
+            /** Format: date-time */
+            lastLoginAt?: string;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        AdminLoginRequest: {
+            email: string;
+            password: string;
+        };
+        /** @description At least 12 characters. */
+        Password: string;
+        CreateAdminRequest: {
+            email: components["schemas"]["Email"];
+            name: string;
+            role: components["schemas"]["AdminRole"];
+            password: components["schemas"]["Password"];
+        };
+        UpdateAdminRequest: {
+            name?: string;
+            role?: components["schemas"]["AdminRole"];
+            isActive?: boolean;
+            password?: components["schemas"]["Password"];
+        };
+        ChangePasswordRequest: {
+            currentPassword: string;
+            newPassword: components["schemas"]["Password"];
+        };
+        AuditEntry: {
+            /** Format: int64 */
+            id: number;
+            action: string;
+            entity: string;
+            entityId: string;
+            adminEmail: string;
+            ip: string;
+            data: {
+                [key: string]: unknown;
+            };
+            /** Format: date-time */
+            createdAt: string;
+        };
+        AuditPage: {
+            items: components["schemas"]["AuditEntry"][];
+            page: number;
+            total: number;
+        };
+        /**
+         * Format: int64
+         * @description Amount in paise (₹1 = 100).
+         */
+        Paise: number;
+        /** Format: email */
+        Email: string;
+        Problem: {
+            type?: string;
+            title: string;
+            status: number;
+            detail?: string;
+            /** @description Stable machine-readable code, e.g. `out_of_stock`, `validation_failed`. */
+            code: string;
+            errors?: {
+                field: string;
+                message: string;
+            }[];
+        };
+        Health: {
+            /** @enum {string} */
+            status: "ok";
+        };
+        Image: {
+            url: string;
+            alt: string;
+        };
+        Badge: {
+            label: string;
+            /** @enum {string} */
+            tone: "dark" | "gold" | "light";
+        };
+        Category: {
+            slug: string;
+            name: string;
+            eyebrow?: string;
+            description?: string;
+            productCount: number;
+        };
+        CategoryDetail: components["schemas"]["Category"] & {
+            facets: components["schemas"]["Facet"][];
+        };
+        Facet: {
+            key: string;
+            label: string;
+            /** @enum {string} */
+            kind: "multi" | "single" | "swatch";
+            values: components["schemas"]["FacetValue"][];
+        };
+        FacetValue: {
+            value: string;
+            label: string;
+            swatchHex?: string;
+            count: number;
+        };
+        CategoryRef: {
+            slug: string;
+            name: string;
+        };
+        ProductSummary: {
+            /** Format: uuid */
+            id: string;
+            slug: string;
+            name: string;
+            /** @description Short feature line */
+            subtitle?: string;
+            materialLabel?: string;
+            sizeLabel?: string;
+            image: components["schemas"]["Image"];
+            badges: components["schemas"]["Badge"][];
+            pricePaise: components["schemas"]["Paise"];
+            mrpPaise: components["schemas"]["Paise"];
+            /** Format: double */
+            ratingAvg: number;
+            ratingCount: number;
+            inStock: boolean;
+            /** @description Units left when stock is low; absent otherwise. */
+            lowStock?: number;
+            shippingNote?: string;
+            /** Format: uuid */
+            defaultVariantId: string;
+        };
+        ProductList: {
+            items: components["schemas"]["ProductSummary"][];
+            page: number;
+            pageSize: number;
+            total: number;
+        };
+        ProductOption: {
+            code: string;
+            name: string;
+            /** @enum {string} */
+            kind: "chip" | "swatch";
+            values: components["schemas"]["ProductOptionValue"][];
+        };
+        ProductOptionValue: {
+            code: string;
+            label: string;
+            /** @description Secondary line */
+            detail?: string;
+            swatchHex?: string;
+        };
+        Variant: {
+            /** Format: uuid */
+            id: string;
+            sku: string;
+            /** @description Map of option code → value code. */
+            options: {
+                [key: string]: string;
+            };
+            pricePaise: components["schemas"]["Paise"];
+            mrpPaise: components["schemas"]["Paise"];
+            inStock: boolean;
+            lowStock?: number;
+        };
+        ProductFeature: {
+            title: string;
+            body: string;
+        };
+        SpecSection: {
+            title: string;
+            body: string;
+            bullets: string[];
+        };
+        CareNote: {
+            eyebrow: string;
+            title: string;
+            body: string;
+        };
+        ProductFact: {
+            label: string;
+            value: string;
+        };
+        Review: {
+            /** Format: uuid */
+            id: string;
+            rating: number;
+            authorName: string;
+            authorMeta?: string;
+            body: string;
+            variantLabel?: string;
+            verified: boolean;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        RatingSummary: {
+            /** Format: double */
+            ratingAvg: number;
+            ratingCount: number;
+            /** @description One entry per star level, 5 down to 1. */
+            distribution: {
+                stars: number;
+                count: number;
+            }[];
+        };
+        ReviewPage: {
+            summary: components["schemas"]["RatingSummary"];
+            items: components["schemas"]["Review"][];
+            page: number;
+            pageSize: number;
+            /** @description Number of written reviews. */
+            total: number;
+        };
+        ProductDetail: components["schemas"]["ProductSummary"] & {
+            category: components["schemas"]["CategoryRef"];
+            series?: string;
+            description: string;
+            images: components["schemas"]["Image"][];
+            options: components["schemas"]["ProductOption"][];
+            variants: components["schemas"]["Variant"][];
+            features: components["schemas"]["ProductFeature"][];
+            specs: components["schemas"]["SpecSection"][];
+            care: components["schemas"]["CareNote"][];
+            facts: components["schemas"]["ProductFact"][];
+            /** Format: double */
+            gstRatePercent: number;
+        };
+        AddCartItemRequest: {
+            /** Format: uuid */
+            variantId: string;
+            quantity: number;
+        };
+        UpdateCartItemRequest: {
+            quantity: number;
+        };
+        SetCartAddonsRequest: {
+            codes: string[];
+        };
+        Addon: {
+            code: string;
+            name: string;
+            description: string;
+            pricePaise: components["schemas"]["Paise"];
+        };
+        CartItem: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            variantId: string;
+            productSlug: string;
+            productName: string;
+            eyebrow?: string;
+            variantLabel: string;
+            image: components["schemas"]["Image"];
+            unitPricePaise: components["schemas"]["Paise"];
+            quantity: number;
+            lineTotalPaise: components["schemas"]["Paise"];
+            /** @description Purchasable units right now (min of stock and per-line limit). */
+            maxQuantity: number;
+        };
+        Totals: {
+            subtotalPaise: components["schemas"]["Paise"];
+            discountPaise: components["schemas"]["Paise"];
+            shippingPaise: components["schemas"]["Paise"];
+            addonsPaise: components["schemas"]["Paise"];
+            /**
+             * Format: int64
+             * @description GST contained in the total, in paise (prices are tax-inclusive).
+             */
+            taxIncludedPaise: number;
+            totalPaise: components["schemas"]["Paise"];
+        };
+        Cart: {
+            /** @description Installation instructions saved on the cart. */
+            notes: string;
+            items: components["schemas"]["CartItem"][];
+            addons: components["schemas"]["Addon"][];
+            totals: components["schemas"]["Totals"];
+            itemCount: number;
+            whiteGlove?: components["schemas"]["WhiteGloveProgress"];
+        };
+        /** @description Progress toward the complimentary white-glove installation tier. */
+        WhiteGloveProgress: {
+            thresholdPaise: components["schemas"]["Paise"];
+            remainingPaise: components["schemas"]["Paise"];
+        };
+        Address: {
+            fullName: string;
+            /** @description Indian mobile number without +91. */
+            phone: string;
+            line1: string;
+            line2?: string;
+            city: string;
+            state: string;
+            pincode: string;
+        };
+        /** @enum {string} */
+        PaymentMethod: "upi" | "card" | "netbanking" | "emi";
+        CreateOrderRequest: {
+            email: components["schemas"]["Email"];
+            shippingAddress: components["schemas"]["Address"];
+            gstin?: string;
+            notes?: string;
+            paymentMethod: components["schemas"]["PaymentMethod"];
+        };
+        OrderItem: {
+            productSlug: string;
+            productName: string;
+            variantLabel: string;
+            sku: string;
+            image: components["schemas"]["Image"];
+            unitPricePaise: components["schemas"]["Paise"];
+            quantity: number;
+            lineTotalPaise: components["schemas"]["Paise"];
+        };
+        Order: {
+            ref: string;
+            /** @enum {string} */
+            status: "pending_payment" | "placed" | "cancelled";
+            /**
+             * @description expired = no longer payable (the reservation window lapsed or the order was cancelled before payment); stock was released.
+             * @enum {string}
+             */
+            paymentStatus: "pending" | "paid" | "failed" | "expired" | "refunded";
+            fulfilmentStatus: components["schemas"]["FulfilmentStatus"];
+            tracking?: components["schemas"]["Tracking"];
+            /** Format: date-time */
+            createdAt: string;
+            email: string;
+            shippingAddress: components["schemas"]["Address"];
+            gstin?: string;
+            notes?: string;
+            items: components["schemas"]["OrderItem"][];
+            addons: components["schemas"]["Addon"][];
+            totals: components["schemas"]["Totals"];
+            paymentMethod: components["schemas"]["PaymentMethod"];
+        };
+        PaymentSession: {
+            /** @enum {string} */
+            provider: "mock" | "razorpay";
+            providerOrderId: string;
+            amountPaise: components["schemas"]["Paise"];
+            /** @enum {string} */
+            currency: "INR";
+            /** @description Public key for the provider's client SDK (razorpay only). */
+            keyId?: string;
+        };
+        OrderCreated: {
+            order: components["schemas"]["Order"];
+            payment: components["schemas"]["PaymentSession"];
+        };
     };
-    /** @description The order with payment details, attention flag and timeline */
-    AdminOrder: {
-      headers: {
-        [name: string]: unknown;
-      };
-      content: {
-        "application/json": components["schemas"]["AdminOrder"];
-      };
+    responses: {
+        /** @description Store settings */
+        StoreSettings: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["StoreSettings"];
+            };
+        };
+        /** @description All add-ons */
+        AdminAddons: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": {
+                    items: components["schemas"]["AdminAddon"][];
+                };
+            };
+        };
+        /** @description The order with payment details, attention flag and timeline */
+        AdminOrder: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["AdminOrder"];
+            };
+        };
+        /** @description The product with variants, filter values, pairings and images */
+        AdminProduct: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["AdminProduct"];
+            };
+        };
+        /** @description Error (RFC 9457 problem details) */
+        Problem: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/problem+json": components["schemas"]["Problem"];
+            };
+        };
+        /** @description Current session cart */
+        Cart: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["Cart"];
+            };
+        };
     };
-    /** @description The product with variants, filter values, pairings and images */
-    AdminProduct: {
-      headers: {
-        [name: string]: unknown;
-      };
-      content: {
-        "application/json": components["schemas"]["AdminProduct"];
-      };
+    parameters: {
+        Slug: string;
     };
-    /** @description Error (RFC 9457 problem details) */
-    Problem: {
-      headers: {
-        [name: string]: unknown;
-      };
-      content: {
-        "application/problem+json": components["schemas"]["Problem"];
-      };
-    };
-    /** @description Current session cart */
-    Cart: {
-      headers: {
-        [name: string]: unknown;
-      };
-      content: {
-        "application/json": components["schemas"]["Cart"];
-      };
-    };
-  };
-  parameters: {
-    Slug: string;
-  };
-  requestBodies: never;
-  headers: never;
-  pathItems: never;
+    requestBodies: never;
+    headers: never;
+    pathItems: never;
 }
 export type $defs = Record<string, never>;
 export interface operations {
-  getHealth: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Service and database are reachable */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Health"];
-        };
-      };
-      503: components["responses"]["Problem"];
-    };
-  };
-  listCategories: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Active categories */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": {
-            items: components["schemas"]["Category"][];
-          };
-        };
-      };
-    };
-  };
-  getCategory: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        slug: components["parameters"]["Slug"];
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Category with its filter definitions */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["CategoryDetail"];
-        };
-      };
-      404: components["responses"]["Problem"];
-    };
-  };
-  listProducts: {
-    parameters: {
-      query?: {
-        category?: string;
-        /** @description Repeatable facet filter `key:value`, e.g. `material:solid-teak`. */
-        filter?: string[];
-        minPrice?: number;
-        maxPrice?: number;
-        inStock?: boolean;
-        sort?: "featured" | "price_asc" | "price_desc" | "rating" | "newest";
-        page?: number;
-        pageSize?: number;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Paged product list */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ProductList"];
-        };
-      };
-      400: components["responses"]["Problem"];
-    };
-  };
-  getProduct: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        slug: components["parameters"]["Slug"];
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Product with options and variants */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ProductDetail"];
-        };
-      };
-      404: components["responses"]["Problem"];
-    };
-  };
-  listProductReviews: {
-    parameters: {
-      query?: {
-        page?: number;
-        pageSize?: number;
-      };
-      header?: never;
-      path: {
-        slug: components["parameters"]["Slug"];
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Rating summary (all published ratings) and written reviews, newest first */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ReviewPage"];
-        };
-      };
-      404: components["responses"]["Problem"];
-    };
-  };
-  listRelatedProducts: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        slug: components["parameters"]["Slug"];
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Curated "pairs well with" products */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": {
-            items: components["schemas"]["ProductSummary"][];
-          };
-        };
-      };
-      404: components["responses"]["Problem"];
-    };
-  };
-  getCart: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: components["responses"]["Cart"];
-    };
-  };
-  addCartItem: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["AddCartItemRequest"];
-      };
-    };
-    responses: {
-      200: components["responses"]["Cart"];
-      404: components["responses"]["Problem"];
-      409: components["responses"]["Problem"];
-      422: components["responses"]["Problem"];
-    };
-  };
-  removeCartItem: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        itemId: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: components["responses"]["Cart"];
-      404: components["responses"]["Problem"];
-    };
-  };
-  updateCartItem: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        itemId: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["UpdateCartItemRequest"];
-      };
-    };
-    responses: {
-      200: components["responses"]["Cart"];
-      404: components["responses"]["Problem"];
-      409: components["responses"]["Problem"];
-    };
-  };
-  setCartAddons: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["SetCartAddonsRequest"];
-      };
-    };
-    responses: {
-      200: components["responses"]["Cart"];
-      422: components["responses"]["Problem"];
-    };
-  };
-  getContact: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Contact details */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": {
-            /** @description E.164, e.g. +918084047949; absent when not set. */
-            whatsappNumber?: string;
-          };
-        };
-      };
-    };
-  };
-  getCheckoutOptions: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Checkout options */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["CheckoutOptions"];
-        };
-      };
-    };
-  };
-  setCartNotes: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": {
-          notes: string;
-        };
-      };
-    };
-    responses: {
-      200: components["responses"]["Cart"];
-    };
-  };
-  listAddons: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Purchasable service add-ons */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": {
-            items: components["schemas"]["Addon"][];
-          };
-        };
-      };
-    };
-  };
-  createOrder: {
-    parameters: {
-      query?: never;
-      header: {
-        "Idempotency-Key": string;
-      };
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["CreateOrderRequest"];
-      };
-    };
-    responses: {
-      /** @description Order created; client must complete payment */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["OrderCreated"];
-        };
-      };
-      409: components["responses"]["Problem"];
-      422: components["responses"]["Problem"];
-    };
-  };
-  getOrder: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        ref: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Order owned by the current session */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Order"];
-        };
-      };
-      404: components["responses"]["Problem"];
-    };
-  };
-  completeMockPayment: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        providerOrderId: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": {
-          /** @enum {string} */
-          outcome: "success" | "failure";
-        };
-      };
-    };
-    responses: {
-      /** @description Webhook processed */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      404: components["responses"]["Problem"];
-    };
-  };
-  receivePaymentWebhook: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        provider: "mock" | "razorpay";
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": {
-          [key: string]: unknown;
-        };
-      };
-    };
-    responses: {
-      /** @description Accepted (also returned for duplicate events) */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      401: components["responses"]["Problem"];
-    };
-  };
-  subscribeNewsletter: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": {
-          email: components["schemas"]["Email"];
-        };
-      };
-    };
-    responses: {
-      /** @description Subscribed (idempotent) */
-      202: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      422: components["responses"]["Problem"];
-    };
-  };
-  adminLogin: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["AdminLoginRequest"];
-      };
-    };
-    responses: {
-      /** @description Signed in; sets the pv_admin cookie */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AdminUser"];
-        };
-      };
-      401: components["responses"]["Problem"];
-      429: components["responses"]["Problem"];
-    };
-  };
-  adminLogout: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Signed out */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
-  adminMe: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description The signed-in admin */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AdminUser"];
-        };
-      };
-      401: components["responses"]["Problem"];
-    };
-  };
-  adminChangePassword: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["ChangePasswordRequest"];
-      };
-    };
-    responses: {
-      /** @description Password changed */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      401: components["responses"]["Problem"];
-      422: components["responses"]["Problem"];
-    };
-  };
-  adminListUsers: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description All admin accounts */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": {
-            items: components["schemas"]["AdminUser"][];
-          };
-        };
-      };
-      403: components["responses"]["Problem"];
-    };
-  };
-  adminCreateUser: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["CreateAdminRequest"];
-      };
-    };
-    responses: {
-      /** @description Created */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AdminUser"];
-        };
-      };
-      403: components["responses"]["Problem"];
-      409: components["responses"]["Problem"];
-    };
-  };
-  adminUpdateUser: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["UpdateAdminRequest"];
-      };
-    };
-    responses: {
-      /** @description Updated */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AdminUser"];
-        };
-      };
-      403: components["responses"]["Problem"];
-      404: components["responses"]["Problem"];
-      409: components["responses"]["Problem"];
-    };
-  };
-  adminListAudit: {
-    parameters: {
-      query?: {
-        page?: number;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Audit log page */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AuditPage"];
-        };
-      };
-      403: components["responses"]["Problem"];
-    };
-  };
-  adminListCategories: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Categories */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": {
-            items: components["schemas"]["AdminCategory"][];
-          };
-        };
-      };
-      403: components["responses"]["Problem"];
-    };
-  };
-  adminCreateCategory: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["AdminCategoryInput"];
-      };
-    };
-    responses: {
-      /** @description Created */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AdminCategory"];
-        };
-      };
-      403: components["responses"]["Problem"];
-      409: components["responses"]["Problem"];
-    };
-  };
-  adminUpdateCategory: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["AdminCategoryInput"];
-      };
-    };
-    responses: {
-      /** @description Updated */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AdminCategory"];
-        };
-      };
-      403: components["responses"]["Problem"];
-      404: components["responses"]["Problem"];
-      409: components["responses"]["Problem"];
-    };
-  };
-  adminSetCategoryFacets: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": {
-          facets: components["schemas"]["FacetDefinition"][];
-        };
-      };
-    };
-    responses: {
-      /** @description Updated */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AdminCategory"];
-        };
-      };
-      403: components["responses"]["Problem"];
-      404: components["responses"]["Problem"];
-      422: components["responses"]["Problem"];
-    };
-  };
-  adminListProducts: {
-    parameters: {
-      query?: {
-        q?: string;
-        categoryId?: string;
-        active?: boolean;
-        page?: number;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Products */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AdminProductPage"];
-        };
-      };
-      403: components["responses"]["Problem"];
-    };
-  };
-  adminCreateProduct: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["AdminProductInput"];
-      };
-    };
-    responses: {
-      201: components["responses"]["AdminProduct"];
-      403: components["responses"]["Problem"];
-      409: components["responses"]["Problem"];
-      422: components["responses"]["Problem"];
-    };
-  };
-  adminGetProduct: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: components["responses"]["AdminProduct"];
-      403: components["responses"]["Problem"];
-      404: components["responses"]["Problem"];
-    };
-  };
-  adminUpdateProduct: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["AdminProductInput"];
-      };
-    };
-    responses: {
-      200: components["responses"]["AdminProduct"];
-      403: components["responses"]["Problem"];
-      404: components["responses"]["Problem"];
-      409: components["responses"]["Problem"];
-      422: components["responses"]["Problem"];
-    };
-  };
-  adminSetVariants: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": {
-          variants: components["schemas"]["AdminVariantInput"][];
-        };
-      };
-    };
-    responses: {
-      200: components["responses"]["AdminProduct"];
-      403: components["responses"]["Problem"];
-      404: components["responses"]["Problem"];
-      409: components["responses"]["Problem"];
-      422: components["responses"]["Problem"];
-    };
-  };
-  adminSetAttributes: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": {
-          attributes: components["schemas"]["AdminAttribute"][];
-        };
-      };
-    };
-    responses: {
-      200: components["responses"]["AdminProduct"];
-      403: components["responses"]["Problem"];
-      404: components["responses"]["Problem"];
-      422: components["responses"]["Problem"];
-    };
-  };
-  adminSetRelated: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": {
-          productIds: string[];
-        };
-      };
-    };
-    responses: {
-      200: components["responses"]["AdminProduct"];
-      403: components["responses"]["Problem"];
-      404: components["responses"]["Problem"];
-      422: components["responses"]["Problem"];
-    };
-  };
-  adminSetImages: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": {
-          images: {
-            /** Format: uuid */
-            id: string;
-            alt: string;
-          }[];
-        };
-      };
-    };
-    responses: {
-      200: components["responses"]["AdminProduct"];
-      403: components["responses"]["Problem"];
-      404: components["responses"]["Problem"];
-      422: components["responses"]["Problem"];
-    };
-  };
-  adminUploadImage: {
-    parameters: {
-      query: {
-        /** @description Alt text describing the image for screen readers and SEO. */
-        alt: string;
-      };
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/octet-stream": string;
-      };
-    };
-    responses: {
-      201: components["responses"]["AdminProduct"];
-      403: components["responses"]["Problem"];
-      404: components["responses"]["Problem"];
-      413: components["responses"]["Problem"];
-      422: components["responses"]["Problem"];
-    };
-  };
-  adminDeleteImage: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-        imageId: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: components["responses"]["AdminProduct"];
-      403: components["responses"]["Problem"];
-      404: components["responses"]["Problem"];
-    };
-  };
-  adminListOrders: {
-    parameters: {
-      query?: {
-        q?: string;
-        /** @description to_fulfil = paid and not yet dispatched; attention = money to refund or a payment to resolve. */
-        queue?: "to_fulfil" | "attention";
-        status?: "pending_payment" | "placed" | "cancelled";
-        paymentStatus?: "pending" | "paid" | "failed" | "expired" | "refunded";
-        fulfilmentStatus?: components["schemas"]["FulfilmentStatus"];
-        page?: number;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Orders */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AdminOrderPage"];
-        };
-      };
-      403: components["responses"]["Problem"];
-    };
-  };
-  adminGetOrder: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        ref: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: components["responses"]["AdminOrder"];
-      403: components["responses"]["Problem"];
-      404: components["responses"]["Problem"];
-    };
-  };
-  adminSetFulfilment: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        ref: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": {
-          /** @enum {string} */
-          status: "preparing" | "in_transit" | "delivered" | "installed";
-          carrier?: string;
-          trackingNumber?: string;
-          note?: string;
-        };
-      };
-    };
-    responses: {
-      200: components["responses"]["AdminOrder"];
-      403: components["responses"]["Problem"];
-      404: components["responses"]["Problem"];
-      422: components["responses"]["Problem"];
-    };
-  };
-  adminCancelOrder: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        ref: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": {
-          reason: string;
-        };
-      };
-    };
-    responses: {
-      200: components["responses"]["AdminOrder"];
-      403: components["responses"]["Problem"];
-      404: components["responses"]["Problem"];
-      422: components["responses"]["Problem"];
-    };
-  };
-  adminRecordRefund: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        ref: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": {
-          reference: string;
-          note?: string;
-        };
-      };
-    };
-    responses: {
-      200: components["responses"]["AdminOrder"];
-      403: components["responses"]["Problem"];
-      404: components["responses"]["Problem"];
-      422: components["responses"]["Problem"];
-    };
-  };
-  adminReinstateOrder: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        ref: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: components["responses"]["AdminOrder"];
-      403: components["responses"]["Problem"];
-      404: components["responses"]["Problem"];
-      422: components["responses"]["Problem"];
-    };
-  };
-  adminAddOrderNote: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        ref: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": {
-          text: string;
-        };
-      };
-    };
-    responses: {
-      200: components["responses"]["AdminOrder"];
-      403: components["responses"]["Problem"];
-      404: components["responses"]["Problem"];
-      422: components["responses"]["Problem"];
-    };
-  };
-  adminGetSettings: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: components["responses"]["StoreSettings"];
-      403: components["responses"]["Problem"];
-    };
-  };
-  adminUpdateSettings: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["StoreSettingsInput"];
-      };
-    };
-    responses: {
-      200: components["responses"]["StoreSettings"];
-      403: components["responses"]["Problem"];
-      422: components["responses"]["Problem"];
-    };
-  };
-  adminListAddons: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: components["responses"]["AdminAddons"];
-      403: components["responses"]["Problem"];
-    };
-  };
-  adminSaveAddon: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        code: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["AdminAddonInput"];
-      };
-    };
-    responses: {
-      200: components["responses"]["AdminAddons"];
-      403: components["responses"]["Problem"];
-      422: components["responses"]["Problem"];
-    };
-  };
+    getHealth: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Service and database are reachable */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Health"];
+                };
+            };
+            503: components["responses"]["Problem"];
+        };
+    };
+    listCategories: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Active categories */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["Category"][];
+                    };
+                };
+            };
+        };
+    };
+    getCategory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: components["parameters"]["Slug"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Category with its filter definitions */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CategoryDetail"];
+                };
+            };
+            404: components["responses"]["Problem"];
+        };
+    };
+    listProducts: {
+        parameters: {
+            query?: {
+                category?: string;
+                /** @description Repeatable facet filter `key:value`, e.g. `material:solid-teak`. */
+                filter?: string[];
+                minPrice?: number;
+                maxPrice?: number;
+                inStock?: boolean;
+                sort?: "featured" | "price_asc" | "price_desc" | "rating" | "newest";
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paged product list */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProductList"];
+                };
+            };
+            400: components["responses"]["Problem"];
+        };
+    };
+    getProduct: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: components["parameters"]["Slug"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Product with options and variants */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProductDetail"];
+                };
+            };
+            404: components["responses"]["Problem"];
+        };
+    };
+    listProductReviews: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path: {
+                slug: components["parameters"]["Slug"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Rating summary (all published ratings) and written reviews, newest first */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewPage"];
+                };
+            };
+            404: components["responses"]["Problem"];
+        };
+    };
+    listRelatedProducts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: components["parameters"]["Slug"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Curated "pairs well with" products */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["ProductSummary"][];
+                    };
+                };
+            };
+            404: components["responses"]["Problem"];
+        };
+    };
+    getCart: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: components["responses"]["Cart"];
+        };
+    };
+    addCartItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddCartItemRequest"];
+            };
+        };
+        responses: {
+            200: components["responses"]["Cart"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+            422: components["responses"]["Problem"];
+        };
+    };
+    removeCartItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                itemId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: components["responses"]["Cart"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    updateCartItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                itemId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateCartItemRequest"];
+            };
+        };
+        responses: {
+            200: components["responses"]["Cart"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+        };
+    };
+    setCartAddons: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetCartAddonsRequest"];
+            };
+        };
+        responses: {
+            200: components["responses"]["Cart"];
+            422: components["responses"]["Problem"];
+        };
+    };
+    getContact: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Contact details */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description E.164, e.g. +918084047949; absent when not set. */
+                        whatsappNumber?: string;
+                    };
+                };
+            };
+        };
+    };
+    getCheckoutOptions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Checkout options */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CheckoutOptions"];
+                };
+            };
+        };
+    };
+    setCartNotes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    notes: string;
+                };
+            };
+        };
+        responses: {
+            200: components["responses"]["Cart"];
+        };
+    };
+    listAddons: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Purchasable service add-ons */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["Addon"][];
+                    };
+                };
+            };
+        };
+    };
+    createOrder: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateOrderRequest"];
+            };
+        };
+        responses: {
+            /** @description Order created; client must complete payment */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrderCreated"];
+                };
+            };
+            409: components["responses"]["Problem"];
+            422: components["responses"]["Problem"];
+        };
+    };
+    getOrder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ref: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Order owned by the current session */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Order"];
+                };
+            };
+            404: components["responses"]["Problem"];
+        };
+    };
+    completeMockPayment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                providerOrderId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    outcome: "success" | "failure";
+                };
+            };
+        };
+        responses: {
+            /** @description Webhook processed */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: components["responses"]["Problem"];
+        };
+    };
+    receivePaymentWebhook: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                provider: "mock" | "razorpay";
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    [key: string]: unknown;
+                };
+            };
+        };
+        responses: {
+            /** @description Accepted (also returned for duplicate events) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Problem"];
+        };
+    };
+    subscribeNewsletter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    email: components["schemas"]["Email"];
+                };
+            };
+        };
+        responses: {
+            /** @description Subscribed (idempotent) */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            422: components["responses"]["Problem"];
+        };
+    };
+    adminLogin: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminLoginRequest"];
+            };
+        };
+        responses: {
+            /** @description Signed in; sets the pv_admin cookie */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminUser"];
+                };
+            };
+            401: components["responses"]["Problem"];
+            429: components["responses"]["Problem"];
+        };
+    };
+    adminLogout: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Signed out */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    adminMe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The signed-in admin */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminUser"];
+                };
+            };
+            401: components["responses"]["Problem"];
+        };
+    };
+    adminChangePassword: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChangePasswordRequest"];
+            };
+        };
+        responses: {
+            /** @description Password changed */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Problem"];
+            422: components["responses"]["Problem"];
+        };
+    };
+    adminListUsers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description All admin accounts */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["AdminUser"][];
+                    };
+                };
+            };
+            403: components["responses"]["Problem"];
+        };
+    };
+    adminCreateUser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateAdminRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminUser"];
+                };
+            };
+            403: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+        };
+    };
+    adminUpdateUser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateAdminRequest"];
+            };
+        };
+        responses: {
+            /** @description Updated */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminUser"];
+                };
+            };
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+        };
+    };
+    adminListAudit: {
+        parameters: {
+            query?: {
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Audit log page */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuditPage"];
+                };
+            };
+            403: components["responses"]["Problem"];
+        };
+    };
+    adminListCategories: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Categories */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["AdminCategory"][];
+                    };
+                };
+            };
+            403: components["responses"]["Problem"];
+        };
+    };
+    adminCreateCategory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminCategoryInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminCategory"];
+                };
+            };
+            403: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+        };
+    };
+    adminUpdateCategory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminCategoryInput"];
+            };
+        };
+        responses: {
+            /** @description Updated */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminCategory"];
+                };
+            };
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+        };
+    };
+    adminSetCategoryFacets: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    facets: components["schemas"]["FacetDefinition"][];
+                };
+            };
+        };
+        responses: {
+            /** @description Updated */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminCategory"];
+                };
+            };
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            422: components["responses"]["Problem"];
+        };
+    };
+    adminListProducts: {
+        parameters: {
+            query?: {
+                q?: string;
+                categoryId?: string;
+                active?: boolean;
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Products */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminProductPage"];
+                };
+            };
+            403: components["responses"]["Problem"];
+        };
+    };
+    adminCreateProduct: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminProductInput"];
+            };
+        };
+        responses: {
+            201: components["responses"]["AdminProduct"];
+            403: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+            422: components["responses"]["Problem"];
+        };
+    };
+    adminGetProduct: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: components["responses"]["AdminProduct"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    adminUpdateProduct: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminProductInput"];
+            };
+        };
+        responses: {
+            200: components["responses"]["AdminProduct"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+            422: components["responses"]["Problem"];
+        };
+    };
+    adminSetVariants: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    variants: components["schemas"]["AdminVariantInput"][];
+                };
+            };
+        };
+        responses: {
+            200: components["responses"]["AdminProduct"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+            422: components["responses"]["Problem"];
+        };
+    };
+    adminSetAttributes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    attributes: components["schemas"]["AdminAttribute"][];
+                };
+            };
+        };
+        responses: {
+            200: components["responses"]["AdminProduct"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            422: components["responses"]["Problem"];
+        };
+    };
+    adminSetRelated: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    productIds: string[];
+                };
+            };
+        };
+        responses: {
+            200: components["responses"]["AdminProduct"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            422: components["responses"]["Problem"];
+        };
+    };
+    adminSetImages: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    images: {
+                        /** Format: uuid */
+                        id: string;
+                        alt: string;
+                    }[];
+                };
+            };
+        };
+        responses: {
+            200: components["responses"]["AdminProduct"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            422: components["responses"]["Problem"];
+        };
+    };
+    adminUploadImage: {
+        parameters: {
+            query: {
+                /** @description Alt text describing the image for screen readers and SEO. */
+                alt: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/octet-stream": string;
+            };
+        };
+        responses: {
+            201: components["responses"]["AdminProduct"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            413: components["responses"]["Problem"];
+            422: components["responses"]["Problem"];
+        };
+    };
+    adminDeleteImage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                imageId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: components["responses"]["AdminProduct"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    adminListOrders: {
+        parameters: {
+            query?: {
+                q?: string;
+                /** @description to_fulfil = paid and not yet dispatched; attention = money to refund or a payment to resolve. */
+                queue?: "to_fulfil" | "attention";
+                status?: "pending_payment" | "placed" | "cancelled";
+                paymentStatus?: "pending" | "paid" | "failed" | "expired" | "refunded";
+                fulfilmentStatus?: components["schemas"]["FulfilmentStatus"];
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Orders */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminOrderPage"];
+                };
+            };
+            403: components["responses"]["Problem"];
+        };
+    };
+    adminGetOrder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ref: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: components["responses"]["AdminOrder"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    adminSetFulfilment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ref: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    status: "preparing" | "in_transit" | "delivered" | "installed";
+                    carrier?: string;
+                    trackingNumber?: string;
+                    note?: string;
+                };
+            };
+        };
+        responses: {
+            200: components["responses"]["AdminOrder"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            422: components["responses"]["Problem"];
+        };
+    };
+    adminCancelOrder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ref: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    reason: string;
+                };
+            };
+        };
+        responses: {
+            200: components["responses"]["AdminOrder"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            422: components["responses"]["Problem"];
+        };
+    };
+    adminRecordRefund: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ref: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    reference: string;
+                    note?: string;
+                };
+            };
+        };
+        responses: {
+            200: components["responses"]["AdminOrder"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            422: components["responses"]["Problem"];
+        };
+    };
+    adminReinstateOrder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ref: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: components["responses"]["AdminOrder"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            422: components["responses"]["Problem"];
+        };
+    };
+    adminAddOrderNote: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ref: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    text: string;
+                };
+            };
+        };
+        responses: {
+            200: components["responses"]["AdminOrder"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            422: components["responses"]["Problem"];
+        };
+    };
+    adminGetSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: components["responses"]["StoreSettings"];
+            403: components["responses"]["Problem"];
+        };
+    };
+    adminUpdateSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoreSettingsInput"];
+            };
+        };
+        responses: {
+            200: components["responses"]["StoreSettings"];
+            403: components["responses"]["Problem"];
+            422: components["responses"]["Problem"];
+        };
+    };
+    adminListAddons: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: components["responses"]["AdminAddons"];
+            403: components["responses"]["Problem"];
+        };
+    };
+    adminSaveAddon: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminAddonInput"];
+            };
+        };
+        responses: {
+            200: components["responses"]["AdminAddons"];
+            403: components["responses"]["Problem"];
+            422: components["responses"]["Problem"];
+        };
+    };
+    adminListReviews: {
+        parameters: {
+            query?: {
+                status?: components["schemas"]["ReviewStatus"];
+                productId?: string;
+                rating?: number;
+                /** @description Hide rating-only entries (default true). */
+                writtenOnly?: boolean;
+                q?: string;
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Reviews */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminReviewPage"];
+                };
+            };
+            403: components["responses"]["Problem"];
+        };
+    };
+    adminSetReviewStatus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    status: components["schemas"]["ReviewStatus"];
+                };
+            };
+        };
+        responses: {
+            /** @description Updated */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    adminListSubscribers: {
+        parameters: {
+            query?: {
+                q?: string;
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Subscribers */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            email: string;
+                            /** Format: date-time */
+                            createdAt: string;
+                        }[];
+                        page: number;
+                        total: number;
+                    };
+                };
+            };
+            403: components["responses"]["Problem"];
+        };
+    };
+    adminExportSubscribers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description CSV file */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": string;
+                };
+            };
+            403: components["responses"]["Problem"];
+        };
+    };
+    adminRemoveSubscriber: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                email: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Removed */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
 }
