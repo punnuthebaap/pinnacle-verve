@@ -25,6 +25,7 @@ Read first: `HANDOFF.md` (current state), `docs/GETTING_STARTED.md` (local setup
 - Admin catalogue writes make the Go API POST `/internal/revalidate` (secret header) → `revalidateTag(tag, { expire: 0 })`. Keep reads tagged (`catalog`, `reviews`, `settings`, `content`) so edits show immediately; new tags must be added to the allow-list in `src/app/internal/revalidate`.
 - Admin form kit: `src/features/admin/ui.tsx` (hints via aria-describedby, not inside labels); repeatable rows via `ListEditor`. Money inputs are rupees in the UI, paise in the API (`rupeesToPaise`).
 - Buttons that act before data is ready use `useHydrated()` so they're disabled until React is interactive.
+- Deployment: `Dockerfile` + `deploy/` (Compose, Caddy, scripts), guide in `docs/DEPLOYMENT.md`. `NEXT_PUBLIC_SITE_URL`, `API_INTERNAL_URL` and `SITE_NOINDEX` are read by `next build` (rewrites, headers, robots), so they're build args, not runtime settings.
 - E2E: `e2e/global-setup.ts` reseeds the backend and ensures the E2E owner via `../pinnacle-verve-back` (`E2E_SKIP_SETUP=1` to skip). Fixture IDs are deterministic, so cached pages stay valid across reseeds. Direct API calls in specs use `origin()` from `e2e/origin.ts` (CSRF check).
 
 ## Constraints

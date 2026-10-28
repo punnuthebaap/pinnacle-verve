@@ -22,8 +22,12 @@ const csp = [
 ].join("; ");
 const production = process.env.NODE_ENV === "production";
 const https = (process.env.NEXT_PUBLIC_SITE_URL ?? "").startsWith("https://");
+// Staging/preview deployments must never be indexed (placeholder catalogue, test payments).
+const noindex = process.env.SITE_NOINDEX === "true";
 
 const nextConfig: NextConfig = {
+  // Self-contained server bundle for the Docker image (deploy/); `npm start` keeps working without it.
+  output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
@@ -53,6 +57,7 @@ const nextConfig: NextConfig = {
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
           ...(production ? [{ key: "Content-Security-Policy", value: csp }] : []),
           ...(https ? [{ key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" }] : []),
+          ...(noindex ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] : []),
         ],
       },
       // Admin is private: never indexed, never cached by shared caches.

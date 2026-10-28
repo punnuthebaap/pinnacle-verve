@@ -1,0 +1,13 @@
+# Staging / preview: HTTPS + one shared password for the whole site (test payments, placeholder data).
+{
+	email {$ACME_EMAIL}
+}
+
+{$DOMAIN} {
+	encode zstd gzip
+	basic_auth {
+		{$BASIC_AUTH_USER} {$BASIC_AUTH_HASH}
+	}
+	# Caddy replaces any X-Forwarded-For sent by the visitor with their real address.
+	reverse_proxy web:3000
+}
