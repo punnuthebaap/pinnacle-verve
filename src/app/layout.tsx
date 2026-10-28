@@ -10,6 +10,8 @@ export const metadata: Metadata = {
   title: { default: "Pinnacle Verve — Luxury Mirrors & Table Lamps", template: "%s — Pinnacle Verve" },
   description:
     "Thoughtfully sculpted architectural mirrors and artisanal table lamps for discerning modern Indian homes. Free white-glove delivery across India.",
+  openGraph: { type: "website", siteName: "Pinnacle Verve", locale: "en_IN" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

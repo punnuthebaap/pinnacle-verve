@@ -11,7 +11,7 @@ Status: ⬜ not started · 🟡 in progress · ✅ done · ⛔ blocked (see Bloc
 | M4 | Checkout complete | ✅ designed cart page (notes, enhancements), pending-order expiry, order timeline · ⛔ save-for-later, coupons, express pay buttons, saved addresses, COD (B4), Razorpay (B1), pending-order expiry, invoices (B3), email/SMS (B2), order timeline | Pricing/tax unit tests; idempotent webhooks; correct invoices | ⛔ partly |
 | M5 | Accounts & support | OTP login, addresses, orders, wishlist, search, custom-quote form | Defined once designs exist | ⛔ designs |
 | M6 | Responsive | Apply approved tablet/mobile designs | No horizontal scroll; ≥44px targets | ⛔ B8 |
-| M7 | Launch | Security review, rate limiting, a11y audit, SEO (sitemap, OG), observability, deploy | Launch checklist passes | ⬜ |
+| M7 | Launch | Security review, rate limiting, a11y audit, SEO (sitemap, OG), observability, deploy | Launch checklist passes | 🟡 rate limits + gateway-after-commit (API #14), CSP/HSTS/Permissions-Policy, sitemap/robots/OG, automated a11y checks, error logging (storefront #16) · ⛔ deploy (B9), gold contrast (B12) |
 
 ## Admin panel (owner request 2026-10-27; decisions D32–D37)
 
@@ -40,4 +40,5 @@ Critical path: A2 (real catalogue entry) → Razorpay (B1) → M4 → M7. A3/A4 
 | B8 | Tablet/mobile designs | M6 | Responsive foundations only |
 | B9 | Hosting account/region | Deploy (M7) | Local + CI only |
 | B11 | Instagram handle confirmation (WhatsApp ✅ +91 80840 47949, editable in Admin → Settings) | UGC link | Design handle |
+| B12 | Approve a deeper gold for small text on light backgrounds: brand gold #c5a880 is 2.0–2.3:1 there (WCAG AA needs 4.5:1); #86693c passes (4.55–5.12:1) and keeps #c5a880 for accents and dark backgrounds | Accessibility (eyebrows, labels) | Unchanged; the a11y test tolerates only this colour |
 | B10 | Figma MCP call limit (Starter plan) reached on 2026-10-27 | Exact values for un-inspected sections (home, PDP lower sections, cart drawer, checkout, confirmation) | Built from screenshots + extracted tokens; pixel pass when access returns or plan is upgraded |
