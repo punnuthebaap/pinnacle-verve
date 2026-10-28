@@ -1,6 +1,7 @@
 "use client";
 
-import { useId, type ComponentProps, type ReactNode } from "react";
+import { useEffect, useId, useRef, type ComponentProps, type ReactNode } from "react";
+import { Button } from "@/components/ui/Button";
 
 // Small form kit shared by admin screens (kept separate from storefront primitives).
 
@@ -87,4 +88,52 @@ export function NoticeBar({ notice }: { notice: Notice }) {
 
 export function SmallButton({ className = "", ...props }: ComponentProps<"button">) {
   return <button type="button" {...props} className={`rounded-card bg-stone hover:bg-line min-h-[2rem] px-3 text-xs disabled:opacity-40 ${className}`} />;
+}
+
+/** Modal dialog, open while mounted. Esc or Cancel calls onClose. */
+export function Modal({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
+  // Close on unmount too: Next keeps prior routes mounted (hidden) and an open modal would block the next page.
+  useEffect(() => {
+    const d = ref.current;
+    d?.showModal();
+    return () => d?.close();
+  }, []);
+  return (
+    <dialog ref={ref} aria-labelledby={titleId} onClose={onClose} className="shadow-drawer backdrop:bg-ink/50 m-auto w-full max-w-md bg-white p-0">
+      <div className="flex flex-col gap-4 p-6">
+        <h2 id={titleId} className="font-display text-h3">
+          {title}
+        </h2>
+        {children}
+      </div>
+    </dialog>
+  );
+}
+
+export function ConfirmDialog({
+  title,
+  body,
+  confirmLabel,
+  onConfirm,
+  onClose,
+}: {
+  title: string;
+  body: ReactNode;
+  confirmLabel: string;
+  onConfirm: () => void;
+  onClose: () => void;
+}) {
+  return (
+    <Modal title={title} onClose={onClose}>
+      <div className="text-body text-sm">{body}</div>
+      <div className="flex justify-end gap-2">
+        <Button variant="secondary" onClick={onClose}>
+          Cancel
+        </Button>
+        <Button onClick={onConfirm}>{confirmLabel}</Button>
+      </div>
+    </Modal>
+  );
 }
