@@ -55,7 +55,7 @@ export const legalLinks = [
 
 export const copyright = "© 2026 Pinnacle Verve Living Pvt. Ltd. Crafted with reverence for modern Indian homes.";
 
-export const paymentMethods =["UPI (GPay • PhonePe • Paytm)", "Visa / Mastercard / Amex", "Netbanking", "COD available", "GST invoicing"];
+export const paymentMethods = ["UPI (GPay • PhonePe • Paytm)", "Visa / Mastercard / Amex", "Netbanking", "GST invoicing"];
 
 /**
  * Destinations linked from navigation that have no approved design or copy yet (ROADMAP B6/B7, M5).

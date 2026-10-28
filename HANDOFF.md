@@ -1,6 +1,6 @@
 # Handoff — frontend
 
-_Last updated: 2026-10-28 · Next: admin A6 (content)_
+_Last updated: 2026-10-28 · Next: M7 hardening_
 
 ## Status
 
@@ -15,13 +15,14 @@ _Last updated: 2026-10-28 · Next: admin A6 (content)_
 | Admin A4: settings — commercial values (white-glove threshold, shipping, add-on GST, payment methods, unpaid-order hold) and service add-ons, owners only; checkout reads enabled payment methods from `/checkout-options` | ✅ | #12 (needs API #10) |
 | WhatsApp number from settings (homepage button, editable), cash on delivery removed from checkout | ✅ | #13 (needs API #11) |
 | Admin A5: review moderation (pending queue, publish/reject, ratings update on the storefront) and newsletter (search, CSV download, remove) | ✅ | #14 (needs API #12) |
+| Admin A6: content — announcement bar, navigation, footer (columns, legal links, payment badges, copyright), homepage text (hero, section headings, testimonials), content pages (draft/published, plain-text format with preview); storefront reads saved copy with the bundled copy as fallback; "COD available" badge removed | ✅ | #15 (needs API #13) |
 
 Every PR targets `main`; its description says which PRs to merge first. Each passed lint, typecheck, unit tests and build in a clean clone before opening.
 
 ## What exists
 
 - Storefront `src/app/(shop)`: `/`, `/collections`, `/collections/[slug]`, `/products/[slug]`, `/cart`, `/checkout`, `/orders/[ref]`, placeholders.
-- Admin `src/app/admin`: `/admin/login`, dashboard, `/admin/catalog` (+ `/categories`, `/products/new`, `/products/[id]`), `/admin/orders` (+ `/[ref]`), `/admin/settings`, `/admin/reviews`, `/admin/newsletter`, `/admin/users`, `/admin/audit`, `/admin/account`. Content shows as "coming" (A6).
+- Admin `src/app/admin`: `/admin/login`, dashboard, `/admin/catalog` (+ `/categories`, `/products/new`, `/products/[id]`), `/admin/orders` (+ `/[ref]`), `/admin/settings`, `/admin/reviews`, `/admin/newsletter`, `/admin/content`, `/admin/users`, `/admin/audit`, `/admin/account`. All admin phases A1–A6 are built.
 - `/internal/revalidate` (POST, `X-Revalidate-Secret`): called by the API after catalogue edits.
 - `/media/*` is rewritten to the API, which serves uploaded images from local disk until hosting is chosen (B9); `next/image` optimises them like any local image.
 - Tokens + vmin fluid sizing in `src/app/globals.css`; copy in `src/content/{site,home}.ts`.
@@ -29,7 +30,7 @@ Every PR targets `main`; its description says which PRs to merge first. Each pas
 ## Validation (2026-10-28, branch `feat/admin-a4-settings`)
 
 - lint, typecheck, 30 unit tests, build: pass.
-- Playwright 24/24, twice (2026-10-28, branch `feat/admin-a5-reviews-newsletter`): review reject → gone from the product page → publish → back; newsletter search → CSV download contains the address → remove. Before that, 22/22 on `feat/settings-whatsapp-no-cod`: homepage WhatsApp button links to the configured number; changing it in settings updates the homepage via revalidation. Earlier: admin settings (shipping ₹499 + net banking off + wall-mount price ₹999 + a switched-off new add-on → checkout shows all of it immediately; values restored afterwards so later specs see the seed). Also admin orders (to-fulfil queue → dispatch with tracking → shopper sees carrier and number → note with staff name; cancel a paid order → refund due → shopper sees the cancellation → needs-attention queue → record refund → shopper sees it refunded). Earlier: storefront journeys, admin A1 (now including the reset-password dialog), admin catalogue, and admin images (wrong type caught in the browser → upload two → alt text + make main → storefront shows it and the file is served through `/media` and the optimiser → delete with cancel/confirm).
+- Playwright 27/27, twice (2026-10-28, branch `feat/admin-a6-content`): announcement + footer link edit (and a `javascript:` link refused) show on the storefront; homepage badge edit; publish/unpublish a content page. Content pages read `params` inside Suspense so they can be regenerated after a publish (outside it, regeneration fails with NEXT_STATIC_GEN_BAILOUT). Earlier: 24/24 on `feat/admin-a5-reviews-newsletter`: review reject → gone from the product page → publish → back; newsletter search → CSV download contains the address → remove. Before that, 22/22 on `feat/settings-whatsapp-no-cod`: homepage WhatsApp button links to the configured number; changing it in settings updates the homepage via revalidation. Earlier: admin settings (shipping ₹499 + net banking off + wall-mount price ₹999 + a switched-off new add-on → checkout shows all of it immediately; values restored afterwards so later specs see the seed). Also admin orders (to-fulfil queue → dispatch with tracking → shopper sees carrier and number → note with staff name; cancel a paid order → refund due → shopper sees the cancellation → needs-attention queue → record refund → shopper sees it refunded). Earlier: storefront journeys, admin A1 (now including the reset-password dialog), admin catalogue, and admin images (wrong type caught in the browser → upload two → alt text + make main → storefront shows it and the file is served through `/media` and the optimiser → delete with cancel/confirm).
 - Local `next start` needs `.env.local` (copy `.env.example`) for `REVALIDATE_SECRET`.
 
 ## Known issues / gaps
@@ -41,5 +42,5 @@ Every PR targets `main`; its description says which PRs to merge first. Each pas
 
 ## Next steps (in order)
 
-1. A6 content (homepage, navigation, category texts, legal pages).
-3. When Figma access returns: pixel pass on PDP right column, cart drawer, checkout, home.
+1. M7 hardening (rate limiting, security headers, sitemap/robots, a11y checks, observability).
+2. When Figma access returns: pixel pass on PDP right column, cart drawer, checkout, home.

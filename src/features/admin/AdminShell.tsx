@@ -12,7 +12,7 @@ const NAV: { href: string; label: string; area?: Area; soon?: string }[] = [
   { href: "/admin/settings", label: "Settings", area: "settings" },
   { href: "/admin/reviews", label: "Reviews", area: "content" },
   { href: "/admin/newsletter", label: "Newsletter", area: "content" },
-  { href: "/admin/content", label: "Content", area: "content", soon: "A6" },
+  { href: "/admin/content", label: "Content", area: "content" },
   { href: "/admin/users", label: "Users", area: "users" },
   { href: "/admin/audit", label: "Audit log", area: "audit" },
   { href: "/admin/account", label: "My account" },

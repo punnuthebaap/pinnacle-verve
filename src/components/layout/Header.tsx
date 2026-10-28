@@ -1,23 +1,24 @@
 import Image from "next/image";
 import Link from "next/link";
-import { primaryNav } from "@/content/site";
 import { CartButton } from "@/features/cart/CartButton";
+import { getSiteContent } from "@/features/site/content";
 import { AnnouncementBar } from "./AnnouncementBar";
 
 // Canonical header = logo-left variant from the listing/product frames (decision D9).
-export function Header() {
+export async function Header() {
+  const { primaryNav } = await getSiteContent();
   return (
-    <header className="sticky top-0 z-30 bg-canvas/90 shadow-header backdrop-blur-[6px]">
+    <header className="bg-canvas/90 shadow-header sticky top-0 z-30 backdrop-blur-[6px]">
       <AnnouncementBar />
       <div className="page-frame flex h-19 items-center justify-between gap-6">
-        <Link href="/" className="font-display text-h3 leading-[1.375rem] tracking-[0.1em] text-ink uppercase">
+        <Link href="/" className="font-display text-h3 text-ink leading-[1.375rem] tracking-[0.1em] uppercase">
           Pinnacle Verve
         </Link>
         <nav aria-label="Primary" className="max-lg:hidden">
           <ul className="flex items-center gap-6">
             {primaryNav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="block py-3 label-caps text-body hover:text-ink">
+                <Link href={item.href} className="label-caps text-body hover:text-ink block py-3">
                   {item.label}
                 </Link>
               </li>
