@@ -1,14 +1,14 @@
 import { expect, test, type Browser, type Page } from "@playwright/test";
 import { E2E_ADMIN } from "./global-setup";
+import { origin } from "./origin";
 
 // A shopper (own browser context) buys one unit through the API and pays with the mock gateway.
 async function paidOrder(browser: Browser): Promise<{ ref: string; shopper: Page }> {
   const shopper = await (await browser.newContext()).newPage();
-  const origin = { Origin: new URL(test.info().project.use.baseURL ?? "http://localhost:3000").origin };
   const product = await (await shopper.request.get("/api/v1/products/zenith-minimalist-round")).json();
-  expect((await shopper.request.post("/api/v1/cart/items", { data: { variantId: product.defaultVariantId, quantity: 1 }, headers: origin })).ok()).toBe(true);
+  expect((await shopper.request.post("/api/v1/cart/items", { data: { variantId: product.defaultVariantId, quantity: 1 }, headers: origin() })).ok()).toBe(true);
   const res = await shopper.request.post("/api/v1/orders", {
-    headers: { ...origin, "Idempotency-Key": `e2e-orders-${Date.now()}-${Math.random().toString(36).slice(2)}` },
+    headers: { ...origin(), "Idempotency-Key": `e2e-orders-${Date.now()}-${Math.random().toString(36).slice(2)}` },
     data: {
       email: "orders-e2e@example.com",
       paymentMethod: "upi",
@@ -19,7 +19,7 @@ async function paidOrder(browser: Browser): Promise<{ ref: string; shopper: Page
   const created = await res.json();
   const paid = await shopper.request.post(`/api/v1/payments/mock/${created.payment.providerOrderId}/complete`, {
     data: { outcome: "success" },
-    headers: origin,
+    headers: origin(),
   });
   expect(paid.status()).toBe(204);
   return { ref: created.order.ref, shopper };

@@ -1,9 +1,9 @@
 import { expect, test } from "@playwright/test";
 import { E2E_ADMIN } from "./global-setup";
+import { origin } from "./origin";
 
 // 1×1 PNG; the API detects the type from the bytes.
 const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64");
-const origin = { Origin: "http://localhost:3000" };
 
 test("admin uploads, reorders and deletes product images; the storefront shows them", async ({ page }) => {
   const name = `E2E Image Lamp ${Date.now()}`;
@@ -38,11 +38,11 @@ test("admin uploads, reorders and deletes product images; the storefront shows t
     rank: 100,
     isActive: false,
   };
-  const product = await (await page.request.post("/api/v1/admin/products", { data: input, headers: origin })).json();
+  const product = await (await page.request.post("/api/v1/admin/products", { data: input, headers: origin() })).json();
   const sku = `E2E-IMG-${Date.now().toString().slice(-8)}`;
   const variants = { variants: [{ sku, options: {}, pricePaise: 299900, mrpPaise: 299900, stock: 5, isActive: true }] };
-  expect((await page.request.put(`/api/v1/admin/products/${product.id}/variants`, { data: variants, headers: origin })).ok()).toBe(true);
-  expect((await page.request.put(`/api/v1/admin/products/${product.id}`, { data: { ...input, isActive: true }, headers: origin })).ok()).toBe(true);
+  expect((await page.request.put(`/api/v1/admin/products/${product.id}/variants`, { data: variants, headers: origin() })).ok()).toBe(true);
+  expect((await page.request.put(`/api/v1/admin/products/${product.id}`, { data: { ...input, isActive: true }, headers: origin() })).ok()).toBe(true);
 
   await page.goto(`/admin/catalog/products/${product.id}`);
   const images = page.getByRole("region", { name: "Images" });

@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { E2E_ADMIN } from "./global-setup";
+import { origin } from "./origin";
 
 test("admin creates, publishes and reprices a product; the storefront updates immediately", async ({ page }) => {
   const name = `E2E Brass Sconce ${Date.now()}`;
@@ -62,12 +63,12 @@ test("admin creates, publishes and reprices a product; the storefront updates im
 
 test("catalogue screens are limited to roles with catalogue access", async ({ request, page }) => {
   const email = `orders-${Date.now()}@example.com`;
-  await request.post("/api/v1/admin/session", { data: E2E_ADMIN, headers: { Origin: "http://localhost:3000" } });
+  await request.post("/api/v1/admin/session", { data: E2E_ADMIN, headers: origin() });
   expect(
     (
       await request.post("/api/v1/admin/users", {
         data: { email, name: "Orders Person", role: "orders", password: "orders-pass-1234" },
-        headers: { Origin: "http://localhost:3000" },
+        headers: origin(),
       })
     ).status(),
   ).toBe(201);
