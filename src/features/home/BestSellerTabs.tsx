@@ -32,7 +32,7 @@ export function BestSellerTabs({ tabs }: { tabs: { key: string; label: string; p
             aria-controls={`${id}-panel-${t.key}`}
             tabIndex={i === active ? 0 : -1}
             onClick={() => setActive(i)}
-            className={`shrink-0 rounded-pill px-4 py-2 label-caps tracking-[0.05em] whitespace-nowrap ${i === active ? "bg-ink text-canvas" : "bg-stone text-ink hover:bg-line"}`}
+            className={`rounded-pill label-caps shrink-0 px-4 py-2 tracking-[0.05em] whitespace-nowrap ${i === active ? "bg-ink text-canvas" : "bg-stone text-ink hover:bg-line"}`}
           >
             {t.label}
           </button>

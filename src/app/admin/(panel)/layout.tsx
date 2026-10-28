@@ -5,7 +5,7 @@ import { AdminShell } from "@/features/admin/AdminShell";
 // boundary: required for dynamic routes such as /admin/catalog/products/[id] under Cache Components.
 export default function PanelLayout({ children }: LayoutProps<"/admin">) {
   return (
-    <Suspense fallback={<div className="grid min-h-dvh place-items-center text-sm text-muted">Loading admin…</div>}>
+    <Suspense fallback={<div className="text-muted grid min-h-dvh place-items-center text-sm">Loading admin…</div>}>
       <AdminShell>{children}</AdminShell>
     </Suspense>
   );

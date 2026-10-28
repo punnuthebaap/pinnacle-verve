@@ -20,13 +20,13 @@ export function Pagination({ query, total, pageSize }: { query: ListingQuery; to
             {p}
           </span>
         ) : (
-          <Link key={p} href={listingHref(query, { page: p })} className={`${cell} bg-white text-ink shadow-chip hover:bg-sand`}>
+          <Link key={p} href={listingHref(query, { page: p })} className={`${cell} text-ink shadow-chip hover:bg-sand bg-white`}>
             {p}
           </Link>
         ),
       )}
       {query.page < pages && (
-        <Link href={listingHref(query, { page: query.page + 1 })} aria-label="Next page" className={`${cell} bg-white shadow-chip`}>
+        <Link href={listingHref(query, { page: query.page + 1 })} aria-label="Next page" className={`${cell} shadow-chip bg-white`}>
           <Image src="/icons/chevron-right.svg" alt="" width={5.55} height={9} />
         </Link>
       )}

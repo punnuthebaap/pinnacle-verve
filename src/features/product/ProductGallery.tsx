@@ -10,7 +10,7 @@ export function ProductGallery({ images, badges, name }: Pick<ProductDetail, "im
   const current = images[active] ?? images[0];
   return (
     <div className="flex flex-col gap-3">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-sand">
+      <div className="rounded-card bg-sand relative aspect-[4/5] overflow-hidden">
         {current?.url && <Image src={current.url} alt={current.alt} fill priority sizes="(min-width: 1024px) 580px, 100vw" className="object-cover" />}
         <div className="absolute top-4 left-4 flex flex-col items-start gap-1.5">
           {badges.map((b) => (
@@ -27,7 +27,7 @@ export function ProductGallery({ images, badges, name }: Pick<ProductDetail, "im
                 onClick={() => setActive(i)}
                 aria-label={`Show image ${i + 1}: ${img.alt}`}
                 aria-pressed={i === active}
-                className={`relative block aspect-square w-full overflow-hidden rounded-card bg-sand ${i === active ? "ring-2 ring-ink" : "opacity-80 hover:opacity-100"}`}
+                className={`rounded-card bg-sand relative block aspect-square w-full overflow-hidden ${i === active ? "ring-ink ring-2" : "opacity-80 hover:opacity-100"}`}
               >
                 <Image src={img.url} alt="" fill sizes="110px" className="object-cover" />
               </button>

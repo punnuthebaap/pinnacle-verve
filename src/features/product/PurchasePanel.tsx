@@ -47,23 +47,21 @@ export function PurchasePanel({ product }: { product: ProductDetail }) {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2 rounded-card bg-sand p-6">
-        {variant ? <Price pricePaise={variant.pricePaise} mrpPaise={variant.mrpPaise} size="lg" showDiscount={false} /> : <p className="text-sm text-danger">This combination is unavailable.</p>}
-        {saving > 0 && (
-          <p className="w-fit bg-champagne px-2 py-0.5 label-caps tracking-[0.05em] text-bronze">
-            Save {formatPaise(saving)}
-          </p>
+      <div className="rounded-card bg-sand flex flex-col gap-2 p-6">
+        {variant ? (
+          <Price pricePaise={variant.pricePaise} mrpPaise={variant.mrpPaise} size="lg" showDiscount={false} />
+        ) : (
+          <p className="text-danger text-sm">This combination is unavailable.</p>
         )}
-        <p className="text-xs leading-[1.125rem] text-muted">Inclusive of all taxes ({product.gstRatePercent}% GST) and transit wooden crate packing.</p>
+        {saving > 0 && <p className="bg-champagne label-caps text-bronze w-fit px-2 py-0.5 tracking-[0.05em]">Save {formatPaise(saving)}</p>}
+        <p className="text-muted text-xs leading-[1.125rem]">Inclusive of all taxes ({product.gstRatePercent}% GST) and transit wooden crate packing.</p>
       </div>
 
       {product.options.map((opt) => (
         <fieldset key={opt.code} className="flex flex-col gap-3">
-          <legend className="mb-3 label-caps text-ink">
+          <legend className="label-caps text-ink mb-3">
             {opt.name}
-            {opt.kind === "swatch" && (
-              <span className="text-gold">: {opt.values.find((v) => v.code === selected[opt.code])?.label}</span>
-            )}
+            {opt.kind === "swatch" && <span className="text-gold">: {opt.values.find((v) => v.code === selected[opt.code])?.label}</span>}
           </legend>
           <div className="flex flex-wrap gap-2">
             {opt.values.map((val) => {
@@ -84,13 +82,13 @@ export function PurchasePanel({ product }: { product: ProductDetail }) {
                   {opt.kind === "swatch" ? (
                     <span
                       title={val.label}
-                      className="block size-[2.25rem] rounded-pill border-2 border-white ring-1 ring-line-strong peer-checked:ring-2 peer-checked:ring-ink peer-focus-visible:outline-2 peer-focus-visible:outline-gold"
+                      className="rounded-pill ring-line-strong peer-checked:ring-ink peer-focus-visible:outline-gold block size-[2.25rem] border-2 border-white ring-1 peer-checked:ring-2 peer-focus-visible:outline-2"
                       style={{ backgroundColor: val.swatchHex }}
                     >
                       <span className="sr-only">{val.label}</span>
                     </span>
                   ) : (
-                    <span className="flex min-w-28 flex-col gap-0.5 rounded-card border border-line-strong bg-white px-3 py-2.5 text-left peer-checked:border-ink peer-checked:bg-ink peer-checked:text-canvas peer-focus-visible:outline-2 peer-focus-visible:outline-gold">
+                    <span className="rounded-card border-line-strong peer-checked:border-ink peer-checked:bg-ink peer-checked:text-canvas peer-focus-visible:outline-gold flex min-w-28 flex-col gap-0.5 border bg-white px-3 py-2.5 text-left peer-focus-visible:outline-2">
                       <span className="label-caps">{val.label}</span>
                       {val.detail && <span className="text-2xs opacity-80">{val.detail}</span>}
                       {opt.code === "dimension" && price !== undefined && <span className="text-2xs font-semibold">{formatPaise(price)}</span>}
@@ -110,9 +108,9 @@ export function PurchasePanel({ product }: { product: ProductDetail }) {
           {!variant?.inStock ? "Sold out" : busy ? "Adding…" : `Add to cart — ${formatPaise((variant?.pricePaise ?? 0) * qty)}`}
         </Button>
       </div>
-      {variant?.lowStock && <p className="text-xs font-medium text-danger">Only {variant.lowStock} left in this configuration.</p>}
+      {variant?.lowStock && <p className="text-danger text-xs font-medium">Only {variant.lowStock} left in this configuration.</p>}
       {error && (
-        <p role="alert" className="text-sm text-danger">
+        <p role="alert" className="text-danger text-sm">
           {error}
         </p>
       )}
@@ -121,22 +119,22 @@ export function PurchasePanel({ product }: { product: ProductDetail }) {
         role="region"
         aria-label="Quick order"
         hidden={!showBar}
-        className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-white/95 shadow-header backdrop-blur-[6px]"
+        className="border-line shadow-header fixed inset-x-0 bottom-0 z-20 border-t bg-white/95 backdrop-blur-[6px]"
       >
         <div className="page-frame flex items-center justify-between gap-4 py-3">
           <div className="flex min-w-0 items-center gap-3">
             {product.image.url && (
-              <span className="relative size-10 shrink-0 overflow-hidden bg-sand">
+              <span className="bg-sand relative size-10 shrink-0 overflow-hidden">
                 <Image src={product.image.url} alt="" fill sizes="40px" className="object-cover" />
               </span>
             )}
             <div className="min-w-0">
-              <p className="truncate text-base text-ink">{product.name}</p>
-              {variantLabel && <p className="truncate text-3xs tracking-[0.05em] text-muted uppercase">Selected: {variantLabel}</p>}
+              <p className="text-ink truncate text-base">{product.name}</p>
+              {variantLabel && <p className="text-3xs text-muted truncate tracking-[0.05em] uppercase">Selected: {variantLabel}</p>}
             </div>
           </div>
           <div className="flex items-center gap-4">
-            {variant && <span className="text-xl font-semibold text-ink">{formatPaise(variant.pricePaise * qty)}</span>}
+            {variant && <span className="text-ink text-xl font-semibold">{formatPaise(variant.pricePaise * qty)}</span>}
             <Button onClick={onAdd} disabled={!ready || busy || !variant?.inStock}>
               Quick order
             </Button>

@@ -90,8 +90,8 @@ export function CheckoutForm() {
 
   return (
     <div className="bg-canvas">
-      <div className="border-b border-line bg-sand">
-        <div className="page-frame flex h-[3rem] items-center justify-between label-caps text-muted">
+      <div className="border-line bg-sand border-b">
+        <div className="page-frame label-caps text-muted flex h-[3rem] items-center justify-between">
           <Link href="/cart" className="hover:text-ink">
             ← Return to curated bag
           </Link>
@@ -104,7 +104,7 @@ export function CheckoutForm() {
       <form onSubmit={onSubmit} className="page-frame grid gap-10 py-10 lg:grid-cols-[1fr_calc(var(--spacing)*100)]">
         <div className="flex flex-col gap-10">
           <Step n={1} title="Curated Sanctuary Delivery">
-            <div className="grid gap-4 bg-white p-6 shadow-chip sm:grid-cols-2">
+            <div className="shadow-chip grid gap-4 bg-white p-6 sm:grid-cols-2">
               <Field label="Email for order updates" name="email" type="email" autoComplete="email" required className="sm:col-span-2" />
               <Field label="Consignee full name" name="fullName" autoComplete="name" required minLength={2} maxLength={120} />
               <Field
@@ -117,12 +117,20 @@ export function CheckoutForm() {
                 pattern="[6-9][0-9]{9}"
                 title="10-digit Indian mobile number"
               />
-              <Field label="Flat, villa or building" name="line1" autoComplete="address-line1" required minLength={3} maxLength={200} className="sm:col-span-2" />
+              <Field
+                label="Flat, villa or building"
+                name="line1"
+                autoComplete="address-line1"
+                required
+                minLength={3}
+                maxLength={200}
+                className="sm:col-span-2"
+              />
               <Field label="Street & landmark (optional)" name="line2" autoComplete="address-line2" maxLength={200} className="sm:col-span-2" />
               <Field label="City / District" name="city" autoComplete="address-level2" required minLength={2} maxLength={80} />
               <label className="flex flex-col gap-1.5">
                 <span className="label-caps text-muted">State</span>
-                <select name="state" required autoComplete="address-level1" defaultValue="" className="h-[3rem] bg-sand px-4 text-sm text-ink">
+                <select name="state" required autoComplete="address-level1" defaultValue="" className="bg-sand text-ink h-[3rem] px-4 text-sm">
                   <option value="" disabled>
                     Select state
                   </option>
@@ -142,54 +150,75 @@ export function CheckoutForm() {
               />
               <label className="flex flex-col gap-1.5 sm:col-span-2">
                 <span className="label-caps text-muted">Installation notes (optional)</span>
-                <textarea name="notes" maxLength={1000} rows={3} defaultValue={cart.notes} placeholder="Wall substrate, access restrictions, preferred timing…" className="bg-sand px-4 py-3 text-sm text-ink" />
+                <textarea
+                  name="notes"
+                  maxLength={1000}
+                  rows={3}
+                  defaultValue={cart.notes}
+                  placeholder="Wall substrate, access restrictions, preferred timing…"
+                  className="bg-sand text-ink px-4 py-3 text-sm"
+                />
               </label>
             </div>
           </Step>
 
           <Step n={2} title="Transit Packaging & Placement">
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="flex flex-col gap-2 bg-sand p-5">
-                <p className="flex justify-between label-caps text-ink">
+              <div className="bg-sand flex flex-col gap-2 p-5">
+                <p className="label-caps text-ink flex justify-between">
                   Reinforced timber crating <span className="text-bronze">Complimentary</span>
                 </p>
-                <p className="text-xs leading-[1.125rem] text-muted">High-density expanded polyethylene foam and zero-deflection timber box.</p>
+                <p className="text-muted text-xs leading-[1.125rem]">High-density expanded polyethylene foam and zero-deflection timber box.</p>
               </div>
               {mount && (
-                <label className="flex cursor-pointer flex-col gap-2 bg-white p-5 shadow-chip has-[:checked]:ring-2 has-[:checked]:ring-ink">
-                  <span className="flex items-center justify-between label-caps text-ink">
+                <label className="shadow-chip has-[:checked]:ring-ink flex cursor-pointer flex-col gap-2 bg-white p-5 has-[:checked]:ring-2">
+                  <span className="label-caps text-ink flex items-center justify-between">
                     {mount.name}
-                    <input type="checkbox" checked={mountSelected} disabled={busy} onChange={(e) => {
+                    <input
+                      type="checkbox"
+                      checked={mountSelected}
+                      disabled={busy}
+                      onChange={(e) => {
                         // Keep other add-ons chosen on the bag page (e.g. care kit).
                         const others = cart.addons.map((a) => a.code).filter((c) => c !== WALL_MOUNT);
                         void setAddons(e.target.checked ? [...others, WALL_MOUNT] : others);
-                      }} className="size-4 accent-ink" />
+                      }}
+                      className="accent-ink size-4"
+                    />
                   </span>
-                  <span className="text-xs leading-[1.125rem] text-muted">{mount.description}</span>
-                  <span className="text-sm font-semibold text-ink">+{formatPaise(mount.pricePaise)}</span>
+                  <span className="text-muted text-xs leading-[1.125rem]">{mount.description}</span>
+                  <span className="text-ink text-sm font-semibold">+{formatPaise(mount.pricePaise)}</span>
                 </label>
               )}
             </div>
           </Step>
 
           <Step n={3} title="Settlement & Verification">
-            <fieldset className="flex flex-col divide-y divide-line bg-white shadow-chip">
+            <fieldset className="divide-line shadow-chip flex flex-col divide-y bg-white">
               <legend className="sr-only">Payment method</legend>
               {METHODS.map((m) => (
                 <label key={m.value} className={`flex items-center gap-4 px-6 py-4 ${m.available ? "cursor-pointer" : "cursor-not-allowed opacity-50"}`}>
-                  <input type="radio" name="paymentMethod" value={m.value} checked={method === m.value} disabled={!m.available} onChange={() => setMethod(m.value)} className="size-4 accent-ink" />
+                  <input
+                    type="radio"
+                    name="paymentMethod"
+                    value={m.value}
+                    checked={method === m.value}
+                    disabled={!m.available}
+                    onChange={() => setMethod(m.value)}
+                    className="accent-ink size-4"
+                  />
                   <span className="flex flex-col">
                     <span className="label-caps text-ink">{m.label}</span>
-                    <span className="text-xs text-muted">{m.hint}</span>
+                    <span className="text-muted text-xs">{m.hint}</span>
                   </span>
                 </label>
               ))}
             </fieldset>
-            <p className="text-xs text-muted">Test mode: no real payment is taken. You will confirm the simulated gateway outcome in the next step.</p>
+            <p className="text-muted text-xs">Test mode: no real payment is taken. You will confirm the simulated gateway outcome in the next step.</p>
           </Step>
 
           {error && (
-            <p role="alert" className="bg-danger/10 p-4 text-sm text-danger">
+            <p role="alert" className="bg-danger/10 text-danger p-4 text-sm">
               {error}
             </p>
           )}
@@ -198,16 +227,16 @@ export function CheckoutForm() {
           </Button>
         </div>
 
-        <aside className="flex h-fit flex-col gap-5 bg-white p-6 shadow-card lg:sticky lg:top-32">
+        <aside className="shadow-card flex h-fit flex-col gap-5 bg-white p-6 lg:sticky lg:top-32">
           <h2 className="font-display text-h3 text-ink">Bag Sanctuary</h2>
           <ul className="flex flex-col gap-3">
             {cart.items.map((i) => (
               <li key={i.id} className="flex gap-3">
-                <div className="relative size-16 shrink-0 overflow-hidden bg-sand">
+                <div className="bg-sand relative size-16 shrink-0 overflow-hidden">
                   {i.image.url && <Image src={i.image.url} alt={i.image.alt} fill sizes="64px" className="object-cover" />}
                 </div>
                 <div className="min-w-0 flex-1 text-xs">
-                  <p className="font-display text-sm text-ink">{i.productName}</p>
+                  <p className="font-display text-ink text-sm">{i.productName}</p>
                   <p className="text-muted">{i.variantLabel}</p>
                   <p className="text-muted">Qty {i.quantity}</p>
                 </div>
@@ -234,8 +263,8 @@ export function CheckoutForm() {
 function Step({ n, title, children }: { n: number; title: string; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-4" aria-labelledby={`step-${n}`}>
-      <h2 id={`step-${n}`} className="flex items-center gap-3 font-display text-h2 text-ink">
-        <span className="grid size-7 place-items-center rounded-full bg-ink font-sans text-xs text-canvas">0{n}</span>
+      <h2 id={`step-${n}`} className="font-display text-h2 text-ink flex items-center gap-3">
+        <span className="bg-ink text-canvas grid size-7 place-items-center rounded-full font-sans text-xs">0{n}</span>
         {title}
       </h2>
       {children}
@@ -247,7 +276,7 @@ function Field({ label, className = "", ...props }: { label: string } & React.Co
   return (
     <label className={`flex flex-col gap-1.5 ${className}`}>
       <span className="label-caps text-muted">{label}</span>
-      <input {...props} className="h-[3rem] bg-sand px-4 text-sm text-ink placeholder:text-muted user-invalid:outline-2 user-invalid:outline-danger" />
+      <input {...props} className="bg-sand text-ink placeholder:text-muted user-invalid:outline-danger h-[3rem] px-4 text-sm user-invalid:outline-2" />
     </label>
   );
 }

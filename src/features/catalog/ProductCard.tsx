@@ -9,8 +9,8 @@ import type { ProductSummary } from "@/lib/api/client";
 export function ProductCard({ product, priority }: { product: ProductSummary; priority?: boolean }) {
   const href = `/products/${product.slug}`;
   return (
-    <article className="group relative flex w-full flex-col bg-white shadow-card">
-      <div className="relative aspect-[4/5] overflow-hidden bg-sand">
+    <article className="group shadow-card relative flex w-full flex-col bg-white">
+      <div className="bg-sand relative aspect-[4/5] overflow-hidden">
         {product.image.url && (
           <Image
             src={product.image.url}
@@ -31,7 +31,7 @@ export function ProductCard({ product, priority }: { product: ProductSummary; pr
         <Link
           href="/wishlist"
           aria-label={`Save ${product.name}`}
-          className="absolute top-3 right-3 z-10 grid size-[2rem] place-items-center rounded-pill bg-white/90 shadow-chip backdrop-blur-[2px]"
+          className="rounded-pill shadow-chip absolute top-3 right-3 z-10 grid size-[2rem] place-items-center bg-white/90 backdrop-blur-[2px]"
         >
           <Image src="/icons/heart-sm.svg" alt="" width={15} height={13.7625} />
         </Link>
@@ -41,19 +41,19 @@ export function ProductCard({ product, priority }: { product: ProductSummary; pr
           {product.materialLabel && <p className="label-caps text-gold">{product.materialLabel}</p>}
           <Rating avg={product.ratingAvg} count={product.ratingCount} />
         </div>
-        <h3 className="font-display text-h3 leading-[1.875rem] text-ink">
+        <h3 className="font-display text-h3 text-ink leading-[1.875rem]">
           <Link href={href} className="after:absolute after:inset-0">
             {product.name}
           </Link>
         </h3>
-        {product.subtitle && <p className="text-xs leading-[1.125rem] text-muted">{product.subtitle}</p>}
+        {product.subtitle && <p className="text-muted text-xs leading-[1.125rem]">{product.subtitle}</p>}
         <div className="mt-2 flex items-baseline justify-between gap-2">
           {/* Urgency replaces the discount label when stock is low (as in Figma). */}
           <Price pricePaise={product.pricePaise} mrpPaise={product.mrpPaise} showDiscount={!product.lowStock} />
-          {product.lowStock && <span className="label-caps tracking-[0.05em] text-danger">Only {product.lowStock} left</span>}
-          {!product.inStock && <span className="label-caps tracking-[0.05em] text-muted">Sold out</span>}
+          {product.lowStock && <span className="label-caps text-danger tracking-[0.05em]">Only {product.lowStock} left</span>}
+          {!product.inStock && <span className="label-caps text-muted tracking-[0.05em]">Sold out</span>}
         </div>
-        {product.shippingNote && <p className="text-2xs leading-[1.375rem] text-muted">{product.shippingNote}</p>}
+        {product.shippingNote && <p className="text-2xs text-muted leading-[1.375rem]">{product.shippingNote}</p>}
       </div>
     </article>
   );

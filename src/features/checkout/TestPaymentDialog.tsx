@@ -42,17 +42,22 @@ export function TestPaymentDialog({ order, onDone }: { order: Schemas["OrderCrea
   }
 
   return (
-    <dialog ref={ref} aria-labelledby="pay-title" onCancel={(e) => e.preventDefault()} className="m-auto w-full max-w-md bg-white p-0 shadow-drawer backdrop:bg-ink/50">
+    <dialog
+      ref={ref}
+      aria-labelledby="pay-title"
+      onCancel={(e) => e.preventDefault()}
+      className="shadow-drawer backdrop:bg-ink/50 m-auto w-full max-w-md bg-white p-0"
+    >
       <div className="flex flex-col gap-4 p-8">
         <p className="label-caps text-gold">Test-mode gateway</p>
         <h2 id="pay-title" className="font-display text-h2 text-ink">
           Pay {formatPaise(order.payment.amountPaise)}
         </h2>
-        <p className="text-sm text-body">
+        <p className="text-body text-sm">
           Order <strong>{order.order.ref}</strong> is reserved. Choose the simulated payment outcome.
         </p>
         {error && (
-          <p role="alert" className="text-sm text-danger">
+          <p role="alert" className="text-danger text-sm">
             {error}
           </p>
         )}

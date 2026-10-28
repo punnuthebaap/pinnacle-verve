@@ -8,7 +8,7 @@ import { AdminSessionProvider, can, useAdmin, type Area } from "./session";
 const NAV: { href: string; label: string; area?: Area; soon?: string }[] = [
   { href: "/admin", label: "Dashboard" },
   { href: "/admin/catalog", label: "Catalogue", area: "catalog" },
-  { href: "/admin/orders", label: "Orders", area: "orders", soon: "A3" },
+  { href: "/admin/orders", label: "Orders", area: "orders" },
   { href: "/admin/settings", label: "Settings", area: "settings", soon: "A4" },
   { href: "/admin/content", label: "Content", area: "content", soon: "A6" },
   { href: "/admin/users", label: "Users", area: "users" },
