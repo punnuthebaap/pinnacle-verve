@@ -3,7 +3,7 @@ import { revalidateTag } from "next/cache";
 
 // Called by the Go API after admin catalogue and settings changes (decision D36). Not exposed via /api (that path
 // is proxied to Go). Shared secret: REVALIDATE_SECRET (same value on both services).
-const ALLOWED_TAGS = new Set(["catalog", "reviews", "settings"]);
+const ALLOWED_TAGS = new Set(["catalog", "reviews", "settings", "content"]);
 
 function authorized(header: string | null): boolean {
   const secret = process.env.REVALIDATE_SECRET ?? (process.env.NODE_ENV === "production" ? "" : "dev-revalidate-secret");

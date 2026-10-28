@@ -200,6 +200,59 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/content/site": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Announcement bar, navigation and footer as saved by editors; 404 until first saved (the storefront then uses its bundled copy). */
+        get: operations["getSiteContent"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/content/home": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Homepage text as saved by editors; 404 until first saved. */
+        get: operations["getHomeContent"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/content/pages/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        /** @description A published content page; drafts are not found. */
+        get: operations["getContentPage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/checkout-options": {
         parameters: {
             query?: never;
@@ -880,6 +933,78 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/content/site": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Content role. 404 until first saved; the editor then starts from the storefront's bundled copy. */
+        get: operations["adminGetSiteContent"];
+        /** @description Content role. Links may only be site paths, https, mailto or tel. Revalidates the storefront. */
+        put: operations["adminSaveSiteContent"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/content/home": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Content role. 404 until first saved; the editor then starts from the storefront's bundled copy. */
+        get: operations["adminGetHomeContent"];
+        /** @description Content role. Links may only be site paths, https, mailto or tel. Revalidates the storefront. */
+        put: operations["adminSaveHomeContent"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/content/pages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Content role. Saved pages (drafts and published). */
+        get: operations["adminListContentPages"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/content/pages/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        get: operations["adminGetContentPage"];
+        /** @description Content role. Body is plain text; blank lines separate paragraphs, "## " starts a heading and "- " a bullet. */
+        put: operations["adminSaveContentPage"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1121,6 +1246,85 @@ export interface components {
             total: number;
             /** @description Reviews awaiting moderation (all products). */
             pending: number;
+        };
+        ContentLink: {
+            label: string;
+            /** @description Site path (/collections) or https://, mailto:, tel: link. */
+            href: string;
+        };
+        SiteContent: {
+            announcement: string[];
+            primaryNav: components["schemas"]["ContentLink"][];
+            footerColumns: {
+                title: string;
+                links: components["schemas"]["ContentLink"][];
+            }[];
+            legalLinks: components["schemas"]["ContentLink"][];
+            copyright: string;
+            paymentBadges: string[];
+        };
+        SectionText: {
+            eyebrow: string;
+            title: string;
+            body: string;
+        };
+        HomeContent: {
+            hero: {
+                badge: string;
+                titleBefore: string;
+                titleEmphasis: string;
+                titleAfter: string;
+                body: string;
+                assurances: string[];
+            };
+            sections: {
+                collections: components["schemas"]["SectionText"];
+                bestSellers: components["schemas"]["SectionText"];
+                rooms: components["schemas"]["SectionText"];
+                pairings: components["schemas"]["SectionText"];
+                craftsmanship: components["schemas"]["SectionText"];
+                sizeGuide: components["schemas"]["SectionText"];
+                testimonials: components["schemas"]["SectionText"];
+                community: components["schemas"]["SectionText"];
+            };
+            testimonials: {
+                quote: string;
+                name: string;
+                meta: string;
+            }[];
+        };
+        AdminSiteContent: {
+            content: components["schemas"]["SiteContent"];
+            /** Format: date-time */
+            updatedAt: string;
+            updatedBy?: string;
+        };
+        AdminHomeContent: {
+            content: components["schemas"]["HomeContent"];
+            /** Format: date-time */
+            updatedAt: string;
+            updatedBy?: string;
+        };
+        ContentPageInput: {
+            title: string;
+            body: string;
+            published: boolean;
+        };
+        ContentPage: {
+            slug: string;
+            title: string;
+            body: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        AdminContentPage: {
+            slug: string;
+            title: string;
+            body: string;
+            published: boolean;
+            /** Format: date-time */
+            updatedAt: string;
+            updatedBy?: string;
         };
         AdminProduct: components["schemas"]["AdminProductInput"] & {
             /** Format: uuid */
@@ -1847,6 +2051,71 @@ export interface operations {
                     };
                 };
             };
+        };
+    };
+    getSiteContent: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Site content */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SiteContent"];
+                };
+            };
+            404: components["responses"]["Problem"];
+        };
+    };
+    getHomeContent: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Homepage content */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HomeContent"];
+                };
+            };
+            404: components["responses"]["Problem"];
+        };
+    };
+    getContentPage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Page */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContentPage"];
+                };
+            };
+            404: components["responses"]["Problem"];
         };
     };
     getCheckoutOptions: {
@@ -2914,6 +3183,184 @@ export interface operations {
             };
             403: components["responses"]["Problem"];
             404: components["responses"]["Problem"];
+        };
+    };
+    adminGetSiteContent: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Site content */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminSiteContent"];
+                };
+            };
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    adminSaveSiteContent: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SiteContent"];
+            };
+        };
+        responses: {
+            /** @description Saved */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminSiteContent"];
+                };
+            };
+            403: components["responses"]["Problem"];
+            422: components["responses"]["Problem"];
+        };
+    };
+    adminGetHomeContent: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Homepage content */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminHomeContent"];
+                };
+            };
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    adminSaveHomeContent: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HomeContent"];
+            };
+        };
+        responses: {
+            /** @description Saved */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminHomeContent"];
+                };
+            };
+            403: components["responses"]["Problem"];
+            422: components["responses"]["Problem"];
+        };
+    };
+    adminListContentPages: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Pages */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            slug: string;
+                            title: string;
+                            published: boolean;
+                            /** Format: date-time */
+                            updatedAt: string;
+                            updatedBy?: string;
+                        }[];
+                    };
+                };
+            };
+            403: components["responses"]["Problem"];
+        };
+    };
+    adminGetContentPage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Page */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminContentPage"];
+                };
+            };
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    adminSaveContentPage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ContentPageInput"];
+            };
+        };
+        responses: {
+            /** @description Saved */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminContentPage"];
+                };
+            };
+            403: components["responses"]["Problem"];
+            422: components["responses"]["Problem"];
         };
     };
 }

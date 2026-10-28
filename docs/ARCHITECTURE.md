@@ -71,4 +71,5 @@ Rules: primitives never fetch data; features compose primitives; pages compose f
 | D37 | Interactive commerce buttons stay disabled until hydrated (`useHydrated`) so early clicks are never silently lost | Adopted |
 | D38 | Store settings (commercial values, WhatsApp number) live in the database, editable by owners; storefront pages showing them use cache tag `settings`, revalidated on save | Adopted (owner) |
 | D39 | No cash on delivery for now; placeholder 18% GST accepted until the tax adviser confirms (B3) | Owner, 2026-10-28 |
+| D40 | Editable copy is stored as typed documents (site, home) and plain-text pages; the storefront bundles the original copy as fallback and caches saved copy with tag `content` | Adopted |
 | D28 | Product-page sections render only when their data exists (spec, care, reviews, pairings), so products without rich content stay clean | Adopted |

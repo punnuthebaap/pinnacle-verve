@@ -3,8 +3,11 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { Stars } from "@/components/ui/Stars";
-import { collections, community, craftsmanship, pairings, pillars, rooms, sizeGuide, testimonials } from "@/content/home";
+import { collections, community, craftsmanship, pairings, pillars, rooms, sizeGuide } from "@/content/home";
 import { getContact, whatsappHref } from "@/features/site/contact";
+import { getHomeContent } from "@/features/site/content";
+
+const sectionText = async (key: keyof Awaited<ReturnType<typeof getHomeContent>>["sections"]) => (await getHomeContent()).sections[key];
 
 function Heading({ id, eyebrow, title, body, center }: { id: string; eyebrow: string; title: string; body?: string; center?: boolean }) {
   return (
@@ -47,11 +50,12 @@ export function Pillars() {
   );
 }
 
-export function CollectionsBento() {
+export async function CollectionsBento() {
+  const text = await sectionText("collections");
   return (
     <section className="page-frame flex flex-col gap-10 py-16" aria-labelledby="collections-title">
       <div className="flex flex-wrap items-end justify-between gap-6">
-        <Heading id="collections-title" eyebrow={collections.eyebrow} title={collections.title} />
+        <Heading id="collections-title" eyebrow={text.eyebrow} title={text.title} body={text.body || undefined} />
         <ArrowLink href={collections.link.href}>{collections.link.label}</ArrowLink>
       </div>
       {/* Figma bento: wide/narrow on the first row, narrow/wide on the second (5-column grid). */}
@@ -75,11 +79,12 @@ export function CollectionsBento() {
   );
 }
 
-export function Rooms() {
+export async function Rooms() {
+  const text = await sectionText("rooms");
   return (
     <section className="bg-sand py-24" aria-labelledby="rooms-title">
       <div className="page-frame flex flex-col gap-10">
-        <Heading id="rooms-title" eyebrow={rooms.eyebrow} title={rooms.title} body={rooms.body} />
+        <Heading id="rooms-title" eyebrow={text.eyebrow} title={text.title} body={text.body || undefined} />
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {rooms.tiles.map((r) => (
             <li key={r.room} className="rounded-card relative aspect-[4/5] overflow-hidden">
@@ -102,10 +107,11 @@ export function Rooms() {
   );
 }
 
-export function Pairings() {
+export async function Pairings() {
+  const text = await sectionText("pairings");
   return (
     <section className="page-frame flex flex-col gap-10 py-24" aria-labelledby="pairings-title">
-      <Heading id="pairings-title" eyebrow={pairings.eyebrow} title={pairings.title} body={pairings.body} />
+      <Heading id="pairings-title" eyebrow={text.eyebrow} title={text.title} body={text.body || undefined} />
       <ul className="grid gap-6 md:grid-cols-3">
         {pairings.cards.map((c) => (
           <li key={c.title} className="rounded-card shadow-card relative flex flex-col overflow-hidden bg-white">
@@ -130,7 +136,8 @@ export function Pairings() {
   );
 }
 
-export function Craftsmanship() {
+export async function Craftsmanship() {
+  const text = await sectionText("craftsmanship");
   return (
     <section className="page-frame grid items-center gap-12 py-24 lg:grid-cols-[calc(var(--spacing)*110)_1fr]" aria-labelledby="craft-title">
       <div className="relative">
@@ -143,7 +150,7 @@ export function Craftsmanship() {
         </div>
       </div>
       <div className="flex flex-col gap-8">
-        <Heading id="craft-title" eyebrow={craftsmanship.eyebrow} title={craftsmanship.title} body={craftsmanship.body} />
+        <Heading id="craft-title" eyebrow={text.eyebrow} title={text.title} body={text.body || undefined} />
         <ul className="grid gap-4 sm:grid-cols-2">
           {craftsmanship.features.map((f) => (
             <li key={f.title} className="rounded-card bg-sand flex flex-col gap-2 p-5">
@@ -161,16 +168,17 @@ export function Craftsmanship() {
   );
 }
 
-export function SizeGuideBanner() {
+export async function SizeGuideBanner() {
+  const text = await sectionText("sizeGuide");
   return (
     <section className="page-frame py-12" aria-labelledby="size-title">
       <div className="rounded-card bg-night text-canvas shadow-card flex flex-col gap-6 p-10 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex max-w-xl flex-col gap-2">
-          <p className="label-caps text-gold">{sizeGuide.eyebrow}</p>
+          <p className="label-caps text-gold">{text.eyebrow}</p>
           <h2 id="size-title" className="font-display text-h2">
-            {sizeGuide.title}
+            {text.title}
           </h2>
-          <p className="text-mist text-xs leading-5">{sizeGuide.body}</p>
+          <p className="text-mist text-xs leading-5">{text.body}</p>
         </div>
         <div className="flex flex-col gap-2">
           <Suspense fallback={null}>
@@ -202,12 +210,14 @@ async function WhatsAppButton() {
   );
 }
 
-export function Testimonials() {
+export async function Testimonials() {
+  const content = await getHomeContent();
+  const text = content.sections.testimonials;
   return (
     <section className="page-frame flex flex-col gap-10 py-24" aria-labelledby="stories-title">
-      <Heading id="stories-title" eyebrow={testimonials.eyebrow} title={testimonials.title} body={testimonials.body} center />
+      <Heading id="stories-title" eyebrow={text.eyebrow} title={text.title} body={text.body || undefined} center />
       <ul className="grid gap-6 md:grid-cols-3">
-        {testimonials.items.map((t) => (
+        {content.testimonials.map((t) => (
           <li key={t.name}>
             <figure className="rounded-card shadow-card flex h-full flex-col gap-4 bg-white p-6">
               <Stars rating={5} />
@@ -232,14 +242,15 @@ export function Testimonials() {
   );
 }
 
-export function Community() {
+export async function Community() {
+  const text = await sectionText("community");
   return (
     <section className="page-frame flex flex-col gap-6 pb-24" aria-labelledby="ugc-title">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <p className="label-caps text-gold">{community.eyebrow}</p>
+          <p className="label-caps text-gold">{text.eyebrow}</p>
           <h2 id="ugc-title" className="font-display text-h2 text-ink">
-            {community.title}
+            {text.title}
           </h2>
         </div>
         <a href={community.link.href} target="_blank" rel="noopener noreferrer" className="label-caps text-ink hover:text-bronze">

@@ -4,16 +4,18 @@ import { Suspense } from "react";
 import { bestSellers } from "@/content/home";
 import { ProductCard } from "@/features/catalog/ProductCard";
 import { BestSellerTabs } from "./BestSellerTabs";
+import { getHomeContent } from "@/features/site/content";
 import { getBestSellers } from "./data";
 
-export function BestSellers() {
+export async function BestSellers() {
+  const text = (await getHomeContent()).sections.bestSellers;
   return (
     <section className="py-24" aria-labelledby="best-title">
       <div className="page-frame flex flex-col gap-10">
         <div className="flex flex-col gap-1">
-          <p className="label-caps text-gold">{bestSellers.eyebrow}</p>
+          <p className="label-caps text-gold">{text.eyebrow}</p>
           <h2 id="best-title" className="font-display text-h1 text-ink max-w-xs">
-            {bestSellers.title}
+            {text.title}
           </h2>
         </div>
         <Suspense

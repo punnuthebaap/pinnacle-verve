@@ -6,20 +6,22 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Price } from "@/components/ui/Price";
 import { hero } from "@/content/home";
 import { getProduct } from "@/features/catalog/data";
+import { getHomeContent } from "@/features/site/content";
 
-export function Hero() {
+export async function Hero() {
+  const text = (await getHomeContent()).hero;
   return (
     <section className="bg-sand" aria-labelledby="hero-title">
       <div className="page-frame grid items-center gap-12 py-16 lg:grid-cols-[1fr_minmax(0,calc(var(--spacing)*140))] lg:py-20">
         <div className="flex flex-col gap-6">
           <p className="rounded-pill label-caps text-3xs text-ink shadow-chip flex w-fit items-center gap-2 bg-white px-3 py-1">
             <span aria-hidden className="bg-gold size-1.5 rounded-full" />
-            {hero.badge}
+            {text.badge}
           </p>
           <h1 id="hero-title" className="font-display text-display text-ink">
-            {hero.titleBefore} <em className="text-bronze">{hero.titleEmphasis}</em> {hero.titleAfter}
+            {text.titleBefore} <em className="text-bronze">{text.titleEmphasis}</em> {text.titleAfter}
           </h1>
-          <p className="text-body max-w-xl text-base leading-7">{hero.body}</p>
+          <p className="text-body max-w-xl text-base leading-7">{text.body}</p>
           <div className="flex flex-wrap gap-3">
             {hero.ctas.map((c) => (
               <ButtonLink key={c.href} href={c.href} variant={c.variant}>
@@ -28,7 +30,7 @@ export function Hero() {
             ))}
           </div>
           <ul className="text-muted flex flex-wrap gap-x-4 gap-y-1 text-xs">
-            {hero.assurances.map((a) => (
+            {text.assurances.map((a) => (
               <li key={a} className="flex items-center gap-1.5">
                 <span aria-hidden className="text-gold">
                   ✓

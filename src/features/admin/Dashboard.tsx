@@ -12,7 +12,7 @@ const CARDS: { area?: Area; href: string; title: string; body: string; ready: bo
   { area: "settings", href: "/admin/settings", title: "Settings", body: "Thresholds, add-ons, GST rate, payment methods and order expiry.", ready: true },
   { area: "content", href: "/admin/reviews", title: "Reviews", body: "Publish or reject customer reviews; product ratings follow.", ready: true },
   { area: "content", href: "/admin/newsletter", title: "Newsletter", body: "Subscribers from the footer form; download as CSV.", ready: true },
-  { area: "content", href: "/admin/content", title: "Content", body: "Homepage, navigation, category texts and legal pages.", ready: false },
+  { area: "content", href: "/admin/content", title: "Content", body: "Announcement bar, navigation, footer, homepage text and pages.", ready: true },
   { area: "users", href: "/admin/users", title: "Users", body: "Invite staff, assign roles, disable accounts and reset passwords.", ready: true },
   { area: "audit", href: "/admin/audit", title: "Audit log", body: "Every sign-in and change, with who made it and when.", ready: true },
 ];
