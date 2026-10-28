@@ -17,7 +17,6 @@ const METHOD_LABEL: Record<Schemas["PaymentMethod"], string> = {
   card: "Credit & debit cards",
   netbanking: "Net banking",
   emi: "EMI & pay later",
-  cod: "Cash on delivery",
 };
 
 export function SettingsAdmin() {
@@ -42,7 +41,10 @@ export function SettingsAdmin() {
 
   return (
     <>
-      <PageTitle title="Settings" description="Commercial values and service add-ons. Changes apply to open bags and new orders immediately." />
+      <PageTitle
+        title="Settings"
+        description="Commercial values, contact number and service add-ons. Changes apply to the storefront, open bags and new orders immediately."
+      />
       <div className="sticky top-0 z-10">
         <NoticeBar notice={notice} />
       </div>
@@ -97,6 +99,7 @@ function CommercialForm({
   const [gst, setGst] = useState(String(initial.addonGstRateBps / 100));
   const [ttl, setTtl] = useState(String(initial.pendingOrderTtlMinutes));
   const [methods, setMethods] = useState<string[]>(initial.paymentMethods);
+  const [whatsapp, setWhatsapp] = useState(initial.whatsappNumber);
   const [busy, setBusy] = useState(false);
 
   async function submit(e: FormEvent) {
@@ -111,6 +114,7 @@ function CommercialForm({
       shippingPaise,
       addonGstRateBps: Math.round(Number(gst) * 100),
       pendingOrderTtlMinutes: Number(ttl),
+      whatsappNumber: whatsapp.trim(),
       paymentMethods: initial.supportedPaymentMethods.filter((m) => methods.includes(m)) as Schemas["StoreSettingsInput"]["paymentMethods"],
     });
     setBusy(false);
@@ -118,7 +122,7 @@ function CommercialForm({
 
   return (
     <Panel
-      title="Commercial values"
+      title="Store settings"
       description={
         initial.updatedBy
           ? `Last changed ${dateTime.format(new Date(initial.updatedAt))} by ${initial.updatedBy}.`
@@ -174,10 +178,19 @@ function CommercialForm({
               onChange={(e) => setMethods((list) => (e.target.checked ? [...list, m] : list.filter((x) => x !== m)))}
             />
           ))}
-          <span className="text-2xs text-muted">Cash on delivery needs its rules agreed first (advance amount, order limits).</span>
         </fieldset>
+        <Field
+          label="WhatsApp number"
+          type="tel"
+          inputMode="tel"
+          maxLength={24}
+          value={whatsapp}
+          onChange={(e) => setWhatsapp(e.target.value)}
+          placeholder="+91 80840 47949"
+          hint="With country code. Shown on the storefront's WhatsApp buttons; leave empty to hide them."
+        />
         <Button type="submit" disabled={busy} className="w-fit sm:col-span-2">
-          {busy ? "Saving…" : "Save commercial values"}
+          {busy ? "Saving…" : "Save store settings"}
         </Button>
       </form>
     </Panel>

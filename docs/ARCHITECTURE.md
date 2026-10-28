@@ -69,4 +69,6 @@ Rules: primitives never fetch data; features compose primitives; pages compose f
 | D35 | Uploaded images go through a storage interface; local disk in development, cloud bucket chosen with hosting (B9) | Adopted (owner) |
 | D36 | Catalogue writes from the admin must revalidate the storefront's cached pages (tag `catalog`) immediately; dev seed uses deterministic IDs for the same reason | Required for A2 |
 | D37 | Interactive commerce buttons stay disabled until hydrated (`useHydrated`) so early clicks are never silently lost | Adopted |
+| D38 | Store settings (commercial values, WhatsApp number) live in the database, editable by owners; storefront pages showing them use cache tag `settings`, revalidated on save | Adopted (owner) |
+| D39 | No cash on delivery for now; placeholder 18% GST accepted until the tax adviser confirms (B3) | Owner, 2026-10-28 |
 | D28 | Product-page sections render only when their data exists (spec, care, reviews, pairings), so products without rich content stay clean | Adopted |

@@ -32,7 +32,6 @@ npm run dev            # http://localhost:3000 (proxies /api/* to the Go API)
 | `API_INTERNAL_URL` | `http://localhost:8080` | Go API origin for the `/api` and `/media` rewrites and server fetches |
 | `NEXT_PUBLIC_SITE_URL` | `http://localhost:3000` | Canonical/OG base URL |
 | `REVALIDATE_SECRET` | `dev-revalidate-secret` outside production | Shared with the API; authorises `/internal/revalidate` (cache refresh after admin edits). **Required** with `next start`/production |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | — | Shows WhatsApp CTAs when set |
 
 ## Architecture
 

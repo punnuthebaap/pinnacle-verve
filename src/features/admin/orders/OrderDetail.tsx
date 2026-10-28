@@ -15,7 +15,7 @@ type AdminOrder = Schemas["AdminOrder"];
 type Result = { data?: AdminOrder; error?: unknown };
 type Dialog = null | "cancel" | "refund" | "reinstate";
 
-const PAYMENT_METHOD: Record<Schemas["PaymentMethod"], string> = { upi: "UPI", card: "Card", netbanking: "Net banking", emi: "EMI", cod: "Cash on delivery" };
+const PAYMENT_METHOD: Record<Schemas["PaymentMethod"], string> = { upi: "UPI", card: "Card", netbanking: "Net banking", emi: "EMI" };
 
 export function OrderDetail({ orderRef }: { orderRef: string }) {
   const { me } = useAdmin();

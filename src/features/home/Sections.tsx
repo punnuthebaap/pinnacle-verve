@@ -1,7 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
+import { connection } from "next/server";
+import { Suspense } from "react";
 import { Stars } from "@/components/ui/Stars";
 import { collections, community, craftsmanship, pairings, pillars, rooms, sizeGuide, testimonials } from "@/content/home";
+import { getContact, whatsappHref } from "@/features/site/contact";
 
 function Heading({ id, eyebrow, title, body, center }: { id: string; eyebrow: string; title: string; body?: string; center?: boolean }) {
   return (
@@ -159,7 +162,6 @@ export function Craftsmanship() {
 }
 
 export function SizeGuideBanner() {
-  const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER; // business number pending (ROADMAP B11)
   return (
     <section className="page-frame py-12" aria-labelledby="size-title">
       <div className="rounded-card bg-night text-canvas shadow-card flex flex-col gap-6 p-10 lg:flex-row lg:items-center lg:justify-between">
@@ -171,22 +173,32 @@ export function SizeGuideBanner() {
           <p className="text-mist text-xs leading-5">{sizeGuide.body}</p>
         </div>
         <div className="flex flex-col gap-2">
-          {whatsapp && (
-            <a
-              href={`https://wa.me/${whatsapp}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="label-caps rounded-card bg-gold text-ink hover:bg-champagne px-6 py-3 text-center"
-            >
-              {sizeGuide.whatsappLabel}
-            </a>
-          )}
+          <Suspense fallback={null}>
+            <WhatsAppButton />
+          </Suspense>
           <Link href={sizeGuide.guide.href} className="label-caps rounded-card text-mist bg-white/10 px-6 py-3 text-center hover:bg-white/20">
             {sizeGuide.guide.label}
           </Link>
         </div>
       </div>
     </section>
+  );
+}
+
+/** Shown only when a WhatsApp number is set in Admin → Settings; never blocks the page if the API is down. */
+async function WhatsAppButton() {
+  await connection();
+  const { whatsappNumber } = await getContact().catch(() => ({ whatsappNumber: undefined }));
+  if (!whatsappNumber) return null;
+  return (
+    <a
+      href={whatsappHref(whatsappNumber)}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="label-caps rounded-card bg-gold text-ink hover:bg-champagne px-6 py-3 text-center"
+    >
+      {sizeGuide.whatsappLabel}
+    </a>
   );
 }
 
