@@ -14,12 +14,13 @@ import { TestPaymentDialog } from "./TestPaymentDialog";
 
 type Method = Schemas["PaymentMethod"];
 
-const METHODS: { value: Method; label: string; hint: string; available: boolean }[] = [
-  { value: "upi", label: "UPI / QR Code", hint: "Google Pay, PhonePe, Paytm, CRED or any UPI handle", available: true },
-  { value: "card", label: "Credit or Debit Card", hint: "Visa, Mastercard, RuPay, Amex & Diners with OTP", available: true },
-  { value: "netbanking", label: "Net Banking", hint: "HDFC, ICICI, SBI, Axis, Kotak and other Indian banks", available: true },
-  { value: "emi", label: "No-Cost EMI & Pay Later", hint: "Across leading Indian credit cards", available: true },
-  { value: "cod", label: "Cash on Delivery (COD)", hint: "Coming soon", available: false },
+// Which methods are enabled comes from the store settings (GET /checkout-options).
+const METHODS: { value: Method; label: string; hint: string }[] = [
+  { value: "upi", label: "UPI / QR Code", hint: "Google Pay, PhonePe, Paytm, CRED or any UPI handle" },
+  { value: "card", label: "Credit or Debit Card", hint: "Visa, Mastercard, RuPay, Amex & Diners with OTP" },
+  { value: "netbanking", label: "Net Banking", hint: "HDFC, ICICI, SBI, Axis, Kotak and other Indian banks" },
+  { value: "emi", label: "No-Cost EMI & Pay Later", hint: "Across leading Indian credit cards" },
+  { value: "cod", label: "Cash on Delivery (COD)", hint: "Coming soon" },
 ];
 
 const WALL_MOUNT = "white-glove-mount";
@@ -30,6 +31,7 @@ export function CheckoutForm() {
   const { cart, setAddons, busy } = useCart();
   const [addons, setAddonList] = useState<Schemas["Addon"][]>([]);
   const [method, setMethod] = useState<Method>("upi");
+  const [enabled, setEnabled] = useState<Method[] | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState<Schemas["OrderCreated"] | null>(null);
@@ -38,6 +40,11 @@ export function CheckoutForm() {
 
   useEffect(() => {
     void api.GET("/addons").then(({ data }) => data && setAddonList(data.items));
+    void api.GET("/checkout-options").then(({ data }) => {
+      if (!data) return;
+      setEnabled(data.paymentMethods);
+      setMethod((m) => (data.paymentMethods.includes(m) ? m : (data.paymentMethods[0] ?? m)));
+    });
   }, []);
 
   if (!cart) return <div className="page-frame h-96 animate-pulse py-12" aria-busy="true" />;
@@ -196,23 +203,26 @@ export function CheckoutForm() {
           <Step n={3} title="Settlement & Verification">
             <fieldset className="divide-line shadow-chip flex flex-col divide-y bg-white">
               <legend className="sr-only">Payment method</legend>
-              {METHODS.map((m) => (
-                <label key={m.value} className={`flex items-center gap-4 px-6 py-4 ${m.available ? "cursor-pointer" : "cursor-not-allowed opacity-50"}`}>
-                  <input
-                    type="radio"
-                    name="paymentMethod"
-                    value={m.value}
-                    checked={method === m.value}
-                    disabled={!m.available}
-                    onChange={() => setMethod(m.value)}
-                    className="accent-ink size-4"
-                  />
-                  <span className="flex flex-col">
-                    <span className="label-caps text-ink">{m.label}</span>
-                    <span className="text-muted text-xs">{m.hint}</span>
-                  </span>
-                </label>
-              ))}
+              {METHODS.map((m) => {
+                const available = enabled ? enabled.includes(m.value) : m.value !== "cod";
+                return (
+                  <label key={m.value} className={`flex items-center gap-4 px-6 py-4 ${available ? "cursor-pointer" : "cursor-not-allowed opacity-50"}`}>
+                    <input
+                      type="radio"
+                      name="paymentMethod"
+                      value={m.value}
+                      checked={method === m.value}
+                      disabled={!available}
+                      onChange={() => setMethod(m.value)}
+                      className="accent-ink size-4"
+                    />
+                    <span className="flex flex-col">
+                      <span className="label-caps text-ink">{m.label}</span>
+                      <span className="text-muted text-xs">{available || m.value === "cod" ? m.hint : "Currently unavailable"}</span>
+                    </span>
+                  </label>
+                );
+              })}
             </fieldset>
             <p className="text-muted text-xs">Test mode: no real payment is taken. You will confirm the simulated gateway outcome in the next step.</p>
           </Step>

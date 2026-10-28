@@ -1,6 +1,6 @@
 # Handoff — frontend
 
-_Last updated: 2026-10-28 · Next: admin A4 (settings)_
+_Last updated: 2026-10-28 · Next: admin A5 (reviews & newsletter)_
 
 ## Status
 
@@ -12,21 +12,22 @@ _Last updated: 2026-10-28 · Next: admin A4 (settings)_
 | Admin A2a: catalogue — product list/search, categories & filters, product editor (details, options, content, variants, filter values, pairings), storefront revalidation endpoint | ✅ | #9 (needs API #6, #7) |
 | Admin A2b: product images (upload several at once or drag-and-drop, reorder, main image, alt text, delete with confirmation), `/media` proxy, reset-password dialog | ✅ | #10 (needs API #8) |
 | Admin A3: orders — queues (to fulfil / needs attention) with counts, search & filters, order detail (items, totals, customer, payment, timeline), fulfilment with tracking, cancel, record refund, reinstate late payments, internal notes; dashboard counts; shopper order page shows tracking and staff cancellations | ✅ | #11 (needs API #9) |
+| Admin A4: settings — commercial values (white-glove threshold, shipping, add-on GST, payment methods, unpaid-order hold) and service add-ons, owners only; checkout reads enabled payment methods from `/checkout-options` | ✅ | #12 (needs API #10) |
 
 Every PR targets `main`; its description says which PRs to merge first. Each passed lint, typecheck, unit tests and build in a clean clone before opening.
 
 ## What exists
 
 - Storefront `src/app/(shop)`: `/`, `/collections`, `/collections/[slug]`, `/products/[slug]`, `/cart`, `/checkout`, `/orders/[ref]`, placeholders.
-- Admin `src/app/admin`: `/admin/login`, dashboard, `/admin/catalog` (+ `/categories`, `/products/new`, `/products/[id]`), `/admin/orders` (+ `/[ref]`), `/admin/users`, `/admin/audit`, `/admin/account`. Settings/Content show as "coming" (A4–A6).
+- Admin `src/app/admin`: `/admin/login`, dashboard, `/admin/catalog` (+ `/categories`, `/products/new`, `/products/[id]`), `/admin/orders` (+ `/[ref]`), `/admin/settings`, `/admin/users`, `/admin/audit`, `/admin/account`. Content shows as "coming" (A6).
 - `/internal/revalidate` (POST, `X-Revalidate-Secret`): called by the API after catalogue edits.
 - `/media/*` is rewritten to the API, which serves uploaded images from local disk until hosting is chosen (B9); `next/image` optimises them like any local image.
 - Tokens + vmin fluid sizing in `src/app/globals.css`; copy in `src/content/{site,home}.ts`.
 
-## Validation (2026-10-28, branch `feat/admin-a3-orders`)
+## Validation (2026-10-28, branch `feat/admin-a4-settings`)
 
-- lint, typecheck, 30 unit tests (incl. order labels/event descriptions), build: pass.
-- Playwright 21/21, including admin orders (to-fulfil queue → dispatch with tracking → shopper sees carrier and number → note with staff name; cancel a paid order → refund due → shopper sees the cancellation → needs-attention queue → record refund → shopper sees it refunded). Earlier: storefront journeys, admin A1 (now including the reset-password dialog), admin catalogue, and admin images (wrong type caught in the browser → upload two → alt text + make main → storefront shows it and the file is served through `/media` and the optimiser → delete with cancel/confirm).
+- lint, typecheck, 30 unit tests, build: pass.
+- Playwright 22/22, including admin settings (shipping ₹499 + net banking off + wall-mount price ₹999 + a switched-off new add-on → checkout shows all of it immediately; values restored afterwards so later specs see the seed). Also admin orders (to-fulfil queue → dispatch with tracking → shopper sees carrier and number → note with staff name; cancel a paid order → refund due → shopper sees the cancellation → needs-attention queue → record refund → shopper sees it refunded). Earlier: storefront journeys, admin A1 (now including the reset-password dialog), admin catalogue, and admin images (wrong type caught in the browser → upload two → alt text + make main → storefront shows it and the file is served through `/media` and the optimiser → delete with cancel/confirm).
 - Local `next start` needs `.env.local` (copy `.env.example`) for `REVALIDATE_SECRET`.
 
 ## Known issues / gaps
@@ -38,6 +39,6 @@ Every PR targets `main`; its description says which PRs to merge first. Each pas
 
 ## Next steps (in order)
 
-1. Admin A4 settings (commercial values editable by owners, audited).
-2. A5 reviews/newsletter, A6 content.
+1. Admin A5: review moderation and newsletter subscribers.
+2. A6 content (homepage, navigation, category texts, legal pages).
 3. When Figma access returns: pixel pass on PDP right column, cart drawer, checkout, home.

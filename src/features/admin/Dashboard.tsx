@@ -9,7 +9,7 @@ import { can, useAdmin, type Area } from "./session";
 const CARDS: { area?: Area; href: string; title: string; body: string; ready: boolean }[] = [
   { area: "catalog", href: "/admin/catalog", title: "Catalogue", body: "Products, variants, prices, stock and filters.", ready: true },
   { area: "orders", href: "/admin/orders", title: "Orders", body: "Search orders and move them through crating, transit and installation.", ready: true },
-  { area: "settings", href: "/admin/settings", title: "Settings", body: "Thresholds, add-ons, GST rate, payment methods and order expiry.", ready: false },
+  { area: "settings", href: "/admin/settings", title: "Settings", body: "Thresholds, add-ons, GST rate, payment methods and order expiry.", ready: true },
   { area: "content", href: "/admin/content", title: "Content", body: "Homepage, navigation, category texts and legal pages.", ready: false },
   { area: "users", href: "/admin/users", title: "Users", body: "Invite staff, assign roles, disable accounts and reset passwords.", ready: true },
   { area: "audit", href: "/admin/audit", title: "Audit log", body: "Every sign-in and change, with who made it and when.", ready: true },
