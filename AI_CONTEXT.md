@@ -1,6 +1,6 @@
 # AI context — frontend
 
-Read first: `HANDOFF.md` (current state), `docs/ARCHITECTURE.md` (decision log), `AGENTS.md` (Next 16 differs from training data — read `node_modules/next/dist/docs/` before using unfamiliar APIs).
+Read first: `HANDOFF.md` (current state), `docs/GETTING_STARTED.md` (local setup), `docs/TESTING.md` (checks before a PR), `docs/ARCHITECTURE.md` (decision log), `AGENTS.md` (Next 16 differs from training data — read `node_modules/next/dist/docs/` before using unfamiliar APIs).
 
 ## Facts
 
@@ -20,12 +20,12 @@ Read first: `HANDOFF.md` (current state), `docs/ARCHITECTURE.md` (decision log),
 - Next 16 keeps previous routes mounted (hidden). Close modal `<dialog>`s on unmount; in Playwright prefer role locators (they skip hidden nodes).
 - While a Suspense boundary streams, the DOM briefly holds a hidden duplicate (`div[hidden]#S:n`) for ~1–2s; `getByLabel`/`getByText` can match both. Use role locators or `.filter({ visible: true })`.
 - `npm run typecheck` runs `next typegen` first (route types like `PageProps` are generated); before opening a PR, reproduce CI in a clean clone.
-- Copy/navigation lives in `src/content/site.ts` (moves to the admin in phase A6).
+- Editable copy (announcement, nav, footer, homepage text, content pages) comes from the API via `src/features/site/content.ts` (cache tag `content`); `src/content/{site,home}.ts` and `src/features/site/defaults.ts` are the bundled fallback when nothing is saved or the API is down.
 - Routes: storefront under `src/app/(shop)` (its layout renders `ShopChrome`), admin under `src/app/admin` (login + `(panel)` guarded by `AdminSessionProvider`). Admin pages are client components; check `can(role, area)` for UI and rely on the API for enforcement.
-- Admin catalogue writes make the Go API POST `/internal/revalidate` (secret header) → `revalidateTag(tag, { expire: 0 })`. Keep catalogue reads tagged `catalog` so edits show immediately.
+- Admin catalogue writes make the Go API POST `/internal/revalidate` (secret header) → `revalidateTag(tag, { expire: 0 })`. Keep reads tagged (`catalog`, `reviews`, `settings`, `content`) so edits show immediately; new tags must be added to the allow-list in `src/app/internal/revalidate`.
 - Admin form kit: `src/features/admin/ui.tsx` (hints via aria-describedby, not inside labels); repeatable rows via `ListEditor`. Money inputs are rupees in the UI, paise in the API (`rupeesToPaise`).
 - Buttons that act before data is ready use `useHydrated()` so they're disabled until React is interactive.
-- E2E: `e2e/global-setup.ts` reseeds the backend and ensures the E2E owner via `../pinnacle-verve-back` (`E2E_SKIP_SETUP=1` to skip). Fixture IDs are deterministic, so cached pages stay valid across reseeds.
+- E2E: `e2e/global-setup.ts` reseeds the backend and ensures the E2E owner via `../pinnacle-verve-back` (`E2E_SKIP_SETUP=1` to skip). Fixture IDs are deterministic, so cached pages stay valid across reseeds. Direct API calls in specs use `origin()` from `e2e/origin.ts` (CSRF check).
 
 ## Constraints
 

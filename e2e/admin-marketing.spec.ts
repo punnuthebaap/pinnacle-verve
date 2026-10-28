@@ -1,8 +1,7 @@
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { E2E_ADMIN } from "./global-setup";
-
-const origin = () => ({ Origin: new URL(test.info().project.use.baseURL ?? "http://localhost:3000").origin });
+import { origin } from "./origin";
 
 async function signIn(page: Page, next: string) {
   await page.goto(`/admin/login?next=${encodeURIComponent(next)}`);

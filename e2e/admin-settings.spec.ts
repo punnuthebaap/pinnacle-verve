@@ -1,7 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { E2E_ADMIN } from "./global-setup";
-
-const origin = () => ({ Origin: new URL(test.info().project.use.baseURL ?? "http://localhost:3000").origin });
+import { origin } from "./origin";
 
 test("owner changes shipping, payment methods, an add-on price and the WhatsApp number; the storefront follows immediately", async ({ page, browser }) => {
   await page.goto("/admin/login?next=/admin/settings");

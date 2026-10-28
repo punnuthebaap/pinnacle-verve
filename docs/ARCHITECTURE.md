@@ -21,9 +21,9 @@ src/app/admin/           admin panel: /admin/login + (panel) routes behind the s
 src/features/admin/      admin session provider, shell and pages
 src/components/ui/       design-system primitives (Button, Chip, Badge, inputs, Price, Rating…)
 src/components/layout/   Container, Section, AnnouncementBar, Header, Footer, Newsletter
-src/features/<domain>/   catalog | cart | checkout | orders — feature components + hooks
+src/features/<domain>/   catalog | product | cart | checkout | orders | home | site (editable copy, contact) — feature components + hooks
 src/lib/api/             generated schema + typed client
-src/content/             typed editorial copy (home sections, footer links)
+src/content/             bundled default copy (home sections, footer links); saved copy from Admin → Content overrides it
 src/app/globals.css      design tokens (@theme) — the single token source
 ```
 

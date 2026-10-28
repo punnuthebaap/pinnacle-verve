@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { E2E_ADMIN } from "./global-setup";
+import { origin } from "./origin";
 
 async function signIn(page: Page, email: string, password: string) {
   await page.getByLabel("Email").fill(email);
@@ -55,10 +56,10 @@ test("owner manages users, sees the audit log and signs out", async ({ page }) =
 test("a catalogue manager only sees their area", async ({ page, request }) => {
   // Owner creates the account through the API (same-origin proxy).
   const email = `cat-only-${Date.now()}@example.com`;
-  await request.post("/api/v1/admin/session", { data: E2E_ADMIN, headers: { Origin: "http://localhost:3000" } });
+  await request.post("/api/v1/admin/session", { data: E2E_ADMIN, headers: origin() });
   const created = await request.post("/api/v1/admin/users", {
     data: { email, name: "Cat Only", role: "catalog", password: "catalog-pass-123" },
-    headers: { Origin: "http://localhost:3000" },
+    headers: origin(),
   });
   expect(created.status()).toBe(201);
 

@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { origin } from "./origin";
 
 // Automated WCAG 2.1 A/AA checks on the key pages. Serious and critical violations fail the run; the
 // full list is printed so smaller issues can be reviewed too. (Not a substitute for a manual audit.)
@@ -22,8 +23,6 @@ async function audit(page: Page, name: string) {
     `${name} has serious accessibility issues`,
   ).toEqual([]);
 }
-
-const origin = () => ({ Origin: new URL(test.info().project.use.baseURL ?? "http://localhost:3000").origin });
 
 for (const [name, path] of [
   ["home", "/"],
