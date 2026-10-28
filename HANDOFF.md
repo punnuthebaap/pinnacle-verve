@@ -1,6 +1,6 @@
 # Handoff — frontend
 
-_Last updated: 2026-10-28 · Next: M7 hardening_
+_Last updated: 2026-10-28 · Next: deploy when hosting is chosen (B9)_
 
 ## Status
 
@@ -16,6 +16,7 @@ _Last updated: 2026-10-28 · Next: M7 hardening_
 | WhatsApp number from settings (homepage button, editable), cash on delivery removed from checkout | ✅ | #13 (needs API #11) |
 | Admin A5: review moderation (pending queue, publish/reject, ratings update on the storefront) and newsletter (search, CSV download, remove) | ✅ | #14 (needs API #12) |
 | Admin A6: content — announcement bar, navigation, footer (columns, legal links, payment badges, copyright), homepage text (hero, section headings, testimonials), content pages (draft/published, plain-text format with preview); storefront reads saved copy with the bundled copy as fallback; "COD available" badge removed | ✅ | #15 (needs API #13) |
+| M7 hardening: CSP / Permissions-Policy / HSTS (https only), sitemap.xml + robots.txt, Open Graph defaults, automated WCAG 2.1 AA checks (axe) on key pages, structured server error logging with the error reference shown to users | ✅ | #16 (needs API #14) |
 
 Every PR targets `main`; its description says which PRs to merge first. Each passed lint, typecheck, unit tests and build in a clean clone before opening.
 
@@ -30,7 +31,8 @@ Every PR targets `main`; its description says which PRs to merge first. Each pas
 ## Validation (2026-10-28, branch `feat/admin-a4-settings`)
 
 - lint, typecheck, 30 unit tests, build: pass.
-- Playwright 27/27, twice (2026-10-28, branch `feat/admin-a6-content`): announcement + footer link edit (and a `javascript:` link refused) show on the storefront; homepage badge edit; publish/unpublish a content page. Content pages read `params` inside Suspense so they can be regenerated after a publish (outside it, regeneration fails with NEXT_STATIC_GEN_BAILOUT). Earlier: 24/24 on `feat/admin-a5-reviews-newsletter`: review reject → gone from the product page → publish → back; newsletter search → CSV download contains the address → remove. Before that, 22/22 on `feat/settings-whatsapp-no-cod`: homepage WhatsApp button links to the configured number; changing it in settings updates the homepage via revalidation. Earlier: admin settings (shipping ₹499 + net banking off + wall-mount price ₹999 + a switched-off new add-on → checkout shows all of it immediately; values restored afterwards so later specs see the seed). Also admin orders (to-fulfil queue → dispatch with tracking → shopper sees carrier and number → note with staff name; cancel a paid order → refund due → shopper sees the cancellation → needs-attention queue → record refund → shopper sees it refunded). Earlier: storefront journeys, admin A1 (now including the reset-password dialog), admin catalogue, and admin images (wrong type caught in the browser → upload two → alt text + make main → storefront shows it and the file is served through `/media` and the optimiser → delete with cancel/confirm).
+- Lighthouse 13.5 desktop (production build, 2026-10-28): home 100/97/100/100, listing 100/97/100/92, product 99/97/100/92 (performance/accessibility/best practices/SEO). Accessibility is held back only by the gold contrast (B12). The SEO "no meta description" flag is Next 16 streaming metadata: browsers and Googlebot (which renders JS) get it streamed; non-JS bots (Bing, link previews) get it in `<head>` (`htmlLimitedBots`).
+- Playwright 33/33 (2026-10-28, branch `feat/m7-hardening-web`, production CSP on, API rate limits on), incl. axe scans of home, listing, product, content page, admin sign-in, bag and checkout: the only serious finding is the brand gold's contrast on light backgrounds (B12). Earlier: 27/27 twice on `feat/admin-a6-content`: announcement + footer link edit (and a `javascript:` link refused) show on the storefront; homepage badge edit; publish/unpublish a content page. Content pages read `params` inside Suspense so they can be regenerated after a publish (outside it, regeneration fails with NEXT_STATIC_GEN_BAILOUT). Earlier: 24/24 on `feat/admin-a5-reviews-newsletter`: review reject → gone from the product page → publish → back; newsletter search → CSV download contains the address → remove. Before that, 22/22 on `feat/settings-whatsapp-no-cod`: homepage WhatsApp button links to the configured number; changing it in settings updates the homepage via revalidation. Earlier: admin settings (shipping ₹499 + net banking off + wall-mount price ₹999 + a switched-off new add-on → checkout shows all of it immediately; values restored afterwards so later specs see the seed). Also admin orders (to-fulfil queue → dispatch with tracking → shopper sees carrier and number → note with staff name; cancel a paid order → refund due → shopper sees the cancellation → needs-attention queue → record refund → shopper sees it refunded). Earlier: storefront journeys, admin A1 (now including the reset-password dialog), admin catalogue, and admin images (wrong type caught in the browser → upload two → alt text + make main → storefront shows it and the file is served through `/media` and the optimiser → delete with cancel/confirm).
 - Local `next start` needs `.env.local` (copy `.env.example`) for `REVALIDATE_SECRET`.
 
 ## Known issues / gaps
@@ -42,5 +44,6 @@ Every PR targets `main`; its description says which PRs to merge first. Each pas
 
 ## Next steps (in order)
 
-1. M7 hardening (rate limiting, security headers, sitemap/robots, a11y checks, observability).
+1. Deploy (B9): set `NEXT_PUBLIC_SITE_URL` (canonical URLs, sitemap, HSTS when https), put an X-Forwarded-For-appending proxy in front (API `TRUSTED_PROXIES`), add the Razorpay origins to the CSP with B1.
+2. Gold text contrast once B12 is decided.
 2. When Figma access returns: pixel pass on PDP right column, cart drawer, checkout, home.

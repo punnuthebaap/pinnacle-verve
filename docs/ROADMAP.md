@@ -7,11 +7,11 @@ Status: ⬜ not started · 🟡 in progress · ✅ done · ⛔ blocked (see Bloc
 | M0 | Foundations | Repos, tooling, CI, migrations, OpenAPI contract, tokens, fonts, layout primitives, header/footer/newsletter, docs | CI config green locally; header/footer match Figma at 1280px | ✅ 2026-10-27 |
 | M1 | Purchase slice | Seeded catalogue → listing (facets, sort, pagination) → product variants → cart + drawer → checkout (guest, address, add-on, server pricing) → mock payment + signed webhook → confirmation | Go integration test + Playwright purchase/failed-payment specs pass against real API + DB | ✅ 2026-10-27 |
 | M2 | Listing/product complete | Collapsible facet groups, price-range + in-stock filters UI, grid/list toggle, PDP thumbnails zoom, spec accordion + dimension drawing, real-spaces gallery, care cards, reviews (read), pincode check (B5), pairs-well-with, sticky buy bar, editorial in-grid cards, guarantees strip | Visual match to Figma (pixel pass needs Figma access, B10) | ✅ 2026-10-27 (gallery zoom, real-spaces, pincode pending: B5/B10) |
-| M3 | Home + editorial | All home sections from typed content | Visual match; Lighthouse ≥ 90 perf/SEO/a11y | ✅ 2026-10-27 (Lighthouse audit in M7) |
+| M3 | Home + editorial | All home sections from typed content | Visual match; Lighthouse ≥ 90 perf/SEO/a11y | ✅ 2026-10-27; Lighthouse 2026-10-28: perf 99–100, a11y 97, SEO 92–100, best practices 100 |
 | M4 | Checkout complete | ✅ designed cart page (notes, enhancements), pending-order expiry, order timeline · ⛔ save-for-later, coupons, express pay buttons, saved addresses, COD (B4), Razorpay (B1), pending-order expiry, invoices (B3), email/SMS (B2), order timeline | Pricing/tax unit tests; idempotent webhooks; correct invoices | ⛔ partly |
 | M5 | Accounts & support | OTP login, addresses, orders, wishlist, search, custom-quote form | Defined once designs exist | ⛔ designs |
 | M6 | Responsive | Apply approved tablet/mobile designs | No horizontal scroll; ≥44px targets | ⛔ B8 |
-| M7 | Launch | Security review, rate limiting, a11y audit, SEO (sitemap, OG), observability, deploy | Launch checklist passes | ⬜ |
+| M7 | Launch | Security review, rate limiting, a11y audit, SEO (sitemap, OG), observability, deploy | Launch checklist passes | 🟡 rate limits + gateway-after-commit (API #14), CSP/HSTS/Permissions-Policy, sitemap/robots/OG, automated a11y checks, error logging (storefront #16) · ⛔ deploy (B9), gold contrast (B12) |
 
 ## Admin panel (owner request 2026-10-27; decisions D32–D37)
 
@@ -40,4 +40,5 @@ Critical path: A2 (real catalogue entry) → Razorpay (B1) → M4 → M7. A3/A4 
 | B8 | Tablet/mobile designs | M6 | Responsive foundations only |
 | B9 | Hosting account/region | Deploy (M7) | Local + CI only |
 | B11 | Instagram handle confirmation (WhatsApp ✅ +91 80840 47949, editable in Admin → Settings) | UGC link | Design handle |
+| B12 | Approve a deeper gold for small text on light backgrounds: brand gold #c5a880 is 2.0–2.3:1 there (WCAG AA needs 4.5:1); #86693c passes (4.55–5.12:1) and keeps #c5a880 for accents and dark backgrounds | Accessibility (eyebrows, labels) | Unchanged; the a11y test tolerates only this colour |
 | B10 | Figma MCP call limit (Starter plan) reached on 2026-10-27 | Exact values for un-inspected sections (home, PDP lower sections, cart drawer, checkout, confirmation) | Built from screenshots + extracted tokens; pixel pass when access returns or plan is upgraded |

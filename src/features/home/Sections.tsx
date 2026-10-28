@@ -32,7 +32,11 @@ function ArrowLink({ href, children }: { href: string; children: React.ReactNode
 
 export function Pillars() {
   return (
-    <section aria-label="Why Pinnacle Verve" className="page-frame py-12">
+    <section aria-labelledby="pillars-title" className="page-frame py-12">
+      {/* Visually hidden so the card headings (h3) don't skip a level after the hero's h1. */}
+      <h2 id="pillars-title" className="sr-only">
+        Why Pinnacle Verve
+      </h2>
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {pillars.map((p) => (
           <li key={p.title} className="rounded-card bg-sand flex gap-4 p-5">
