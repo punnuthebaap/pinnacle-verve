@@ -18,6 +18,8 @@ test("homepage renders every section with live data", async ({ page }) => {
   ]) {
     await expect(page.getByRole("heading", { level: 2, name })).toBeVisible();
   }
+  // Business WhatsApp number from Admin → Settings.
+  await expect(page.getByRole("link", { name: "WhatsApp Floor Stylist" })).toHaveAttribute("href", "https://wa.me/918084047949");
 });
 
 test("best-seller tabs switch panels with mouse and keyboard", async ({ page }) => {

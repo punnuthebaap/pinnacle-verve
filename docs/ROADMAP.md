@@ -32,12 +32,12 @@ Critical path: A2 (real catalogue entry) → Razorpay (B1) → M4 → M7. A3/A4 
 |---|---|---|---|
 | B1 | Razorpay account + test keys; approval for custom UPI (QR/VPA) checkout | Real payments (M4) | Mock provider + test-mode gateway dialog |
 | B2 | SMS/email providers + sender identity (DLT registration for SMS) | OTP login, notifications | None sent |
-| B3 | GST registration state, HSN codes, invoice series format | CGST/SGST vs IGST split, tax invoice PDF | Single "GST included" line (18% per product) |
-| B4 | Confirmed commercial values: pairing/bundle ("set starting from") prices, free white-glove threshold, wall-mount price (₹499 vs ₹999), care-kit price, COD advance token, coupon rules, EMI provider | Cart/checkout rules | Env config + seed data (threshold ₹15,000, mount ₹499); COD disabled |
+| B3 | GST registration state, HSN codes, invoice series format | CGST/SGST vs IGST split, tax invoice PDF | Single "GST included" line. Owner approved a placeholder 18% rate (2026-10-28); editable per product (product editor) and for add-ons (Settings) |
+| B4 | Confirmed commercial values: pairing/bundle ("set starting from") prices, free white-glove threshold, wall-mount price (₹499 vs ₹999), care-kit price, coupon rules, EMI provider | Cart/checkout rules | Editable in Admin → Settings (threshold ₹15,000, mount ₹499 seeded). Cash on delivery removed (owner, 2026-10-28) |
 | B5 | Pincode serviceability source + delivery SLAs | Pincode check, ETA | Format validation only |
 | B6 | Real catalogue data, product photography (Figma images are 512px), logo SVG/font | Launch content | 13 Figma placeholder fixtures |
 | B7 | Legal pages (privacy, terms, returns, transit insurance) | Footer links | Placeholder pages |
 | B8 | Tablet/mobile designs | M6 | Responsive foundations only |
 | B9 | Hosting account/region | Deploy (M7) | Local + CI only |
-| B11 | WhatsApp Business number and Instagram handle confirmation | WhatsApp CTAs (hidden until `NEXT_PUBLIC_WHATSAPP_NUMBER` is set), UGC link | Hidden / design handle |
+| B11 | Instagram handle confirmation (WhatsApp ✅ +91 80840 47949, editable in Admin → Settings) | UGC link | Design handle |
 | B10 | Figma MCP call limit (Starter plan) reached on 2026-10-27 | Exact values for un-inspected sections (home, PDP lower sections, cart drawer, checkout, confirmation) | Built from screenshots + extracted tokens; pixel pass when access returns or plan is upgraded |

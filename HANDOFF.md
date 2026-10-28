@@ -13,6 +13,7 @@ _Last updated: 2026-10-28 · Next: admin A5 (reviews & newsletter)_
 | Admin A2b: product images (upload several at once or drag-and-drop, reorder, main image, alt text, delete with confirmation), `/media` proxy, reset-password dialog | ✅ | #10 (needs API #8) |
 | Admin A3: orders — queues (to fulfil / needs attention) with counts, search & filters, order detail (items, totals, customer, payment, timeline), fulfilment with tracking, cancel, record refund, reinstate late payments, internal notes; dashboard counts; shopper order page shows tracking and staff cancellations | ✅ | #11 (needs API #9) |
 | Admin A4: settings — commercial values (white-glove threshold, shipping, add-on GST, payment methods, unpaid-order hold) and service add-ons, owners only; checkout reads enabled payment methods from `/checkout-options` | ✅ | #12 (needs API #10) |
+| WhatsApp number from settings (homepage button, editable), cash on delivery removed from checkout | ✅ | #13 (needs API #11) |
 
 Every PR targets `main`; its description says which PRs to merge first. Each passed lint, typecheck, unit tests and build in a clean clone before opening.
 
@@ -27,7 +28,7 @@ Every PR targets `main`; its description says which PRs to merge first. Each pas
 ## Validation (2026-10-28, branch `feat/admin-a4-settings`)
 
 - lint, typecheck, 30 unit tests, build: pass.
-- Playwright 22/22, including admin settings (shipping ₹499 + net banking off + wall-mount price ₹999 + a switched-off new add-on → checkout shows all of it immediately; values restored afterwards so later specs see the seed). Also admin orders (to-fulfil queue → dispatch with tracking → shopper sees carrier and number → note with staff name; cancel a paid order → refund due → shopper sees the cancellation → needs-attention queue → record refund → shopper sees it refunded). Earlier: storefront journeys, admin A1 (now including the reset-password dialog), admin catalogue, and admin images (wrong type caught in the browser → upload two → alt text + make main → storefront shows it and the file is served through `/media` and the optimiser → delete with cancel/confirm).
+- Playwright 22/22 (2026-10-28, branch `feat/settings-whatsapp-no-cod`): homepage WhatsApp button links to the configured number; changing it in settings updates the homepage via revalidation. Earlier: admin settings (shipping ₹499 + net banking off + wall-mount price ₹999 + a switched-off new add-on → checkout shows all of it immediately; values restored afterwards so later specs see the seed). Also admin orders (to-fulfil queue → dispatch with tracking → shopper sees carrier and number → note with staff name; cancel a paid order → refund due → shopper sees the cancellation → needs-attention queue → record refund → shopper sees it refunded). Earlier: storefront journeys, admin A1 (now including the reset-password dialog), admin catalogue, and admin images (wrong type caught in the browser → upload two → alt text + make main → storefront shows it and the file is served through `/media` and the optimiser → delete with cancel/confirm).
 - Local `next start` needs `.env.local` (copy `.env.example`) for `REVALIDATE_SECRET`.
 
 ## Known issues / gaps

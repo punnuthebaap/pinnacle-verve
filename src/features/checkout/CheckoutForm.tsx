@@ -20,7 +20,6 @@ const METHODS: { value: Method; label: string; hint: string }[] = [
   { value: "card", label: "Credit or Debit Card", hint: "Visa, Mastercard, RuPay, Amex & Diners with OTP" },
   { value: "netbanking", label: "Net Banking", hint: "HDFC, ICICI, SBI, Axis, Kotak and other Indian banks" },
   { value: "emi", label: "No-Cost EMI & Pay Later", hint: "Across leading Indian credit cards" },
-  { value: "cod", label: "Cash on Delivery (COD)", hint: "Coming soon" },
 ];
 
 const WALL_MOUNT = "white-glove-mount";
@@ -204,7 +203,7 @@ export function CheckoutForm() {
             <fieldset className="divide-line shadow-chip flex flex-col divide-y bg-white">
               <legend className="sr-only">Payment method</legend>
               {METHODS.map((m) => {
-                const available = enabled ? enabled.includes(m.value) : m.value !== "cod";
+                const available = enabled ? enabled.includes(m.value) : true;
                 return (
                   <label key={m.value} className={`flex items-center gap-4 px-6 py-4 ${available ? "cursor-pointer" : "cursor-not-allowed opacity-50"}`}>
                     <input
@@ -218,7 +217,7 @@ export function CheckoutForm() {
                     />
                     <span className="flex flex-col">
                       <span className="label-caps text-ink">{m.label}</span>
-                      <span className="text-muted text-xs">{available || m.value === "cod" ? m.hint : "Currently unavailable"}</span>
+                      <span className="text-muted text-xs">{available ? m.hint : "Currently unavailable"}</span>
                     </span>
                   </label>
                 );

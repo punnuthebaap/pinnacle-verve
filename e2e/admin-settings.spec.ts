@@ -3,7 +3,7 @@ import { E2E_ADMIN } from "./global-setup";
 
 const origin = () => ({ Origin: new URL(test.info().project.use.baseURL ?? "http://localhost:3000").origin });
 
-test("owner changes shipping, payment methods and an add-on price; checkout follows immediately", async ({ page, browser }) => {
+test("owner changes shipping, payment methods, an add-on price and the WhatsApp number; the storefront follows immediately", async ({ page, browser }) => {
   await page.goto("/admin/login?next=/admin/settings");
   await page.getByLabel("Email").fill(E2E_ADMIN.email);
   await page.getByLabel("Password").fill(E2E_ADMIN.password);
@@ -14,13 +14,18 @@ test("owner changes shipping, payment methods and an add-on price; checkout foll
   const original = await (await page.request.get("/api/v1/admin/settings")).json();
   const addons = (await (await page.request.get("/api/v1/admin/addons")).json()).items;
   try {
-    const commercial = page.getByRole("region", { name: "Commercial values" });
-    await expect(commercial.getByText("Using the initial values from the server configuration.")).toBeVisible();
-    await commercial.getByRole("textbox", { name: "Shipping charge per order (₹)" }).fill("499");
-    await commercial.getByRole("checkbox", { name: "Net banking" }).uncheck();
-    await commercial.getByRole("button", { name: "Save commercial values" }).click();
+    const settings = page.getByRole("region", { name: "Store settings" });
+    await expect(settings.getByText("Using the initial values from the server configuration.")).toBeVisible();
+    await settings.getByRole("textbox", { name: "Shipping charge per order (₹)" }).fill("499");
+    await settings.getByRole("checkbox", { name: "Net banking" }).uncheck();
+    await expect(settings.getByRole("checkbox", { name: "Cash on delivery" })).toHaveCount(0);
+    const whatsapp = settings.getByRole("textbox", { name: "WhatsApp number" });
+    await expect(whatsapp).toHaveValue("+918084047949");
+    await whatsapp.fill("+91 99000 11122");
+    await settings.getByRole("button", { name: "Save store settings" }).click();
     await expect(page.getByRole("status")).toHaveText("Settings saved.");
-    await expect(commercial.getByText(/Last changed .* by E2E Owner\./)).toBeVisible();
+    await expect(settings.getByText(/Last changed .* by E2E Owner\./)).toBeVisible();
+    await expect(whatsapp).toHaveValue("+919900011122");
 
     const mount = page.getByRole("group", { name: "white-glove-mount" });
     await mount.getByRole("textbox", { name: "Price (₹)" }).fill("999");
@@ -44,11 +49,18 @@ test("owner changes shipping, payment methods and an add-on price; checkout foll
     await expect(shopper.getByRole("radio", { name: /Net Banking/ })).toBeDisabled();
     await expect(shopper.getByText("Currently unavailable")).toBeVisible();
     await expect(shopper.getByRole("radio", { name: /UPI/ })).toBeChecked();
+    await expect(shopper.getByRole("radio", { name: /Cash on Delivery/ })).toHaveCount(0);
     await expect(shopper.getByText("+₹999")).toBeVisible();
     await expect(shopper.getByText("Brass Polish Service")).toHaveCount(0);
     await expect(shopper.locator("#main").getByText("Transit crating & shipping").locator("..")).toContainText("₹499");
+
+    // The homepage WhatsApp button follows (settings changes revalidate the cached contact details).
+    await expect(async () => {
+      await shopper.goto("/");
+      await expect(shopper.getByRole("link", { name: "WhatsApp Floor Stylist" })).toHaveAttribute("href", "https://wa.me/919900011122", { timeout: 1000 });
+    }).toPass({ timeout: 10_000 });
   } finally {
-    const keys = ["whiteGloveThresholdPaise", "shippingPaise", "addonGstRateBps", "paymentMethods", "pendingOrderTtlMinutes"];
+    const keys = ["whiteGloveThresholdPaise", "shippingPaise", "addonGstRateBps", "paymentMethods", "pendingOrderTtlMinutes", "whatsappNumber"];
     const input = Object.fromEntries(keys.map((k) => [k, original[k]]));
     await page.request.put("/api/v1/admin/settings", { data: input, headers: origin() });
     for (const { code, ...a } of addons) await page.request.put(`/api/v1/admin/addons/${code}`, { data: a, headers: origin() });
