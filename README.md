@@ -36,12 +36,15 @@ CI (`.github/workflows/ci.yml`) runs lint, typecheck, unit tests and build on ev
 |---|---|---|
 | `API_INTERNAL_URL` | `http://localhost:8080` | Go API origin for the `/api` and `/media` rewrites and server fetches |
 | `NEXT_PUBLIC_SITE_URL` | `http://localhost:3000` | Canonical/OG base URL, sitemap and robots URLs; `https://…` also turns on HSTS |
+| `SITE_NOINDEX` | unset | `true` (at build time) serves `robots.txt` `Disallow: /` and `X-Robots-Tag: noindex` everywhere, for staging |
+| `NEXT_OUTPUT` | unset | `standalone` builds the self-contained server used by the Docker image |
 | `REVALIDATE_SECRET` | `dev-revalidate-secret` outside production | Shared with the API; authorises `/internal/revalidate` (cache refresh after admin edits). **Required** with `next start`/production |
 
 ## Docs
 
 - [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md): setup for new developers.
 - [docs/TESTING.md](docs/TESTING.md): local testing and the release checklist.
+- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md): putting the site on a server (Oracle Cloud), updates, backups.
 - [HANDOFF.md](HANDOFF.md): current state and next steps.
 - [docs/ROADMAP.md](docs/ROADMAP.md): milestones and blockers.
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): system overview and decision log.

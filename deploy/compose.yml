@@ -1,0 +1,104 @@
+# Single-server stack: Caddy (HTTPS, real client IP) → Next.js storefront → Go API → PostgreSQL.
+# Expects both repos side by side (this file at pinnacle-verve/deploy/). Settings: deploy/.env
+# (copy .env.example). Guide: docs/DEPLOYMENT.md.
+name: pinnacle-verve
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "10m", max-file: "5" }
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: pinnacle
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in deploy/.env}
+      POSTGRES_DB: pinnacle
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pinnacle -d pinnacle"]
+      interval: 5s
+      retries: 20
+    networks: [internal]
+    logging: *logging
+
+  api:
+    build: ../../pinnacle-verve-back
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      APP_ENV: ${STAGE:-staging}
+      DATABASE_URL: postgres://pinnacle:${POSTGRES_PASSWORD}@db:5432/pinnacle?sslmode=disable
+      ALLOWED_ORIGINS: https://${DOMAIN:?set DOMAIN in deploy/.env}
+      COOKIE_SECURE: "true"
+      PAYMENT_PROVIDER: ${PAYMENT_PROVIDER:-mock}
+      MOCK_WEBHOOK_SECRET: ${MOCK_WEBHOOK_SECRET:-}
+      REVALIDATE_SECRET: ${REVALIDATE_SECRET:?set REVALIDATE_SECRET in deploy/.env}
+      STOREFRONT_REVALIDATE_URL: http://web:3000/internal/revalidate
+      # Only the storefront container (on this network) may supply X-Forwarded-For. Caddy replaces
+      # whatever the visitor sends with their real address before it reaches the storefront.
+      TRUSTED_PROXIES: 172.30.0.0/24
+    volumes:
+      - media:/data/media
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/api/v1/health"]
+      interval: 10s
+      retries: 12
+    networks: [internal]
+    logging: *logging
+
+  web:
+    build:
+      context: ..
+      args:
+        NEXT_PUBLIC_SITE_URL: https://${DOMAIN}
+        API_INTERNAL_URL: http://api:8080
+        STAGE: ${STAGE:-staging}
+    restart: unless-stopped
+    depends_on:
+      api: { condition: service_healthy }
+    environment:
+      API_INTERNAL_URL: http://api:8080
+      REVALIDATE_SECRET: ${REVALIDATE_SECRET}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/robots.txt').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 10s
+      retries: 12
+    networks: [internal]
+    logging: *logging
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      web: { condition: service_healthy }
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL:?set ACME_EMAIL in deploy/.env}
+      BASIC_AUTH_USER: ${BASIC_AUTH_USER:-preview}
+      BASIC_AUTH_HASH: ${BASIC_AUTH_HASH:-}
+    volumes:
+      - ./Caddyfile.${STAGE:-staging}:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks: [internal]
+    logging: *logging
+
+networks:
+  internal:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+
+volumes:
+  pgdata:
+  media:
+  caddy_data:
+  caddy_config:
