@@ -1,0 +1,11 @@
+# Free demo: storefront on Netlify, API on Render. Guide: docs/DEMO_DEPLOY.md.
+# Set in the Netlify UI (Site configuration → Environment variables): NEXT_PUBLIC_SITE_URL,
+# API_INTERNAL_URL and REVALIDATE_SECRET.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "24"
+  # A demo with placeholder products and test payments must stay out of search engines.
+  SITE_NOINDEX = "true"

@@ -45,6 +45,7 @@ CI (`.github/workflows/ci.yml`) runs lint, typecheck, unit tests and build on ev
 - [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md): setup for new developers.
 - [docs/TESTING.md](docs/TESTING.md): local testing and the release checklist.
 - [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md): putting the site on a server (Oracle Cloud), updates, backups.
+- [docs/DEMO_DEPLOY.md](docs/DEMO_DEPLOY.md): free demo on Netlify (storefront) + Render (API, database).
 - [HANDOFF.md](HANDOFF.md): current state and next steps.
 - [docs/ROADMAP.md](docs/ROADMAP.md): milestones and blockers.
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): system overview and decision log.
