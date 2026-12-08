@@ -38,7 +38,7 @@ Critical path: A2 (real catalogue entry) → Razorpay (B1) → M4 → M7. A3/A4 
 | B6 | Real catalogue data, product photography (Figma images are 512px), logo SVG/font | Launch content | 13 Figma placeholder fixtures |
 | B7 | Legal pages (privacy, terms, returns, transit insurance) | Footer links | Placeholder pages; the text can be entered in Admin → Content → Pages once supplied |
 | B8 | Tablet/mobile designs | M6 | Responsive foundations only |
-| B9 | Oracle Cloud account (home region Mumbai/Hyderabad), Ampere server, domain + DNS record (owner chose Oracle Cloud Always Free, 2026-10-28) | Deploy (M7) | Deployment kit ready (docs/DEPLOYMENT.md); staging until B1 |
+| B9 | Oracle Cloud account (home region Mumbai/Hyderabad), Ampere server, domain + DNS record (owner chose Oracle Cloud Always Free, 2026-10-28) | Deploy (M7) | Deployment kit ready (docs/DEPLOYMENT.md); staging until B1. Free demo on Netlify + Render meanwhile (owner, 2026-12-05; docs/DEMO_DEPLOY.md) |
 | B11 | Instagram handle confirmation (WhatsApp ✅ +91 80840 47949, editable in Admin → Settings) | UGC link | Design handle |
 | B12 | Approve a deeper gold for small text on light backgrounds: brand gold #c5a880 is 2.0–2.3:1 there (WCAG AA needs 4.5:1); #86693c passes (4.55–5.12:1) and keeps #c5a880 for accents and dark backgrounds | Accessibility (eyebrows, labels) | Unchanged; the a11y test tolerates only this colour |
 | B10 | Figma MCP call limit (Starter plan) reached on 2026-10-27 | Exact values for un-inspected sections (home, PDP lower sections, cart drawer, checkout, confirmation) | Built from screenshots + extracted tokens; pixel pass when access returns or plan is upgraded |
